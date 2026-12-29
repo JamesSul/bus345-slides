@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Zara and fast fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+.k { color: var(--navy); }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 400px 1fr 400px; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; font-size: 30px; line-height: 1.3; }
+.rows b { color: var(--navy); }
+.mini { display: flex; justify-content: space-between; }
+.mini p { width: 500px; }
+.mini b { display: block; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+/* Timelines */
+.tl { position: relative; flex: none; width: 1664px; }
+.tl > * { position: absolute; }
+.tl i { display: block; background: var(--navy); }
+.tl i.mid { background: var(--ink-muted); }
+.tl i.gold { background: var(--gold); }
+.tl i.rule { background: var(--line); }
+.tl b { display: block; font-size: 34px; line-height: 1.2; color: var(--navy); }
+.tl p { font-size: 28px; line-height: 1.3; }
+/* Horizontal bars */
+.bars { display: grid; grid-template-columns: 340px 1fr; gap: 28px 32px; align-items: center; }
+.bars > div { display: flex; align-items: center; gap: 24px; }
+.bars i { display: block; height: 52px; background: var(--ink-muted); flex: none; }
+.bars i.top { background: var(--gold); }
+.bars b { color: var(--navy); }
+.bars .usm-body { max-width: none; }
+/* Dated steps */
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.dates > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.dates .last { border-color: var(--gold); }
+.dates b { display: block; font-size: 36px; line-height: 1.2; color: var(--navy); }
+.dates p { font-size: 28px; line-height: 1.35; margin-top: 16px; }
+.video { flex: none; width: 1312px; height: 738px; margin-top: 32px; border: 0; background: var(--surface-subtle); }
+#sk { flex: none; margin-top: 16px; }
+#sk text { font-family: var(--font-sans); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 20px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Zara and fast fashion" style="justify-content:flex-end">
+  <img src="images/zara.jpg" alt="Shoppers walking in and out of a Zara store at night" style="position:absolute;right:0;top:0;width:960px;height:1080px;object-fit:cover;object-position:50% 50%">
+  <div class="usm-stack-4" style="width:760px">
+    <h1 class="usm-h1" style="font-size:104px">Zara and fast fashion</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>The nearest Zara store is in Boston on Newbury St.</li>
+      <li>It closed for renovations, and the contractor now lists the work as finished.</li>
+      <li>The next nearest store is in Natick.</li>
+      <li>In summer 2025, Zara opened a two-level “Titan” store in Cambridge.</li>
+      <li>Zara opened its 100th U.S. store in June 2025 and aimed for 110 by the end of 2026.</li>
+      <li>Before we talk about fast fashion, it is helpful to talk about not fast fashion.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="not-fast" data-menu-title="Not fast fashion">
+  <p class="usm-eyebrow">Not fast fashion</p>
+  <h2 class="usm-h2" style="margin-top:32px">A traditional clothing line takes 9 to 12 months</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:80px">
+  <p class="usm-eyebrow">Time before clothes reach stores</p>
+  <div class="tl" style="height:560px;margin-top:24px">
+    <i style="left:0px;top:90px;width:330px;height:88px"></i>
+    <div style="left:0px;top:204px;width:340px"><b>12 to 9 months</b><p style="margin-top:8px">Design and merchandise planning</p></div>
+    <i style="left:440px;top:90px;width:440px;height:88px"></i>
+    <div style="left:440px;top:204px;width:400px"><b>8 to 4 months</b><p style="margin-top:8px">Global sourcing and bulk production</p></div>
+    <i style="left:990px;top:90px;width:220px;height:88px"></i>
+    <div style="left:990px;top:204px;width:250px"><b>3 to 1 months</b><p style="margin-top:8px">Long-haul logistics</p></div>
+    <i class="gold" style="left:1320px;top:90px;width:344px;height:88px"></i>
+    <div style="left:1320px;top:204px;width:344px"><b>In season</b><p style="margin-top:8px">Retail sell-through and markdowns</p></div>
+    <i class="rule" style="left:1318px;top:20px;width:4px;height:158px"></i>
+    <div style="left:1336px;top:20px;width:320px"><p>Clothes reach stores</p></div>
+    <div style="left:0px;top:430px;width:1664px"><p style="font-size:40px"><b style="display:inline;font-size:40px">Optimized for:</b> low cost per unit. The price is guessing demand up to a year ahead.</p></div>
+  </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>An example of a clothing company that is not fast fashion but has some competition with Zara is J.Crew.</li>
+      <li>Design and planning: teams lock the spring/summer or autumn/winter line a year ahead.</li>
+      <li>Everything that follows (fabric, factory bookings, shipping slots) must be reserved early.</li>
+      <li>Concept to sketch typically takes about 3 months.</li>
+      <li>Production: orders go to large-volume suppliers in low-cost hubs (China, Bangladesh, Vietnam).</li>
+      <li>Minimum orders are high, batches are big, and change is almost impossible once cutting begins.</li>
+      <li>Logistics: ocean freight takes 30-45 days to the U.S. or EU.</li>
+      <li>Goods then sit in a central distribution center before a single big “floor-set” drop.</li>
+      <li>In season: demand rarely matches a plan made that far in advance.</li>
+      <li>Excess inventory is cleared with discounts, which erodes margin.</li>
+      <li>Ask: what is the main thing we are trying to optimize here? Low per-unit costs.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="fast" data-menu-title="Fast fashion">
+  <p class="usm-eyebrow">Fast fashion</p>
+  <h2 class="usm-h2" style="margin-top:32px">Zara goes from idea to store in about three weeks</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+  <div class="tl" style="height:610px">
+    <i style="left:0px;top:150px;width:396px;height:56px"></i>
+    <div style="left:0px;top:0px;width:400px"><b>21 to 15 days before</b><p style="margin-top:8px">Trend sensing and micro-design</p></div>
+    <i style="left:462px;top:150px;width:264px;height:56px"></i>
+    <div style="left:462px;top:226px;width:400px"><b>14 to 10 days before</b><p style="margin-top:8px">Undyed fabric is assigned and dyed</p></div>
+    <i style="left:792px;top:150px;width:330px;height:56px"></i>
+    <div style="left:792px;top:0px;width:440px"><b>9 to 4 days before</b><p style="margin-top:8px">Cut, make and trim in small local batches</p></div>
+    <i style="left:1188px;top:150px;width:132px;height:56px"></i>
+    <div style="left:1188px;top:226px;width:400px"><b>3 to 1 days before</b><p style="margin-top:8px">Sorted and shipped worldwide</p></div>
+    <i class="gold" style="left:1386px;top:150px;width:278px;height:56px"></i>
+    <div style="left:1386px;top:0px;width:280px"><b>Day 0</b><p style="margin-top:8px">On the floor; sales data flows back</p></div>
+    <i class="rule" style="left:0px;top:370px;width:1664px;height:2px"></i>
+    <div style="left:0px;top:396px;width:1664px"><p class="usm-eyebrow" style="font-size:22px">The two calendars at the same scale</p></div>
+    <div style="left:0px;top:442px;width:200px"><b>J.Crew</b></div>
+    <i class="mid" style="left:180px;top:442px;width:1300px;height:40px"></i>
+    <div style="left:1496px;top:444px;width:170px"><p>12 months</p></div>
+    <div style="left:0px;top:502px;width:200px"><b>Zara</b></div>
+    <i class="gold" style="left:180px;top:502px;width:75px;height:40px"></i>
+    <div style="left:271px;top:504px;width:400px"><p>21 days</p></div>
+    <div style="left:0px;top:572px;width:1664px"><p style="font-size:32px"><b style="display:inline;font-size:32px">Optimized for:</b> speed to market and selling what it makes.</p></div>
+  </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Daily sales data and social chatter go to design squads, who sketch and approve samples in under a week.</li>
+      <li>Zara keeps fabric undyed (greige) instead of committing to colors months out.</li>
+      <li>Once a style is locked, dye houses in Spain and Portugal run 24-hour lots to match demand.</li>
+      <li>Company-owned or close partners in Spain, Portugal and Morocco cut and sew runs of about 10,000 units.</li>
+      <li>They keep about 15% of capacity free for last-minute orders.</li>
+      <li>Finished goods go to hubs in Arteixo and Zaragoza, where automated sorters build cartons for each store.</li>
+      <li>Trucks (EU) or air freight (U.S. and Asia) leave twice a week.</li>
+      <li>Typical transit is 24-48 hours in the EU and 48-72 hours to the U.S. and East Asia.</li>
+      <li>Stores get deliveries Wednesday and Saturday, and items hit the racks the same day.</li>
+      <li>Sales data returns to headquarters within 24 hours and triggers the next design wave.</li>
+      <li>Ask: what is Zara optimizing for? Speed to market and sell-through.</li>
+      <li>Sell-through is the units sold divided by the units received.</li>
+      <li>They don’t want to carry inventory and have to discount.</li>
+      <li>They don’t want to sell out immediately because they didn’t produce enough units.</li>
+      <li>Zara is cost competitive with J.Crew per unit when you factor in the discounting Crew does.</li>
+      <li>Zara is not optimizing for durability.</li>
+      <li>My older estimate: Crew t-shirts last 4x longer, blazers and trousers 10x, outerwear 30x.</li>
+      <li>But a University of Leeds test of 47 t-shirts found no link between price and durability.</li>
+      <li>Zara is catering to the person who buys an outfit for the semester, then discards it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="ai-use" data-menu-title="AI use at Zara and J.Crew">
+  <p class="usm-eyebrow">AI in fashion</p>
+  <h2 class="usm-h2" style="margin-top:32px">Zara builds its own technology; J.Crew buys it</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Zara (Inditex) · builds</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Image recognition and language models scan social media for trends</li>
+      <li>Machine learning for forecasting, customers and inventory</li>
+      <li>AI try-on: 43 markets and over 7 million sessions by March 2026</li>
+      <li>Home-grown, custom technology</li>
+    </ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">J.Crew · buys</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Uses a popular retail product called <a href="https://www.lily.ai/">Lily AI</a></li>
+      <li>Lily AI tags products in the words shoppers use</li>
+      <li>J.Crew uses it to improve search and help shoppers find products</li>
+    </ul>
+    </div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: AI in Fashion, 2026; Lily AI; FashionNetwork, March 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Zara actually has a parent company, Inditex.</li>
+      <li>Zara, with Zara Home and Lefties, is about 70% of Inditex sales.</li>
+      <li>Inditex doesn’t publish how it uses machine learning in production decisions.</li>
+      <li>The try-on feature builds an avatar from your photos; it launched in December 2025.</li>
+      <li>Lily AI sells other retailers some of what Zara built for itself.</li>
+      <li>Ask: when does it make sense to build your own technology instead of buying it?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="inside-zara" data-menu-title="Inside Zara (video)" style="padding-top:64px;padding-bottom:48px">
+  <p class="usm-eyebrow">Video</p>
+  <h2 class="usm-h2" style="margin-top:20px">Inside Zara</h2>
+  <iframe class="video" data-src="https://www.youtube.com/embed/lsR-cVRK3Y8" title="Inside the Secret World of Zara, Bloomberg Originals" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="usm-caption" style="margin-top:20px"><a href="https://www.youtube.com/watch?v=lsR-cVRK3Y8" target="_blank" rel="noopener">Open the video on YouTube</a></p>
+  <aside class="notes">
+    <ul>
+      <li>About a 10 minute video.</li>
+      <li>Produced by Bloomberg at the end of 2024.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="stitch-fix" data-menu-title="Stitch Fix (video)" style="padding-top:64px;padding-bottom:48px">
+  <p class="usm-eyebrow">Video</p>
+  <h2 class="usm-h2" style="margin-top:20px">Stitch Fix put fewer humans in the loop</h2>
+  <iframe class="video" data-src="https://www.youtube.com/embed/LZfzv_nG1fk" title="Stitch Fix Wants to Transform How We Shop Online, Bloomberg Tech" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="usm-caption" style="margin-top:20px"><a href="https://www.youtube.com/watch?v=LZfzv_nG1fk" target="_blank" rel="noopener">Open the video on YouTube</a></p>
+  <aside class="notes">
+    <ul>
+      <li>Stitch Fix has been the most data-centric clothing retailer there is.</li>
+      <li>They embraced AI to the point where they started eliminating humans.</li>
+      <li>They went from about 5,100 stylists in 2020 to 2,620 in 2023.</li>
+      <li>In 2024 they made all of the remaining stylists part-time.</li>
+      <li>Now the company says it is doubling down on human stylists, with AI to save them time.</li>
+      <li>Note: Stitch Fix isn’t a clothing maker; they curate from other brands.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="human-centric" data-menu-title="Buying clothes is a human activity">
+  <p class="usm-eyebrow">Stitch Fix share price</p>
+  <h2 class="usm-h2" style="margin-top:20px">Buying clothes is still a human activity</h2>
+  <div class="sk-read"><b id="sk-price"></b><span class="usm-body" id="sk-info"></span></div>
+  <svg id="sk" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of the Stitch Fix share price since 2017" data-prevent-swipe></svg>
+  <p class="usm-caption" id="sk-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>This is where I think we’ll see a lot of AI fail, at least until the robots get good.</li>
+      <li>Ask: why might people not want AI to pick out clothes for them and avoid the store altogether?</li>
+      <li>There are some activities we do as humans that are somewhat tactile and human centered.</li>
+      <li>For many, buying clothing is one of these.</li>
+      <li>The stock peaked in January 2021, when people were stuck at home.</li>
+      <li>Stitch Fix is down to about 2.3 million active clients, and that number is still slipping.</li>
+      <li>The clients who stay are spending more: $588 a year each, up 5%.</li>
+      <li>You’ll see a bunch of companies in the near future laying off workers thinking “I have AI now.”</li>
+      <li>Many of those decisions will end poorly.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="erosion-traditional" data-menu-title="Traditional retailers are catching up">
+  <p class="usm-eyebrow">Erosion of competitive advantage</p>
+  <h2 class="usm-h2" style="margin-top:32px">Traditional retailers are getting faster too</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+    <ul class="usm-list usm-body" style="">
+      <li>Some traditional brands have used AI to cut the production cycle to about six months</li>
+      <li>Products like Lily AI, Nextail and Heuritech sell those tools to any clothing company</li>
+      <li>Machine learning has made brands better at predicting demand, so there is less discounting</li>
+    </ul>
+  <p class="usm-lead" style="margin-top:72px;max-width:1500px;color:var(--navy)"><strong>When anyone can buy the technology, it stops being an advantage.</strong></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: EY, accelerating apparel calendars</p>
+  <aside class="notes">
+    <ul>
+      <li>This is Zara v. traditional retailers.</li>
+      <li>Lily AI describes products, Nextail manages inventory, and Heuritech spots trends in social media images.</li>
+      <li>Six months is the fast end; EY says most companies could get to about 40 weeks.</li>
+      <li>Zara is still far ahead: weeks instead of months.</li>
+      <li>Ask: what does Zara have that a competitor can’t buy? Think about where its factories are.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="erosion-earth" data-menu-title="Zara v. earth">
+  <p class="usm-eyebrow">Erosion of competitive advantage</p>
+  <h2 class="usm-h2" style="margin-top:32px">Europe is making throwaway fashion cost more</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+  <div class="rows">
+    <div><p class="usm-eyebrow">Rule</p><p class="usm-eyebrow">What it does</p><p class="usm-eyebrow">When</p></div>
+    <div class="usm-body"><b>France: fast fashion law</b><span>Penalty per item: €6 on a shirt, €12 on a coat</span><span>Since September 2026</span></div>
+    <div class="usm-body"><b>France: advertising ban</b><span>Bans ads and influencer posts for ultra-fast fashion</span><span>January 1, 2027</span></div>
+    <div class="usm-body"><b>EU: unsold clothes</b><span>Large companies can’t destroy unsold clothing</span><span>Since July 2026</span></div>
+    <div class="usm-body"><b>EU: small parcels</b><span>€3 duty per item type on packages under €150</span><span>Since July 2026</span></div>
+    <div class="usm-body"><b>EU: textile waste</b><span>Producers pay to collect and recycle old clothes</span><span>By April 2028</span></div>
+  </div>
+  <p class="usm-body" style="margin-top:32px;max-width:1600px"><strong>The twist:</strong> the French penalty targets Shein and Temu, not European chains with stores like Zara. Critics want Zara included.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Codo Advisory; nss magazine; Council of the EU; Debevoise</p>
+  <aside class="notes">
+    <ul>
+      <li>This is Zara v. earth.</li>
+      <li>France’s lower house first passed a version of this in 2024; the final law was approved in June 2026.</li>
+      <li>The French penalty rises each year and is capped at half of the pre-tax price.</li>
+      <li>The French government’s argument is that Zara and H&amp;M have stores, jobs and taxes in Europe.</li>
+      <li>The EU framework for the waste rules is in place.</li>
+      <li>Member nations have until June 2027 to adapt it to their laws.</li>
+      <li>Being the poster child for fast fashion still attracts climate and labor activists to Zara.</li>
+      <li>Ask: is it fair to penalize Shein and not Zara?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="china-faster" data-menu-title="Chinese fashion is faster and cheaper">
+  <p class="usm-eyebrow">China</p>
+  <h2 class="usm-h2" style="margin-top:32px">Chinese rivals are cheaper and faster than Zara</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+  <p class="usm-eyebrow">Days from design to listing or store</p>
+  <div class="bars usm-body" style="margin-top:28px;max-width:none">
+    <b>Shein</b><div><i class="top" style="margin-left:0px;width:322px"></i><span class="usm-body">3 to 7 days</span></div>
+    <b>Temu</b><div><i class="" style="margin-left:0px;width:460px"></i><span class="usm-body">About 10 days</span></div>
+    <b>Zara</b><div><i class="" style="margin-left:0px;width:966px"></i><span class="usm-body">14 to 21 days</span></div>
+  </div>
+    <ul class="usm-list usm-body" style="margin-top:64px;max-width:1500px">
+      <li>Shein and Temu don’t have the cost of retail stores</li>
+      <li>Making clothes in China costs much less than in Spain, Portugal, Morocco or Turkey</li>
+      <li>But people who grew up buying clothes in stores still value the human side</li>
+    </ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: CnBusinessHub citing Sacra, August 2026 (Shein); LongYield, March 2026 (Zara); Temu is an older estimate</p>
+  <aside class="notes">
+    <ul>
+      <li>Bars show the slow end of each range.</li>
+      <li>Technically Shein has had popup stores in NYC, LA and SF, but they aren’t huge like Zara stores.</li>
+      <li>Shein tests a new design with only 100-200 pieces, then reorders what sells.</li>
+      <li>Temu is a marketplace, so most of what it lists already exists.</li>
+      <li>Shein also built up Vietnam to avoid China tariffs, then started pulling back in 2026.</li>
+      <li>Fast fashion is primarily defined by cycle time but is generally also less durable.</li>
+      <li>Don’t confuse fast fashion with “new mall stores from foreign manufacturers.”</li>
+      <li>For example, Uniqlo (Japan, YOO-nee-klo) has a bunch of stores in the U.S. and a couple in Massachusetts.</li>
+      <li>Uniqlo makes more durable clothing, similar to J.Crew but focused more on essentials.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="market-share" data-menu-title="Shein leads, Zara is second">
+  <p class="usm-eyebrow">U.S. market</p>
+  <h2 class="usm-h2" style="margin-top:32px">Shein still leads the U.S., but it is losing ground</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols" style="grid-template-columns:940px 1fr">
+  <div>
+  <p class="usm-eyebrow">Share of U.S. fast fashion sales, April 2025</p>
+  <div class="bars usm-body" style="margin-top:36px;grid-template-columns:260px 1fr">
+    <b>Shein<br><span style="font-weight:400;color:var(--ink-muted);font-size:26px">China</span></b><div><i class="top" style="width:480px"></i><b>43.6%</b></div>
+    <b>Zara<br><span style="font-weight:400;color:var(--ink-muted);font-size:26px">Spain</span></b><div><i class="" style="width:180px"></i><b>16.4%</b></div>
+    <b>H&amp;M<br><span style="font-weight:400;color:var(--ink-muted);font-size:26px">Sweden</span></b><div><i class="" style="width:122px"></i><b>11.1%</b></div>
+  </div>
+  </div>
+  <div class="usm-panel">
+    <p class="usm-eyebrow">Since then</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Shein’s U.S. revenue fell 14.3% in early 2026</li>
+      <li>Shein went public in September 2026 at about $26.5 billion, down from nearly $100 billion in 2022</li>
+      <li>Inditex sales rose 8.4% in the first nine months of 2026</li>
+    </ul>
+  </div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Consumer Edge; Reuters via Inside Retail, July 2026; International News and Views; Inditex</p>
+  <aside class="notes">
+    <ul>
+      <li>These shares cover the first 12 days of April 2025, right before the rules changed.</li>
+      <li>In late 2022 a different tracker had Shein at 50%, H&amp;M at 16% and Zara at 13%.</li>
+      <li>Zara’s share was about 15% in 2020, so they’ve held on surprisingly well.</li>
+      <li>They are also highly profitable: about 20 cents of operating profit per dollar of sales, against 8 for H&amp;M.</li>
+      <li>H&amp;M got slaughtered for years; its profit is recovering in 2026, but its sales are flat.</li>
+      <li>Temu (China) isn’t in this chart because it sells far more than clothing.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="tariffs" data-menu-title="Tariffs depend on where it is made">
+  <p class="usm-eyebrow">Tariffs</p>
+  <h2 class="usm-h2" style="margin-top:32px">Where a T-shirt is made now sets its tariff</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+  <p class="usm-eyebrow">Total U.S. duty on a cotton T-shirt, December 2026</p>
+  <div class="bars usm-body" style="margin-top:28px;max-width:none">
+    <b>China</b><div><i class="" style="width:1022px"></i><b>36.5%</b></div>
+    <b>Vietnam, Turkey</b><div><i class="" style="width:812px"></i><b>29%</b></div>
+    <b>India, Bangladesh</b><div><i class="" style="width:742px"></i><b>26.5%</b></div>
+    <b>Spain, Portugal (EU)</b><div><i class="top" style="width:462px"></i><b>16.5%</b></div>
+  </div>
+  <p class="usm-body" style="margin-top:56px;max-width:1550px"><strong>An edge for Zara:</strong> the EU pays no extra tariff on clothes with a normal duty of 10% or more.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Tariffwise, December 17, 2026; EY Tax News, July 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Tariffs disproportionately affect fast fashion, because low prices leave little room to absorb them.</li>
+      <li>Every country here pays the normal 16.5% duty on cotton T-shirts; the rest is added on top.</li>
+      <li>Tariffs have been a moving target. Vietnam is a good example.</li>
+      <li>In April 2025 the U.S. announced 46% for Vietnam, then soon paused it to 10%.</li>
+      <li>In summer 2025 it became 20%, or 40% for transshipped goods.</li>
+      <li>Transshipped means lightly processed in Vietnam but made in another country, often China.</li>
+      <li>In February 2026 the Supreme Court struck down those tariffs.</li>
+      <li>A temporary 10% tariff replaced them until July 2026, when the current ones started.</li>
+      <li>Today Vietnam’s extra tariff is 12.5%, and more were proposed in November.</li>
+      <li>Also keep in mind that all of these companies sell into a global market.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="who-pays" data-menu-title="Zara and J.Crew handle tariffs differently">
+  <p class="usm-eyebrow">Tariffs</p>
+  <h2 class="usm-h2" style="margin-top:32px">Zara can spread tariff costs; J.Crew can’t</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Zara</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Sells worldwide: all of the Americas is under 18% of Inditex sales</li>
+      <li>Its U.S. prices were 61% higher than in Spain in May 2025</li>
+      <li>Average U.S. prices rose 28% in a year (June 2025)</li>
+      <li>Its gross margin held near 60% in 2026</li>
+    </ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">J.Crew</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Sells almost entirely in the U.S.</li>
+      <li>Tariffs add an estimated $230 million a year</li>
+      <li>It raised prices too, and sold about 10% fewer items in 2025</li>
+      <li>Revenue was flat, and earnings (EBITDA) fell 30%</li>
+    </ul>
+    </div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Lectra (Retviews); Edited via Inside Retail; Inditex; Financial Times via The Irish Times, August 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Zara is better hedged geographically: less than 20% of its market is the U.S., against about 95% for J.Crew.</li>
+      <li>Zara passed most of its U.S. tariff costs on to customers.</li>
+      <li>In April 2025 it raised prices on 13% of its U.S. items, by 14% on average.</li>
+      <li>My older figures: units sold dropped 4%, but revenue was up 6%.</li>
+      <li>They have positioned themselves as the “premium” fast fashion provider.</li>
+      <li>J.Crew’s costs have gone up significantly more than Zara’s as a result of the tariffs.</li>
+      <li>An American company like J.Crew can change suppliers and use total cost, including tariffs, in its calculations.</li>
+      <li>They haven’t really realized this, because changing suppliers is difficult and U.S. manufacturing is still expensive.</li>
+      <li>J.Crew has no global hedge, and excess inventory is a scary problem for them.</li>
+      <li>J.Crew’s debt is about $500 million, which leaves little room for mistakes.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="de-minimis" data-menu-title="The de minimis exemption is gone">
+  <p class="usm-eyebrow">De minimis exemption</p>
+  <h2 class="usm-h2" style="margin-top:32px">Small packages no longer enter the U.S. duty-free</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <p class="usm-body" style="max-width:1550px"><strong>De minimis</strong> let packages worth $800 or less into the U.S. with no duty and little paperwork. In 2024 that covered about 1.36 billion packages, almost ten times as many as in 2015.</p>
+  <div class="dates" style="margin-top:72px">
+    <div><b>May 2, 2025</b><p>Ends for packages from China and Hong Kong</p></div>
+    <div><b>Aug 29, 2025</b><p>Ends for every other country</p></div>
+    <div><b>Feb 20, 2026</b><p>Supreme Court strikes down the emergency tariffs, but the suspension is renewed</p></div>
+    <div><b>June 24, 2026</b><p>Customs makes the suspension indefinite</p></div>
+    <div class="last"><b>July 1, 2027</b><p>A law passed by Congress ends the exemption for good</p></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: U.S. Customs and Border Protection, Federal Register, June 24, 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>De minimis is Latin; here it means too small to bother with.</li>
+      <li>The Supreme Court ruling was about tariffs; it didn’t address the de minimis suspension.</li>
+      <li>The president signed a new order right away to keep the suspension going.</li>
+      <li>The 2025 tax law (One Big Beautiful Bill Act) ends the exemption in July 2027.</li>
+      <li>So even if the suspension were lifted, the exemption would still end.</li>
+      <li>Gifts and items that travelers carry home still have their own exemptions.</li>
+      <li>Europe followed with its own small-parcel duty in July 2026.</li>
+      <li>We’ll come back to this when we cover Amazon, Shein and Temu.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="shein-temu" data-menu-title="Shein and Temu took the hit">
+  <p class="usm-eyebrow">De minimis exemption</p>
+  <h2 class="usm-h2" style="margin-top:32px">It was an existential crisis for Shein and Temu</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+  <div class="mini">
+    <p class="usm-body"><b>−58%</b>Temu’s daily U.S. users in May 2025</p>
+    <p class="usm-body"><b>−14.3%</b>Shein’s U.S. revenue in early 2026, compared with a year earlier</p>
+    <p class="usm-body"><b>−74%</b>Temu’s U.S. ad spending on YouTube and on TikTok in early 2026</p>
+  </div>
+    <ul class="usm-list usm-body" style="margin-top:64px">
+      <li>The $2 shirt died instantly, and U.S. prices rose 30-100%</li>
+      <li>Both moved toward shipping from inside the U.S.</li>
+      <li>Both turned their focus to other markets</li>
+      <li>Temu is recovering: monthly U.S. users rose 21% in early 2026</li>
+    </ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Retail News Asia, June 2025; Reuters via Inside Retail, July 2026; Sensor Tower via Ebrun, June 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Shein was growing by about 75% per year in the U.S. That stopped, and now sales are shrinking.</li>
+      <li>Shein told investors that losing the exemption hurt U.S. sales and raised its costs.</li>
+      <li>It lost $99 million in the first quarter of 2026, after a $395 million profit a year earlier.</li>
+      <li>The U.S. fell from 29% of Shein’s revenue in 2023 to 22.5%.</li>
+      <li>App downloads fell by more than 50% at first.</li>
+      <li>Temu cut its U.S. marketing budget by more than 60% in 2025.</li>
+      <li>Temu now steers shoppers to sellers who keep stock in U.S. warehouses, where de minimis doesn’t matter.</li>
+      <li>Ask: would you still buy from Shein or Temu if everything cost 50% more?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="zara-response" data-menu-title="Zara’s stores became an advantage">
+  <p class="usm-eyebrow">De minimis exemption</p>
+  <h2 class="usm-h2" style="margin-top:32px">Zara’s stores turned into an advantage</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Zara</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>Used to ship U.S. online orders from Barcelona</li>
+      <li>Now fills them from its U.S. stores</li>
+      <li>Plans 20 U.S. projects by the end of 2027: new, bigger or remodeled stores</li>
+    </ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">J.Crew</p>
+    <ul class="usm-list usm-body" style="margin-top:32px">
+      <li>The exemption never mattered much</li>
+      <li>It imports in bulk, so it always paid duty</li>
+      <li>Its problem is the tariffs, not de minimis</li>
+    </ul>
+    </div>
+  </div>
+  <p class="usm-lead" style="margin-top:64px;max-width:1550px;color:var(--navy)"><strong>A store is also a small warehouse, and Shein and Temu don’t have any.</strong></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Reuters, September 2026; Boston Globe sponsored content, July 2025</p>
+  <aside class="notes">
+    <ul>
+      <li>The de minimis effect has been weird: it hurt the online-only sellers and helped a company with stores.</li>
+      <li>Zara is actively expanding in the U.S., which is Inditex’s second-largest market after Spain.</li>
+      <li>New Zara stores are planned in Denver, Phoenix and Pittsburgh.</li>
+      <li>The bigger “Titan” stores also serve as mini-warehouses.</li>
+      <li>At the Cambridge store you can pick up an app order in as little as two hours.</li>
+      <li>Ask: which would you rather own right now, a great app or a hundred stores?</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live Stitch Fix share price. Yahoo Finance does not let web pages read it directly, so the request goes
+   through the free relay proxy.cors.dev. If that fails, the saved weekly prices below are shown. */
+(function () {
+  var URL_ = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/SFIX?range=10y&interval=1wk';
+  var NS = 'http://www.w3.org/2000/svg', L = 90, R = 1640, T = 20, B = 550;
+  /* Weekly closing prices from Yahoo Finance, saved December 29, 2026 */
+  var SAVED = '15.1 18.6 23.6 23.6 23.3 24.6 25.8 25.8 25.1 20.7 21.7 20.1 19.6 20.3 19.5 21.8 22.6 20.4 22.2 20.3 21.9 23.2 20.2 21.8 23.0 23.1 21.1 20.0 19.0 24.9 25.9 30.1 27.4 32.4 33.0 34.4 29.5 28.9 33.3 32.9 38.0 40.6 44.7 49.3 40.4 43.8 26.3 26.1 24.2 23.7 27.6 26.3 26.8 25.3 27.3 26.4 20.4 16.9 17.3 18.0 20.6 22.9 23.1 22.4 22.5 25.2 26.7 29.0 25.7 32.0 27.5 28.2 27.5 27.2 24.4 26.9 27.7 25.3 22.1 23.9 23.2 28.0 29.9 31.5 32.0 31.0 27.6 26.9 27.5 24.8 22.2 20.7 19.0 19.1 18.1 20.7 19.6 18.3 19.6 21.8 23.2 23.8 23.5 21.9 22.2 22.6 23.6 24.1 25.9 26.5 25.4 25.1 23.2 25.2 22.6 22.9 23.4 26.6 29.4 24.0 22.8 13.3 14.6 12.7 11.8 15.1 15.7 16.4 15.5 17.6 21.4 23.5 23.1 25.0 23.4 24.2 23.0 28.5 28.3 26.5 23.4 22.1 22.1 23.5 23.9 23.8 26.2 27.0 28.4 26.2 27.6 31.5 32.6 35.5 34.4 37.4 35.3 35.4 41.5 35.6 60.1 70.0 69.3 58.7 55.6 73.9 96.9 95.4 82.1 85.1 79.6 76.3 73.0 53.9 52.0 48.7 49.3 52.5 46.6 45.3 43.3 41.5 43.1 46.8 53.5 55.5 64.1 59.2 61.5 63.0 60.7 52.3 57.9 53.9 46.0 41.8 39.7 42.2 40.2 36.5 35.5 43.7 41.2 34.5 33.7 34.5 34.6 35.0 33.7 28.6 27.9 23.2 19.1 18.7 19.7 18.9 19.0 16.6 14.6 14.9 14.5 14.8 12.8 12.5 11.2 10.2 10.9 10.3 10.2 10.0 9.69 8.99 9.50 9.55 8.23 8.30 8.59 8.78 6.34 6.08 6.18 4.90 5.42 5.56 6.10 5.97 6.39 7.36 6.66 5.54 4.93 5.54 4.78 4.27 3.95 3.89 3.49 3.47 3.97 3.86 4.66 3.70 4.16 3.79 3.88 3.49 2.96 3.11 3.64 4.63 4.50 4.94 5.26 4.16 5.01 4.75 5.05 4.75 5.10 5.37 5.11 4.38 4.38 4.09 3.41 3.10 2.93 3.05 3.50 3.93 4.48 4.02 3.69 3.85 3.97 4.00 4.25 4.91 4.64 4.22 3.76 3.69 4.35 3.98 3.23 3.12 3.45 3.13 3.03 3.39 3.27 3.61 3.00 3.48 3.50 3.97 3.99 4.04 3.80 3.57 3.26 3.26 3.23 3.21 3.29 3.52 3.82 3.24 3.21 2.51 2.25 2.46 2.64 2.26 2.31 2.14 2.16 2.29 2.10 2.35 2.33 2.47 3.72 3.45 3.92 4.15 4.17 4.76 4.23 4.87 4.09 3.36 3.54 3.89 3.78 3.46 3.92 3.94 2.84 2.67 2.74 2.92 2.83 3.25 3.78 3.60 4.33 4.76 4.63 3.92 3.79 4.15 4.52 4.73 5.05 4.80 4.71 4.92 5.41 5.02 4.73 4.24 3.83 3.66 3.25 2.85 2.99 3.06 3.35 3.33 3.49 4.21 4.17 4.42 4.64 3.96 3.78 3.53 4.00 3.94 4.62 5.05 4.49 4.47 4.93 5.11 5.29 5.65 5.47 5.67 4.69 4.26 4.03 4.13 4.58 4.19 4.21 4.25 4.19 4.25 5.12 5.48 5.22 5.19 5.12 4.98 5.26 5.00 4.80 4.28 3.65 3.48 3.33 3.23 3.29 3.18 3.33 3.40 3.07 3.85 3.85 3.79 3.57 3.06 3.33 3.56 3.42 3.85 4.03 4.54 3.84 3.56 3.79 3.58 4.02 4.20 3.59 3.34 3.14 3.05 2.95 2.84 2.15 2.61 2.84 2.52 2.56 2.70 2.74 2.84 2.58 2.62 2.27 3.45 3.60 3.63 3.63'.split(' ');
+  var data = SAVED.map(function (p, i) { return [1510549200e3 + i * 6048e5, +p]; });
+  data.push([1798578000e3, 3.70]);
+  var live = false, busy = false, last = 0, X, Y, hover;
+  var EV = [['2020-06-01', 'Lays off 1,400 stylists'], ['2024-01-14', 'Makes all stylists part-time']];
+  var svg = document.getElementById('sk'), price = document.getElementById('sk-price'), info = document.getElementById('sk-info'), status = document.getElementById('sk-status');
+  function fmt(t, o) { return new Date(t).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+  function idle() {
+    var now = data[data.length - 1], pk = data.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    price.textContent = '$' + now[1].toFixed(2);
+    info.textContent = (live ? 'Latest price, ' : 'On ' + fmt(now[0]) + ', ') + Math.round((1 - now[1] / pk[1]) * 100) + '% below its peak in ' + fmt(pk[0], { month: 'long', year: 'numeric' });
+  }
+  function draw() {
+    var from = data[0][0], end = data[data.length - 1][0], max = 120;
+    X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+    svg.textContent = '';
+    for (var g = 0; g <= max; g += 40) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+    for (var y = new Date(from).getUTCFullYear() + 1; y <= new Date(end).getUTCFullYear(); y++) el('text', { x: X(Date.UTC(y, 0, 1)), y: 588, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, y);
+    el('path', { d: data.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    EV.forEach(function (e, i) {
+      var x = X(Date.parse(e[0])), y = i ? 330 : 90;
+      el('line', { x1: x, x2: x, y1: y + 12, y2: B, stroke: 'var(--ink-muted)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+      el('text', { x: i ? x : x - 14, y: y, 'text-anchor': i ? 'middle' : 'end', 'font-size': 26, 'font-weight': 700, fill: 'var(--navy)' }, e[1]);
+      el('text', { x: i ? x : x - 14, y: y - 34, 'text-anchor': i ? 'middle' : 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(Date.parse(e[0]) + 432e5, { month: 'long', year: 'numeric' }));
+    });
+    hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+    el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+    idle();
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var m = svg.getScreenCTM(); if (!m) return;
+    var x = (e.clientX - m.e) / m.a, best = data.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+    hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('cx', X(best[0])); hover.firstChild.setAttribute('cy', Y(best[1]));
+    price.textContent = '$' + best[1].toFixed(2); info.textContent = (live ? 'Week of ' : 'Closing price, week of ') + fmt(best[0]);
+  });
+  svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); idle(); });
+  function load() {
+    if (busy || Date.now() - last < 6e4) return; busy = true;
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+    fetch(URL_, { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+      if (r.meta.symbol !== 'SFIX') throw 0;
+      r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+      if (d.length < 300) throw 0;
+      data = d; live = true; last = Date.now(); draw();
+      status.textContent = 'Live from Yahoo Finance, weekly prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    }).catch(function () { }).then(function () { clearTimeout(timer); busy = false; });
+  }
+  function active() { var s = Reveal.getCurrentSlide(); return s && s.id === 'human-centric'; }
+  draw(); status.textContent = 'Saved copy through December 29, 2026, because the live feed did not load. Source: Yahoo Finance, weekly prices';
+  Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+  setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
