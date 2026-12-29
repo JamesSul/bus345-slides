@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>USM Slides — reveal.js sample deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- reveal.js and plugins. A deck one folder up uses design-system/revealjs/... and design-system/usm-*.css -->
+<link rel="stylesheet" href="revealjs/dist/reset.css">
+<link rel="stylesheet" href="revealjs/dist/reveal.css">
+<link rel="stylesheet" href="revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="usm-slides.css">
+<link rel="stylesheet" href="usm-reveal.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- Title -->
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Pricing strategy in practice" style="justify-content:flex-end">
+  <div class="usm-stack-4">
+    <p class="usm-eyebrow">Pricing</p>
+    <h1 class="usm-display">Pricing strategy<br>in practice</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+    <p class="usm-lead" style="margin-top:48px">How firms choose a price, and what happens next</p>
+  </div>
+  <aside class="notes">Speaker notes go in an aside with class "notes". Press S to open the speaker view.</aside>
+</section>
+
+<!-- Section -->
+<section class="usm-slide usm-slide--navy" id="reading-the-demand-curve" data-menu-title="Reading the demand curve" style="justify-content:center">
+  <span class="usm-edge"></span>
+  <p class="usm-stat" style="color:var(--gold)">02</p>
+  <h2 class="usm-h1" style="margin-top:48px">Reading the demand curve</h2>
+  <p class="usm-lead" style="margin-top:32px">What changes quantity, and what shifts the curve</p>
+  <aside class="notes">Section slides are navy with a gold number and a gold bar down the left edge.</aside>
+</section>
+
+<!-- Content, with bullets revealed one at a time. Each fragment can carry its own note in data-notes. -->
+<section class="usm-slide" id="demand" data-menu-title="Demand falls when price rises">
+  <p class="usm-eyebrow">Demand</p>
+  <h2 class="usm-h2" style="margin-top:32px">Demand falls when price rises, all else equal</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <ul class="usm-list usm-body" style="margin-top:64px">
+    <li>The law of demand holds for almost every normal good</li>
+    <li class="fragment" data-notes="Note for the second bullet: moving along the curve.">Moving along the curve is a change in <strong>quantity demanded</strong></li>
+    <li class="fragment" data-notes="Note for the third bullet: what shifts the curve.">Income, tastes and related prices <strong>shift</strong> the whole curve</li>
+  </ul>
+  <aside class="notes">Note for the slide as it first appears. Each press of the right arrow reveals the next bullet and shows that bullet's note.</aside>
+</section>
+
+<!-- Statement -->
+<section class="usm-slide" id="statement" data-menu-title="Price is set where buyers and sellers agree" style="justify-content:center">
+  <p class="usm-h1" style="color:var(--navy);max-width:1500px;line-height:1.1">Price is set where buyers and sellers <span class="usm-mark">agree</span>, not where either one wants.</p>
+  <aside class="notes">One sentence, one highlighted word.</aside>
+</section>
+
+<!-- Stat -->
+<section class="usm-slide" id="elasticity" data-menu-title="Price elasticity" style="justify-content:center">
+  <p class="usm-eyebrow">Price elasticity</p>
+  <p class="usm-stat" style="margin-top:32px">−1.4</p>
+  <span class="usm-bar" style="margin-top:48px"></span>
+  <p class="usm-body" style="margin-top:48px;max-width:1000px">A 10% price increase on soft drinks cuts quantity demanded by about 14%.</p>
+  <p class="usm-caption" style="margin-top:24px">Source: illustrative figure for class discussion</p>
+  <aside class="notes">One big number, a gold bar, one line of explanation and a source.</aside>
+</section>
+
+<!-- Two-column -->
+<section class="usm-slide" id="compare" data-menu-title="Skimming and penetration pricing">
+  <p class="usm-eyebrow">Compare</p>
+  <h2 class="usm-h2" style="margin-top:32px">Skimming and penetration pricing aim at different buyers</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="usm-cols" style="margin-top:64px">
+    <div class="usm-panel usm-stack-4"><p class="usm-eyebrow">Skimming</p><p class="usm-body">Start high, lower over time. Works when early adopters will pay a premium.</p></div>
+    <div class="usm-panel usm-stack-4 fragment" data-notes="The second panel appears on the next press."><p class="usm-eyebrow">Penetration</p><p class="usm-body">Start low to win share fast. Works when buyers are price-sensitive.</p></div>
+  </div>
+  <aside class="notes">Two panels side by side. Any element can be a fragment, not only bullets.</aside>
+</section>
+
+<!-- Closing -->
+<section class="usm-slide usm-slide--navy" id="questions" data-menu-title="Questions?" style="justify-content:flex-end">
+  <div class="usm-stack-4">
+    <p class="usm-eyebrow">Up next · Pricing tactics</p>
+    <h2 class="usm-display">Questions?</h2>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+  <aside class="notes">The closing slide mirrors the title slide.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="revealjs/dist/reveal.js"></script>
+<script src="revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="revealjs/plugin/quarto-support/support.js"></script>
+<script src="revealjs/plugin/notes/notes.js"></script>
+<script src="revealjs/plugin/search/search.js"></script>
+<script src="revealjs/plugin/zoom/zoom.js"></script>
+<script src="usm-reveal.js"></script>
+</body>
+</html>
