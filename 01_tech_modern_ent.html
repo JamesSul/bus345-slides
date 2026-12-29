@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Technology and the modern enterprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.share { display: grid; grid-template-columns: 130px 1fr 130px; gap: 32px 24px; align-items: center; }
+.share i { display: block; height: 48px; background: var(--ink-muted); }
+.share i.top { background: var(--gold); }
+.share b:nth-child(3n) { text-align: right; }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 420px 1fr 1fr; gap: 48px; padding: 22px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; }
+.rows b { color: var(--navy); }
+.cost { display: flex; justify-content: space-between; border-top: 2px solid var(--line); padding-top: 16px; }
+.ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+.ages .n { font-size: 120px; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--navy); }
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+/* Tables with four columns */
+.t4 > div { grid-template-columns: 300px 420px 1fr 1fr; gap: 36px; padding: 18px 0; }
+.t3 > div { grid-template-columns: 340px 1fr 1fr; gap: 36px; padding: 18px 0; }
+.t4 .usm-body, .t3 .usm-body { font-size: 30px; line-height: 1.3; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+.steps .n { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.steps .last { border-color: var(--gold); }
+.steps > div { border-top: 8px solid var(--line); padding-top: 24px; }
+.mini { display: flex; gap: 96px; }
+.mini b { display: block; font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.three .usm-panel { padding: 40px; }
+.big { font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); margin-top: 16px; }
+.three .big { font-size: 52px; }
+.bundle { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding: 32px 40px; background: var(--navy); }
+.bundle .usm-eyebrow, .bundle .big { color: var(--gold); margin-top: 0; }
+.bundle .usm-body { color: var(--on-navy); letter-spacing: 0; font-weight: 400; }
+.k { color: var(--navy); }
+.sk-head { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.sk-btns { display: flex; gap: 12px; }
+.sk-btns button { font: 700 24px var(--font-sans); padding: 12px 24px; border: 2px solid var(--navy); background: var(--surface); color: var(--navy); cursor: pointer; }
+.sk-btns button[aria-pressed=true] { background: var(--navy); color: var(--on-navy); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 12px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+#sk { flex: none; margin-top: 8px; cursor: crosshair; }
+#sk text { font-family: var(--font-sans); }
+.sk-ev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 24px; margin-top: 12px; }
+.sk-ev button { font: 500 22px/1.3 var(--font-sans); text-align: left; background: none; border: 0; padding: 4px 6px; color: var(--ink); cursor: pointer; }
+.sk-ev button b { display: inline-block; min-width: 36px; color: var(--navy); }
+.sk-ev button.on { background: var(--gold); color: var(--navy); }
+.sk-ev button:disabled { color: var(--line); cursor: default; }
+.sk-ev button:disabled b { color: var(--line); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Technology and the modern enterprise" style="justify-content:flex-end">
+  <img src="images/waymo.jpeg" alt="A white Waymo robotaxi on a city street" style="position:absolute;right:0;top:0;width:960px;height:1080px;object-fit:cover;object-position:62% 50%">
+  <div class="usm-stack-4" style="width:760px">
+    <h1 class="usm-h1" style="font-size:104px">Technology and the modern enterprise</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+</section>
+
+<section class="usm-slide" id="taxis" data-menu-title="Ridesharing upended the taxi industry">
+  <p class="usm-eyebrow">Rapidly changing environment</p>
+  <h2 class="usm-h2" style="margin-top:32px">Ridesharing upended an industry that dates to 1897</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="usm-cols" style="margin-top:64px">
+  <ul class="usm-list usm-body" style="">
+    <li>The Electric Carriage and Wagon Company was the first taxi company, founded in 1897 in NYC</li>
+    <li>Uber (2009) and Lyft (2012) have dramatically impacted the taxi industry</li>
+    <li>Waymo, spun out from Google in 2016, is tiny nationally but takes about 15% of rideshare bookings in San Francisco and Los Angeles</li>
+  </ul>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Share of U.S. rideshare trips, 2026 estimate</p>
+      <div class="share usm-body" style="margin-top:40px">
+        <b>Uber</b><i class="top" style="width:100%"></i><b>67%</b>
+        <b>Lyft</b><i style="width:47.9%"></i><b>32%</b>
+        <b>Waymo</b><i style="width:1.8%"></i><b>1%</b>
+      </div>
+    </div>
+  </div>
+  <p class="usm-caption" style="margin-top:48px">Sources: Wolfe Research (national estimate); YipitData, June 2026 (city bookings)</p>
+  <aside class="notes">
+    <ul>
+      <li>25-75% ride loss by taxis in major markets depending on market.</li>
+      <li>About half of Americans (52%) never use taxis or ride-hailing apps (YouGov, March 2026).</li>
+      <li>In NYC, Uber and Lyft now make about 660,000 trips a day, and yellow cab trips are still falling.</li>
+      <li>Google had a self-driving car project, but Waymo as a for-profit company was created in 2016.</li>
+      <li>Waymo is a subsidiary of Alphabet.</li>
+      <li>Waymo’s city shares count only the area where it operates.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="waymo" data-menu-title="Waymo tripled its cities in 2026">
+  <p class="usm-eyebrow">Rapidly changing environment</p>
+  <h2 class="usm-h2" style="margin-top:32px">Waymo went from 5 metro areas to 15 in 2026</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="mini" style="margin-top:44px">
+    <p class="usm-body"><b>7,000+</b>robotaxis</p>
+    <p class="usm-body"><b>925,000+</b>rides a week</p>
+    <p class="usm-body"><b>20,000</b>robotaxis planned by the end of 2027</p>
+  </div>
+  <div class="rows t3" style="margin-top:44px">
+    <div class="usm-body"><b>Before 2026</b><span style="grid-column:2/4">Phoenix, San Francisco Bay Area, Los Angeles, Austin, Atlanta</span></div>
+    <div class="usm-body"><b>Added in 2026</b><span style="grid-column:2/4">Dallas, Denver, Houston, Las Vegas, Miami, Nashville, Orlando, San Antonio, San Diego, Tampa</span></div>
+    <div class="usm-body"><b>Planned for 2027</b><span style="grid-column:2/4">Baltimore, Boston, Philadelphia, Sacramento, London, Tokyo, and cities in Canada, Germany, Singapore and Spain</span></div>
+    <div class="usm-body"><b>Stalled</b><span style="grid-column:2/4">Washington, DC: planned for 2026, but no law allows driverless rides yet</span></div>
+  </div>
+  <p class="usm-caption" style="margin-top:28px">Sources: Waymo, December 2026; Seeking Alpha; Robotaxi Tracker</p>
+  <aside class="notes">
+    <ul>
+      <li>Waymo opened ten metro areas in one year after taking years to reach five.</li>
+      <li>Denver and Las Vegas are still letting riders in gradually.</li>
+      <li>A DC Council committee tied 3-3 in November, so the bill to allow robotaxis is dead for now.</li>
+      <li>California barred Waymo from freeways in November after cars drove into construction zones.</li>
+      <li>Waymo then paused freeway rides everywhere; city streets are not affected.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="waymo-cars" data-menu-title="Waymo’s next cars cost less">
+  <p class="usm-eyebrow">Robotaxi costs</p>
+  <h2 class="usm-h2" style="margin-top:32px">Waymo’s next cars cost less, but one is Chinese</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="rows t4" style="margin-top:44px">
+    <div><p class="usm-eyebrow">Car</p><p class="usm-eyebrow">Built by</p><p class="usm-eyebrow">Estimated cost</p><p class="usm-eyebrow">Status</p></div>
+    <div class="usm-body"><b>Jaguar I-PACE</b><span>Jaguar</span><span>$150,000 to $200,000</span><span>On the road, being replaced</span></div>
+    <div class="usm-body"><b>Ojai</b><span>Zeekr (Geely), China</span><span>$70,000 to $125,000</span><span>In service since mid-2026</span></div>
+    <div class="usm-body"><b>Hyundai Ioniq 5</b><span>Hyundai, Georgia</span><span>About $50,000 for the car alone</span><span>Road testing</span></div>
+    <div class="usm-body"><b>Toyota bZ4X</b><span>Toyota, Japan</span><span>Not disclosed</span><span>Testing in Japan from 2027</span></div>
+  </div>
+  <p class="usm-body" style="margin-top:36px;max-width:1600px"><strong>The catch:</strong> in December 2026 Congress voted to ban Chinese-built connected cars from January 1, 2027. Existing robotaxi fleets may get until model year 2030.</p>
+  <p class="usm-caption" style="margin-top:24px">Costs are outside estimates, not Waymo figures: BNP Paribas, Sherwood News, Tech Times, Electrek</p>
+  <aside class="notes">
+    <ul>
+      <li>Waymo has stopped buying the Jaguar; the Ojai is the main car it is adding now.</li>
+      <li>The Ojai starts as a roughly $38,000 van, and Waymo installs its own technology in Arizona.</li>
+      <li>A tariff of about 100% on Chinese EVs can roughly double the price of the bare van.</li>
+      <li>Estimates differ because some leave out the tariff or Waymo’s equipment.</li>
+      <li>The Hyundai is built in Georgia, so it avoids both the tariff and the ban.</li>
+      <li>The reported Hyundai order is 50,000 cars, but neither company has confirmed it.</li>
+      <li>The ban had passed both chambers and was waiting for the president’s signature in late December.</li>
+      <li>Waymo appears to qualify for the fleet exception, but no agency has ruled on it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="lidar" data-menu-title="Lidar is getting much cheaper">
+  <p class="usm-eyebrow">Robotaxi costs</p>
+  <h2 class="usm-h2" style="margin-top:32px">Lidar that cost $75,000 now sells for about $200</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="steps" style="margin-top:52px">
+    <div><p class="n">$75,000</p><p class="usm-body" style="margin-top:12px">2007</p></div>
+    <div><p class="n">$8,000</p><p class="usm-body" style="margin-top:12px">Mid-2010s</p></div>
+    <div><p class="n">$4,000</p><p class="usm-body" style="margin-top:12px">2018</p></div>
+    <div><p class="n">$500</p><p class="usm-body" style="margin-top:12px">2022</p></div>
+    <div class="last"><p class="n">$200</p><p class="usm-body" style="margin-top:12px">2025</p></div>
+  </div>
+  <div class="usm-cols" style="margin-top:52px">
+    <div class="usm-panel" style="padding:36px 48px">
+      <p class="usm-eyebrow">Waymo’s self-driving equipment per car</p>
+      <div class="cost usm-body" style="margin-top:20px"><span>Total cost</span><b>Under $20,000</b></div>
+      <div class="cost usm-body" style="margin-top:14px"><span>Cameras</span><b>29 → 13</b></div>
+      <div class="cost usm-body" style="margin-top:14px"><span>Lidars</span><b>5 → 4</b></div>
+    </div>
+    <div class="usm-panel" style="padding:36px 48px">
+      <p class="usm-eyebrow">Estimated operating cost per mile</p>
+      <div class="cost usm-body" style="margin-top:20px"><span>Rideshare with a driver</span><b>$1.71</b></div>
+      <div class="cost usm-body" style="margin-top:14px"><span>Waymo</span><b>$1.43</b></div>
+      <div class="cost usm-body" style="margin-top:14px"><span>Tesla</span><b>$0.81</b></div>
+    </div>
+  </div>
+  <p class="usm-caption" style="margin-top:28px">Sources: Lidar News (price per unit); Electrek, February 2026; Morgan Stanley, April 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Lidar measures distance with laser pulses; it is how the car sees in 3D.</li>
+      <li>The $200 units are mass-market sensors for ordinary cars, mostly from Chinese makers.</li>
+      <li>Waymo designs its own lidar and doesn’t publish the price, so its units may cost more.</li>
+      <li>Waymo’s newest equipment costs less than half of what the previous generation did.</li>
+      <li>Waymo credits industry-wide lidar price drops for part of its savings.</li>
+      <li>Tesla uses cameras only, with no lidar, which is a big reason its cars cost less.</li>
+      <li>Morgan Stanley puts a Tesla robotaxi at about $36,000.</li>
+      <li>No company publishes an audited cost per mile, so treat these as educated guesses.</li>
+      <li>I still have a hard time putting faith in the Tesla numbers.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="rivals" data-menu-title="Waymo leads, but rivals are arriving">
+  <p class="usm-eyebrow">Robotaxi rivals</p>
+  <h2 class="usm-h2" style="margin-top:32px">Waymo leads in the U.S., but it is no longer alone</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="rows t3" style="margin-top:44px">
+    <div><p class="usm-eyebrow">Company</p><p class="usm-eyebrow">Where</p><p class="usm-eyebrow">How far along</p></div>
+    <div class="usm-body"><b>Tesla</b><span>Eight cities in Texas and Florida, plus the Bay Area</span><span>Some rides have no one in front; the Bay Area needs a safety driver</span></div>
+    <div class="usm-body"><b>Zoox (Amazon)</b><span>Las Vegas and San Francisco</span><span>Paid rides in Las Vegas in a car with no steering wheel</span></div>
+    <div class="usm-body"><b>Baidu Apollo Go</b><span>Wuhan, Beijing and other Chinese cities, Dubai</span><span>1,000+ cars and 23 million rides to date</span></div>
+    <div class="usm-body"><b>Pony.ai</b><span>Beijing, Guangzhou, Shenzhen</span><span>About 2,000 cars; driverless paid rides</span></div>
+    <div class="usm-body"><b>WeRide</b><span>Beijing, Guangzhou, Abu Dhabi, Dubai</span><span>1,800+ cars; in the Gulf, booked through Uber</span></div>
+  </div>
+  <p class="usm-caption" style="margin-top:28px">Sources: The Charge Port, December 2026; Tesla North, December 2026; Bright Sentience, fall 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Tesla’s Dallas and Houston rides went driverless in April 2026.</li>
+      <li>Tesla says Las Vegas, Jacksonville and Phoenix are next, with no dates.</li>
+      <li>Zoox started charging in August 2026 after federal approval, and is also on the Uber app.</li>
+      <li>The Chinese companies have no public service in the U.S.</li>
+      <li>Smaller U.S. players include May Mobility, Avride, Motional and Nuro, mostly with a person still aboard.</li>
+      <li>GM’s Cruise was an early leader and shut down in December 2024.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="asset-light" data-menu-title="Asset-light firms own little of what they sell">
+  <p class="usm-eyebrow">Asset-light</p>
+  <h2 class="usm-h2" style="margin-top:32px">Asset-light firms lead without owning the usual assets</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="rows" style="margin-top:56px">
+    <div><p class="usm-eyebrow">Firm</p><p class="usm-eyebrow">What it is</p><p class="usm-eyebrow">What it doesn’t own</p></div>
+    <div class="usm-body"><b>Uber</b><span>The world’s largest “taxi service”</span><span>Vehicles for hire</span></div>
+    <div class="usm-body"><b>Airbnb</b><span>The largest accommodations provider</span><span>Hotels or rental properties</span></div>
+    <div class="usm-body"><b>Meta</b><span>The most visited media destination</span><span>The content people come to see</span></div>
+    <div class="usm-body"><b>Shopify, Temu</b><span>Among the most disruptive retailers</span><span>Product inventory</span></div>
+  </div>
+  <p class="usm-caption" style="margin-top:32px">Source: Gallaugher, Information Systems and AI, v12, section 1.1</p>
+  <aside class="notes">
+    <ul>
+      <li>Asset-light means someone else owns the expensive things the business runs on.</li>
+      <li>What these firms do own is the software, the data and the customer relationship.</li>
+      <li>Ask: who pays for the car, the insurance and the gas when you take an Uber?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="light-or-heavy" data-menu-title="Uber is asset-light, Waymo is asset-heavy">
+  <p class="usm-eyebrow">Asset-light</p>
+  <h2 class="usm-h2" style="margin-top:32px">Uber adds drivers; Waymo buys cars</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="usm-cols" style="margin-top:56px">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Uber · asset-light</p>
+  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>Drivers supply the cars</li>
+    <li>Pays a driver only when there is a trip</li>
+    <li>Can add a city quickly, but shares each fare</li>
+  </ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Waymo · asset-heavy</p>
+  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>Waymo owns the cars (7,000+)</li>
+    <li>Pays for each car up front, busy or idle</li>
+    <li>Slower to grow, but no driver to pay</li>
+  </ul>
+    </div>
+  </div>
+  <p class="usm-body" style="margin-top:48px;max-width:1500px"><strong>The line is moving:</strong> Uber has committed more than $10 billion to self-driving, most of it to buy robotaxis.</p>
+  <p class="usm-caption" style="margin-top:24px">Sources: Sacra; Axios, September 2026; TechCrunch, April 2026; Waymo, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Asset-light is a choice with trade-offs, not automatically the better model.</li>
+      <li>An idle Uber costs the driver money; an idle Waymo costs Waymo money.</li>
+      <li>About $7.5 billion of Uber’s total is for buying robotaxis over the next few years.</li>
+      <li>Uber expects outside investors to eventually finance the fleets, which would move it back toward asset-light.</li>
+      <li>Ask: if robotaxis win, does being asset-light still help Uber?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="recurring-topics" data-menu-title="Recurring topics">
+  <p class="usm-eyebrow">Recurring topics</p>
+  <h2 class="usm-h2" style="margin-top:32px">Five topics will keep coming back</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <ul class="usm-list usm-body" style="margin-top:64px">
+    <li>Generative AI (OpenAI, Anthropic, Google)</li>
+    <li>Mag(nificent) 7 (MSFT, GOOG, META, AMZN, NVDA, TSLA, AAPL)</li>
+    <li>Autonomous things (e.g., drones, cars, weapons)</li>
+    <li>Disruption to markets, including labor</li>
+    <li>China</li>
+  </ul>
+  <aside class="notes">
+    <ul>
+      <li>Sometimes you’ll hear the term FAANG, an earlier grouping of tech giants that didn’t include Microsoft, Nvidia, or Tesla.</li>
+      <li>Some analysts will refer to the Mag 6, which is the same group minus Tesla.</li>
+      <li>A newer label, the FAB 10, adds OpenAI, SpaceX and Anthropic to the Mag 7.</li>
+      <li>China is recurring because they are the second largest global player in many B2C industries.</li>
+      <li>They are the largest in several areas of advanced manufacturing, excluding actual chip making and design.</li>
+      <li>They also have a very large but significantly different ecosystem for things like social media and ridesharing (you’ve probably seen TikTok but not WeChat).</li>
+      <li>They have passed us in gaming: about $61 billion in 2026, more than all of North America (Newzoo forecast).</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="class-task" data-menu-title="Class task: Chinese companies you know" style="justify-content:center">
+  <p class="usm-eyebrow">Class task</p>
+  <p class="usm-h1" style="color:var(--navy);max-width:1500px;line-height:1.1;margin-top:48px">Other than TikTok, what <span class="usm-mark">Chinese</span> companies or products are you familiar with?</p>
+  <p class="usm-lead" style="margin-top:64px;max-width:1300px">Talk with people around you for a few minutes and we’ll see if there are some common names.</p>
+  <aside class="notes">
+    <ul>
+      <li>Students might not name some companies they are familiar with.</li>
+      <li>Shein (She + in)</li>
+      <li>Temu</li>
+      <li>Genshin Impact (Cognosphere)</li>
+      <li>Anker</li>
+      <li>DJI drones</li>
+      <li>Geely, which owns Zeekr, the maker of Waymo’s new van</li>
+      <li>TikTok’s U.S. business has been majority American-owned since January 2026.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="young-founders" data-menu-title="Mag 7 founders were young">
+  <p class="usm-eyebrow">Mag 7 founders</p>
+  <h2 class="usm-h2" style="margin-top:32px">Most Mag 7 founders were 30 or younger</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="ages" style="margin-top:56px">
+    <div><p class="n">19</p><p class="usm-body" style="margin-top:12px"><b>Bill Gates</b><br>Microsoft</p></div>
+    <div><p class="n">19</p><p class="usm-body" style="margin-top:12px"><b>Mark Zuckerberg</b><br>Meta</p></div>
+    <div><p class="n">21</p><p class="usm-body" style="margin-top:12px"><b>Steve Jobs</b><br>Apple</p></div>
+    <div><p class="n">25</p><p class="usm-body" style="margin-top:12px"><b>Larry Page, Sergey Brin</b><br>Google</p></div>
+    <div><p class="n">30</p><p class="usm-body" style="margin-top:12px"><b>Jeff Bezos</b><br>Amazon</p></div>
+    <div><p class="n">30</p><p class="usm-body" style="margin-top:12px"><b>Jensen Huang</b><br>Nvidia</p></div>
+    <div><p class="n">32</p><p class="usm-body" style="margin-top:12px"><b>Elon Musk</b><br>Tesla chairman in 2004, CEO in 2008; not a founder</p></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Your book has a section in chapter 1 talking about youth.</li>
+      <li>The entrepreneurial advantages of youth aren’t particular to tech.</li>
+      <li>You are at an age where it is less costly to take risk.</li>
+      <li>You are closer to being a native with digital technologies.</li>
+      <li>By the time a freshman in high school now goes to college, they won’t know what a textbook without an AI helper is.</li>
+      <li>Launch the text and ask it what qualities lead to youth being successful at entrepreneurship.</li>
+      <li>They will be more native than you.</li>
+      <li>Tesla’s actual founders were Martin Eberhard (43) and Marc Tarpenning (39).</li>
+      <li>Musk was Tesla’s largest investor and became chairman, then the board voted to force out Eberhard.</li>
+      <li>Tarpenning left a few months after Eberhard was voted out as CEO.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="skills" data-menu-title="You’ll lose your job to someone who uses AI" style="justify-content:center">
+  <p class="usm-eyebrow">The need for technology-related skills</p>
+  <p class="usm-h1" style="color:var(--navy);max-width:1560px;line-height:1.1;margin-top:48px">“You’re not going to lose your job to an AI; you’ll lose your job to <span class="usm-mark">someone who uses AI</span>”</p>
+  <p class="usm-lead" style="margin-top:64px">Jensen Huang, <a href="https://slashdot.org/story/25/05/09/0815221/nvidia-ceo-you-wont-lose-your-job-to-ai-but-to-someone-who-uses-it">Milken Institute Global Conference</a>, May 2025</p>
+  <aside class="notes">
+    <ul>
+      <li>The chapter 1 section on gaining technology-related skills can be summed up by this single quote.</li>
+      <li>This is really applicable to all technology, but a lot of the talk today is about AI.</li>
+      <li>You can use AI to enhance your learning; you can also use it to short circuit your learning.</li>
+      <li>If I assign an essay because writing it helps you learn, I have no business assigning it as take-home work that AI can write for you.</li>
+      <li>We, the people employed by higher education, are partially responsible for this mess.</li>
+      <li>We’ve told you grades are important and better grades lead to better opportunities.</li>
+      <li>How we assess you and what we assign you has to be rethought, and we are slow at that.</li>
+      <li>Many faculty don’t use AI, or don’t use the paid versions with significantly better models, so they don’t understand what it can do.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="hype-cycle" data-menu-title="The hype cycle">
+  <p class="usm-eyebrow">The hype cycle</p>
+  <h2 class="usm-h2" style="margin-top:32px">Expectations soar, crash, then settle</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <svg viewBox="0 0 1664 720" width="1664" height="720" style="margin-top:32px" role="img" aria-label="Hype cycle: expectations over time in five stages" font-family="Inter, sans-serif"><path d="M60 0V660H1640" fill="none" stroke="var(--ink-muted)" stroke-width="3"/><path d="M70 655C230 620 300 560 370 380C430 210 470 75 560 75C680 75 700 610 860 610C1000 610 1060 390 1300 370C1420 360 1520 358 1630 356" fill="none" stroke="var(--navy)" stroke-width="8"/><text transform="translate(34 330) rotate(-90)" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink-muted)">Expectations</text><text x="850" y="705" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink-muted)">Time</text><circle cx="298" cy="530" r="26" fill="var(--gold)"/><text x="298" y="539" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">1</text><text x="90" y="370" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">Emerging innovation</text><text x="90" y="404" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">“This will change</text><text x="90" y="436" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">everything!”</text><circle cx="560" cy="75" r="26" fill="var(--gold)"/><text x="560" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">2</text><text x="620" y="55" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">Inflated expectations</text><text x="620" y="89" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">“Uh, where’s the ROI?”</text><circle cx="860" cy="610" r="26" fill="var(--gold)"/><text x="860" y="619" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">3</text><text x="745" y="290" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">Trough of</text><text x="745" y="322" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">disillusionment</text><text x="745" y="356" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">“Cut investment.</text><text x="745" y="388" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">It’s garbage!”</text><circle cx="1072" cy="480" r="26" fill="var(--gold)"/><text x="1072" y="489" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">4</text><text x="1115" y="500" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">Slope of enlightenment</text><text x="1115" y="534" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">“Hmm, this stuff is pretty good now.</text><text x="1115" y="566" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">I’m actually seeing benefits.”</text><circle cx="1480" cy="359" r="26" fill="var(--gold)"/><text x="1480" y="368" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">5</text><text x="1270" y="210" text-anchor="start" font-size="26" font-weight="700" fill="var(--navy)">Plateau of productivity</text><text x="1270" y="244" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">“Yeah, pretty much everyone</text><text x="1270" y="276" text-anchor="start" font-size="24" font-weight="400" fill="var(--ink)">that needs it uses it.”</text></svg>
+  <aside class="notes">
+    <ul>
+      <li>Your book talks about this technology hype cycle.</li>
+      <li>While there is hype in AI, I’m not comfortable even trying to say we are anywhere on this curve.</li>
+      <li>I suspect we are somewhere in overhype land, but I’m not confident about that.</li>
+      <li>Your book says driverless cars climbed out of the trough years after the market wrote them off.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide usm-slide--navy" id="adobe" data-menu-title="Adobe and the shifting sands of AI" style="justify-content:center">
+  <span class="usm-edge"></span>
+  <p class="usm-eyebrow">A company caught by the hype and the reality</p>
+  <h2 class="usm-h1" style="margin-top:48px">Adobe and the shifting sands of AI</h2>
+  <p class="usm-lead" style="margin-top:32px">What happens when AI learns to do the job your software does?</p>
+  <aside class="notes">
+    <ul>
+      <li>Adobe has set the standard for creative software for decades.</li>
+      <li>Ask: who here has used Photoshop, Premiere or Acrobat? Who paid for it?</li>
+      <li>We’ll look at three everyday jobs: PDFs, images and video.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-pricing" data-menu-title="What Adobe charges">
+  <p class="usm-eyebrow">Creative Cloud</p>
+  <h2 class="usm-h2" style="margin-top:32px">Adobe rents its tools one at a time or as a bundle</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="three" style="margin-top:52px">
+    <div class="usm-panel"><p class="usm-eyebrow">PDFs</p><p class="big">$19.99</p><p class="usm-body" style="margin-top:8px">Acrobat Pro, per month</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>Create, edit, sign and combine PDFs</li>
+  </ul></div>
+    <div class="usm-panel"><p class="usm-eyebrow">Images</p><p class="big">$22.99</p><p class="usm-body" style="margin-top:8px">Photoshop, per month</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>Retouch, combine and design images</li>
+  </ul></div>
+    <div class="usm-panel"><p class="usm-eyebrow">Video</p><p class="big">$22.99</p><p class="usm-body" style="margin-top:8px">Premiere, per month</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>Cut footage, fix sound, add titles</li>
+  </ul></div>
+  </div>
+  <div class="bundle"><div><p class="usm-eyebrow">The bundle · Creative Cloud Pro</p><p class="usm-body" style="margin-top:12px">All three, plus Illustrator, InDesign, After Effects and more</p></div><p class="big">$69.99<span class="usm-body"> per month</span></p></div>
+  <p class="usm-caption" style="margin-top:28px">Source: Adobe U.S. prices for individuals, December 2026, on annual plans billed monthly</p>
+  <aside class="notes">
+    <ul>
+      <li>Buying the three tools separately costs $65.97 a month, so the bundle is only about $4 more.</li>
+      <li>The bundle comes to about $840 a year.</li>
+      <li>You never own the software; stop paying and you lose the apps.</li>
+      <li>A cheaper version, Creative Cloud Standard, is $54.99 with fewer AI features.</li>
+      <li>Students usually pay much less, which builds the habit early.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-rivals" data-menu-title="Rivals came before the AI wave">
+  <p class="usm-eyebrow">Competition</p>
+  <h2 class="usm-h2" style="margin-top:32px">Free and cheaper rivals were already chipping away</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="rows t3" style="margin-top:44px">
+    <div><p class="usm-eyebrow">Job</p><p class="usm-eyebrow">Open source and free</p><p class="usm-eyebrow">Commercial rivals</p></div>
+    <div class="usm-body"><b>PDFs</b><span>Stirling PDF, LibreOffice Draw</span><span>Canva, Foxit</span></div>
+    <div class="usm-body"><b>Images and design</b><span>GIMP, Krita</span><span>Canva, Affinity, Figma</span></div>
+    <div class="usm-body"><b>Video</b><span>Kdenlive, Shotcut</span><span>DaVinci Resolve, CapCut</span></div>
+  </div>
+  <div class="usm-cols" style="margin-top:48px">
+    <p class="usm-body"><b class="k">Canva</b> has 265 million monthly users. It bought Affinity, a Photoshop rival, and made it free in October 2025.</p>
+    <p class="usm-body"><b class="k">Figma</b> worried Adobe enough to offer $20 billion for it in 2022. Regulators pushed back and Adobe walked away in 2023.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:28px">Sources: Deepak Gupta; PetaPixel; Fortune</p>
+  <aside class="notes">
+    <ul>
+      <li>Open source means anyone can use, read and improve the code for free.</li>
+      <li>The open source tools are capable, but professionals often find them less polished.</li>
+      <li>Canva won people who never wanted to learn Photoshop.</li>
+      <li>DaVinci Resolve isn’t open source, but its free version is good enough for many professionals.</li>
+      <li>Adobe paid Figma a $1 billion breakup fee.</li>
+      <li>Buying Figma would have removed a rival, which is what worried regulators.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-llms" data-menu-title="AI assistants now do the job directly">
+  <p class="usm-eyebrow">New competition</p>
+  <h2 class="usm-h2" style="margin-top:32px">Now you can skip the software and just ask</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="three" style="margin-top:52px">
+    <div class="usm-panel"><p class="usm-eyebrow">PDFs</p><p class="big">Claude</p><p class="usm-body" style="margin-top:8px">Creates and edits PDFs in a chat</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>“Turn these notes into a two-page PDF”</li>
+    <li>“Fix the date on page 3”</li>
+  </ul></div>
+    <div class="usm-panel"><p class="usm-eyebrow">Images</p><p class="big">ChatGPT</p><p class="usm-body" style="margin-top:8px">Generates and edits images in a chat</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>“Remove the person in the background”</li>
+    <li>“Make this look like a movie poster”</li>
+  </ul></div>
+    <div class="usm-panel"><p class="usm-eyebrow">Video</p><p class="big">Claude</p><p class="usm-body" style="margin-top:8px">Runs free tools: FFmpeg and HyperFrames</p>  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>“Trim the pauses and add captions”</li>
+    <li>“Animate my title over the opening”</li>
+  </ul></div>
+  </div>
+  <p class="usm-lead" style="margin-top:52px;color:var(--navy)"><strong>The rival is no longer a cheaper app. It is not needing the app.</strong></p>
+  <p class="usm-caption" style="margin-top:28px">Sources: Neowin, September 2025; OpenAI, March 2025; HeyGen</p>
+  <aside class="notes">
+    <ul>
+      <li>Claude has been able to create and edit PDFs since September 2025.</li>
+      <li>ChatGPT got much better at making and editing images in March 2025.</li>
+      <li>FFmpeg is a free, open source tool that cuts, joins and converts video from typed commands.</li>
+      <li>HyperFrames is open source too; it turns web page code into motion graphics.</li>
+      <li>You describe the edit, and Claude writes and runs the commands.</li>
+      <li>Professionals still want precise control, so this hits casual users first.</li>
+      <li>Ask: when did you last open an app for something you could have asked for?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-open-source" data-menu-title="AI speeds up open source">
+  <p class="usm-eyebrow">New competition</p>
+  <h2 class="usm-h2" style="margin-top:32px">AI also helps the free rivals improve faster</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="mini" style="margin-top:52px;gap:0;justify-content:space-between">
+    <p class="usm-body" style="width:500px"><b>2.5 billion</b>public contributions on GitHub in 2026, up from 1.12 billion</p>
+    <p class="usm-body" style="width:500px"><b>40%+</b>of proposed code changes were started by an AI agent in September 2026, up from 17% in March</p>
+    <p class="usm-body" style="width:500px"><b>52%</b>less time writing code, by open source developers’ own estimates</p>
+  </div>
+  <div class="usm-panel" style="margin-top:64px"><p class="usm-body" style="max-width:none"><strong>The catch:</strong> maintainers say about a quarter of the changes people send them are low-quality “AI slop” that someone still has to review.</p></div>
+  <p class="usm-caption" style="margin-top:28px">Sources: GitHub Octoverse 2026; Linux Foundation survey, October 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Open source projects run on volunteers, so time is their scarcest resource.</li>
+      <li>AI gives small teams more output, which narrows the gap with a company like Adobe.</li>
+      <li>HyperFrames is an example: a new open source tool built for AI agents, with over 100,000 GitHub stars.</li>
+      <li>The 52% is self-reported, so treat it as a rough guide.</li>
+      <li>More code isn’t the same as better software.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-response" data-menu-title="Adobe is joining in">
+  <p class="usm-eyebrow">Adobe’s response</p>
+  <h2 class="usm-h2" style="margin-top:32px">Adobe chose to open up instead of fighting AI</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="usm-cols" style="margin-top:52px">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">AI inside Adobe</p>
+  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>2023: launches Firefly, its own image model, and adds it to Photoshop</li>
+    <li>2025: lets users pick models from OpenAI, Google and others</li>
+    <li>2026: Photoshop and Premiere offer a menu of outside models</li>
+  </ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Adobe inside AI</p>
+  <ul class="usm-list usm-body" style="margin-top:32px">
+    <li>December 2025: Photoshop, Express and Acrobat work inside ChatGPT, free</li>
+    <li>April 2026: more than 50 Adobe tools work inside Claude</li>
+    <li>2026: Acrobat also works inside Gemini</li>
+  </ul>
+    </div>
+  </div>
+  <p class="usm-lead" style="margin-top:52px;max-width:1600px;color:var(--navy)"><strong>If people start with an AI assistant, Adobe wants to be the tool it calls.</strong></p>
+  <p class="usm-caption" style="margin-top:28px">Sources: Adobe; PetaPixel; 24/7 Wall St.</p>
+  <aside class="notes">
+    <ul>
+      <li>This is generally considered the best way to handle a shift like this.</li>
+      <li>Firefly is trained on licensed content, which matters to companies worried about copyright.</li>
+      <li>Offering rivals’ models admits that Adobe’s own model isn’t always the best one.</li>
+      <li>The risk is that the assistant owns the customer and Adobe becomes a part in the background.</li>
+      <li>Ask: if you use Photoshop inside ChatGPT for free, are you Adobe’s customer or OpenAI’s?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-outlook" data-menu-title="It might not be enough">
+  <p class="usm-eyebrow">The predicament</p>
+  <h2 class="usm-h2" style="margin-top:32px">Opening up might not be enough</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div class="mini" style="margin-top:52px;gap:0;justify-content:space-between">
+    <p class="usm-body" style="width:500px"><b>$26.6 billion</b>revenue in fiscal 2026, a record</p>
+    <p class="usm-body" style="width:500px"><b>9.5% → 3%</b>growth in yearly subscription revenue, 2026 actual to 2027 forecast</p>
+    <p class="usm-body" style="width:500px"><b>140 million+</b>people using its creative tools for free</p>
+  </div>
+  <ul class="usm-list usm-body" style="margin-top:56px">
+    <li>Adobe put off a planned Creative Cloud price increase in June 2026</li>
+    <li>It is giving more away for free to bring in new users</li>
+  </ul>
+  <p class="usm-h1" style="font-size:52px;line-height:1.15;color:var(--navy);margin-top:56px;max-width:1500px">Adobe might have to <span class="usm-mark">charge less</span> and live with less revenue.</p>
+  <p class="usm-caption" style="margin-top:28px">Sources: 24/7 Wall St.; The Bay Area Brief; Goldman Sachs via TechFlow; Adobe Q2 2026 earnings call</p>
+  <aside class="notes">
+    <ul>
+      <li>Revenue is still growing; the worry is how fast that growth is fading.</li>
+      <li>Regular price increases used to be a big part of Adobe’s growth.</li>
+      <li>Free users only help if enough of them start paying.</li>
+      <li>A new CEO, Anil Chakravarthy, took over on December 1, 2026.</li>
+      <li>Lower prices are my prediction, not something Adobe has announced.</li>
+      <li>Ask: would you rather keep prices high for fewer customers, or cut them to keep more?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="adobe-stock" data-menu-title="Adobe share price, live">
+  <p class="usm-eyebrow">Adobe share price · 10 years</p>
+  <div class="sk-head"><h2 class="usm-h2">Investors doubt Adobe can keep its lead</h2><div class="sk-btns" role="group" aria-label="Time range"><button data-y="10" aria-pressed="true">10Y</button><button data-y="5" aria-pressed="false">5Y</button><button data-y="2" aria-pressed="false">2Y</button><button data-y="1" aria-pressed="false">1Y</button></div></div>
+  <div class="sk-read"><b id="sk-price"></b><span class="usm-body" id="sk-info"></span></div>
+  <svg id="sk" viewBox="0 0 1664 560" width="1664" height="560" role="img" aria-label="Line chart of Adobe weekly share price with numbered events" data-prevent-swipe></svg>
+  <div id="sk-ev" class="sk-ev"></div>
+  <p class="usm-caption" id="sk-status" style="margin-top:20px"></p>
+  <aside class="notes">
+    <ul>
+      <li>Move over the line to read any week; click a number to see what happened.</li>
+      <li>Use the buttons to zoom in; 2Y shows the AI events best.</li>
+      <li>The peak was in late 2021, before ChatGPT, so AI isn’t the whole story.</li>
+      <li>Higher interest rates hurt most tech stocks in 2022.</li>
+      <li>An event next to a drop doesn’t prove that it caused the drop.</li>
+      <li>Ask: which of these events would you have expected to move the price most?</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live Adobe share price. Yahoo Finance does not let web pages read it directly, so the request goes
+   through the free relay proxy.cors.dev. If that fails, the saved weekly prices below are shown. */
+(function () {
+  var URL_ = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/ADBE?range=10y&interval=1wk';
+  var DAY = 864e5, WEEK = 7 * DAY, NS = 'http://www.w3.org/2000/svg';
+  var SAVED = '103 108 109 111 114 115 117 120 119 120 121 127 128 130 130 129 132 134 135 137 136 142 143 138 138 145 141 142 146 150 147 148 146 148 151 155 155 154 149 149 151 154 176 177 182 182 182 184 180 174 178 175 175 185 195 196 201 196 188 202 210 210 221 226 215 216 219 224 225 222 229 242 238 244 251 251 252 244 244 248 259 258 255 253 254 246 262 264 261 275 261 270 263 249 245 246 240 245 239 226 251 238 230 209 223 226 238 248 245 247 257 259 259 264 255 257 260 266 267 272 271 282 286 278 280 275 271 278 274 299 295 304 309 307 311 294 295 287 282 285 285 278 278 278 277 278 266 271 278 292 298 299 310 306 318 328 331 332 340 350 351 351 366 380 373 345 337 336 295 306 294 319 344 344 344 368 365 385 387 393 407 428 427 443 466 432 430 444 450 448 473 516 492 471 468 480 479 502 503 489 447 495 469 463 477 486 476 503 500 500 485 458 472 459 492 499 479 460 441 444 442 469 483 504 525 516 508 489 487 488 505 505 541 566 580 593 605 606 626 622 631 637 647 659 667 659 654 623 577 577 610 644 650 663 658 688 662 617 654 557 570 567 511 521 500 518 514 474 443 466 452 416 453 432 458 445 420 409 396 391 405 399 428 430 394 361 388 368 389 380 402 410 433 446 425 381 368 395 300 285 275 289 288 306 326 286 341 331 334 342 331 339 338 337 333 344 356 371 379 371 357 321 344 329 358 375 385 381 379 378 378 348 335 371 415 436 454 495 485 489 485 515 520 529 527 508 508 525 563 560 529 513 510 527 549 541 508 564 597 603 619 612 610 585 599 597 565 597 612 614 635 627 547 553 571 552 492 500 505 485 474 465 478 486 482 483 475 445 465 525 533 556 578 559 551 542 526 536 553 558 574 563 537 522 515 507 495 495 484 483 495 503 512 516 553 466 447 446 431 406 430 435 437 433 460 444 439 449 395 387 386 349 352 349 368 381 383 417 408 415 417 392 377 386 379 363 366 371 348 341 355 362 357 349 349 366 360 347 338 333 354 340 327 331 324 320 346 356 356 354 333 334 296 301 293 268 264 259 262 284 249 248 235 243 225 244 245 251 253 248 245 259 251 204 195 203 220 224 237 225 250 265 264 275 292 267 252 249 235 238 242 245 264 250 239 243 218 235 219 208 205 209 207 204'.split(' ').map(Number), START = Date.UTC(2016, 11, 26, 5);
+  var data = SAVED.map(function (p, i) { return [START + i * WEEK, p]; });
+  data[data.length - 1] = [Date.UTC(2026, 11, 29, 17), 203.79];
+  var EV = [["2022-09-15", "Offers $20B for Figma"], ["2022-11-30", "ChatGPT launches"], ["2023-03-21", "Firefly launches"], ["2023-12-18", "Drops the Figma deal"], ["2025-03-25", "ChatGPT edits images"], ["2025-04-24", "Opens to outside models"], ["2025-09-09", "Claude edits PDFs"], ["2025-10-30", "Canva makes Affinity free"], ["2025-12-10", "Adobe inside ChatGPT"], ["2026-04-28", "Adobe inside Claude"], ["2026-06-11", "Price increase put off"], ["2026-12-09", "Weak 2027 forecast"]].map(function (e) { return { t: Date.parse(e[0] + 'T16:00Z'), s: e[1] }; });
+  var svg = document.getElementById('sk'), price = document.getElementById('sk-price'), info = document.getElementById('sk-info'),
+      evBox = document.getElementById('sk-ev'), status = document.getElementById('sk-status');
+  var years = 10, sel = -1, view, X, Y, L = 90, R = 1650, T = 20, B = 510, hover, busy = false, last = 0;
+  function fmt(t, o) { return new Date(t).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function usd(p) { return '$' + (p % 1 ? p.toFixed(2) : p); }
+  function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+  function at(t) { var i = data.length - 1; while (i > 0 && data[i][0] > t) i--; return data[i]; }
+  function idle() {
+    var now = data[data.length - 1], pk = data.reduce(function (a, b) { return b[1] > a[1] ? b : a; }), ch = Math.round((now[1] / view[0][1] - 1) * 100);
+    price.textContent = usd(now[1]);
+    info.textContent = (ch >= 0 ? 'Up ' : 'Down ') + Math.abs(ch) + '% over ' + (years === 1 ? '1 year' : years + ' years') + ', and ' + Math.round((1 - now[1] / pk[1]) * 100) + '% below its peak in ' + fmt(pk[0], { month: 'long', year: 'numeric' });
+  }
+  function show(i) {
+    sel = i; draw();
+    if (i >= 0) { price.textContent = usd(at(EV[i].t)[1]); info.textContent = fmt(EV[i].t) + ': ' + EV[i].s + ' (closing price that week)'; }
+  }
+  function draw() {
+    var end = data[data.length - 1][0], from = Math.max(data[0][0], end - years * 365.25 * DAY);
+    view = data.filter(function (d) { return d[0] >= from; }); from = view[0][0];
+    var top = Math.max.apply(null, view.map(function (d) { return d[1]; })), step = top > 400 ? 200 : 100, max = Math.ceil(top * 1.12 / step) * step;
+    X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+    svg.textContent = '';
+    for (var g = 0; g <= max; g += step) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+    var y0 = new Date(from).getUTCFullYear(), y1 = new Date(end).getUTCFullYear();
+    if (years > 2) for (var y = y0 + 1; y <= y1; y++) el('text', { x: X(Date.UTC(y, 0, 1)), y: 545, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, y);
+    else for (var m = new Date(from).getUTCMonth() + 1, t; (t = Date.UTC(y0, m, 1)) < end; m++) if (m % 3 === 0) el('text', { x: X(t), y: 545, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(t + DAY, { month: 'short', year: 'numeric' }));
+    el('path', { d: view.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    var placed = [];
+    EV.forEach(function (e, i) {
+      var btn = evBox.children[i], inView = e.t >= from; btn.disabled = !inView; btn.className = i === sel && inView ? 'on' : '';
+      if (!inView) return;
+      var x = Math.min(X(e.t), R - 18), py = Y(at(e.t)[1]), my = Math.max(T + 18, py - 56);
+      while (placed.some(function (q) { return Math.abs(q[0] - x) < 40 && Math.abs(q[1] - my) < 40; })) my -= 42;
+      if (my < T + 18) { my = py + 56; while (placed.some(function (q) { return Math.abs(q[0] - x) < 40 && Math.abs(q[1] - my) < 40; })) my += 42; }
+      placed.push([x, my]);
+      var G = el('g', { style: 'cursor:pointer' });
+      el('line', { x1: x, x2: x, y1: my, y2: py, stroke: 'var(--ink-muted)', 'stroke-width': 2 }, null, G);
+      el('circle', { cx: x, cy: my, r: 18, fill: i === sel ? 'var(--navy)' : 'var(--gold)' }, null, G);
+      el('text', { x: x, y: my + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: i === sel ? 'var(--gold)' : 'var(--navy)' }, i + 1, G);
+      G.addEventListener('click', function (ev) { ev.stopPropagation(); show(i); });
+    });
+    hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+    el('line', { y1: T, y2: B, stroke: 'var(--ink-muted)', 'stroke-width': 2 }, null, hover); el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+    idle();
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var m = svg.getScreenCTM(); if (!m) return;
+    var x = (e.clientX - m.e) / m.a, best = view.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+    hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('x1', X(best[0])); hover.firstChild.setAttribute('x2', X(best[0]));
+    hover.lastChild.setAttribute('cx', X(best[0])); hover.lastChild.setAttribute('cy', Y(best[1]));
+    price.textContent = usd(best[1]); info.textContent = best === data[data.length - 1] ? 'Latest price' : 'Closing price, week of ' + fmt(best[0]);
+  });
+  svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); if (sel >= 0) show(sel); else idle(); });
+  svg.addEventListener('click', function () { show(-1); });
+  document.querySelectorAll('.sk-btns button').forEach(function (b) {
+    b.addEventListener('click', function () { years = +b.dataset.y; document.querySelectorAll('.sk-btns button').forEach(function (c) { c.setAttribute('aria-pressed', c === b); }); show(-1); b.blur(); });
+  });
+  EV.forEach(function (e, i) { var b = document.createElement('button'), n = document.createElement('b'); n.textContent = i + 1; b.append(n, e.s); b.addEventListener('click', function () { show(sel === i ? -1 : i); b.blur(); }); evBox.append(b); });
+  function saved() { status.textContent = 'Saved copy through December 29, 2026, because the live feed did not load. Source: Yahoo Finance, weekly prices'; }
+  function load() {
+    if (busy || Date.now() - last < 6e4) return; busy = true;
+    if (!last) status.textContent = 'Loading live prices from Yahoo Finance';
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+    fetch(URL_, { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+      if (r.meta.symbol !== 'ADBE') throw 0;
+      r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+      if (d.length < 400) throw 0;
+      data = d; last = Date.now(); show(sel);
+      status.textContent = 'Live from Yahoo Finance, weekly prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    }).catch(function () { if (!last) saved(); }).then(function () { clearTimeout(timer); busy = false; });
+  }
+  function active() { var s = Reveal.getCurrentSlide(); return s && s.id === 'adobe-stock'; }
+  draw(); saved(); status.textContent = 'Source: Yahoo Finance, weekly prices';
+  Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+  setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
