@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Disruptive innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+.k { color: var(--navy); }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 400px 1fr 400px; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; font-size: 30px; line-height: 1.3; }
+.rows b { color: var(--navy); }
+.mini { display: flex; justify-content: space-between; }
+.mini p { width: 500px; }
+.mini b { display: block; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+/* Timelines */
+.tl { position: relative; flex: none; width: 1664px; }
+.tl > * { position: absolute; }
+.tl i { display: block; background: var(--navy); }
+.tl i.mid { background: var(--ink-muted); }
+.tl i.gold { background: var(--gold); }
+.tl i.rule { background: var(--line); }
+.tl b { display: block; font-size: 34px; line-height: 1.2; color: var(--navy); }
+.tl p { font-size: 28px; line-height: 1.3; }
+/* Horizontal bars */
+.bars { display: grid; grid-template-columns: 340px 1fr; gap: 28px 32px; align-items: center; }
+.bars > div { display: flex; align-items: center; gap: 24px; }
+.bars i { display: block; height: 52px; background: var(--ink-muted); flex: none; }
+.bars i.top { background: var(--gold); }
+.bars b { color: var(--navy); }
+.bars .usm-body { max-width: none; }
+/* Dated steps */
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.dates > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.dates .last { border-color: var(--gold); }
+.dates b { display: block; font-size: 36px; line-height: 1.2; color: var(--navy); }
+.dates p { font-size: 28px; line-height: 1.35; margin-top: 16px; }
+.video { flex: none; width: 1312px; height: 738px; margin-top: 32px; border: 0; background: var(--surface-subtle); }
+#sk { flex: none; margin-top: 16px; }
+#sk text { font-family: var(--font-sans); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 20px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+
+/* This deck */
+.q { display: flex; flex-direction: column; }
+.q blockquote { font-size: 40px; line-height: 1.35; font-weight: 500; color: var(--navy); border-left: 8px solid var(--gold); padding-left: 36px; min-height: 216px; }
+.q > .usm-body { margin-top: 32px; padding-left: 44px; font-size: 28px; }
+.q > .usm-body b { color: var(--navy); }
+.out { background: var(--surface-subtle); padding: 28px 44px; margin-top: 32px; min-height: 236px; box-sizing: border-box; }
+.big { font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); margin: 16px 0 8px; }
+.vrio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.vrio > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px 32px 36px; }
+.vrio > .no { border-color: var(--gold); }
+.let { font-size: 112px; line-height: 1; font-weight: 800; color: var(--navy); }
+.nm { font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 16px; }
+.ask { font-size: 26px; line-height: 1.3; color: var(--ink-muted); margin-top: 8px; }
+.vrio .usm-body { font-size: 28px; line-height: 1.35; margin-top: 28px; }
+.tl .dot { width: 28px; height: 28px; border-radius: 50%; }
+.tl .d { font-size: 24px; color: var(--ink-muted); }
+.rows.r4 > div { grid-template-columns: 290px 340px 470px 1fr; gap: 32px; padding: 24px 0; }
+.rows.r3 > div { grid-template-columns: 440px 1fr 500px; padding: 22px 0; }
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+.ar { display: flex; align-items: center; height: 120px; box-sizing: border-box; padding: 0 44px 0 48px; background: var(--navy); color: var(--on-navy); font-size: 28px; line-height: 1.15; font-weight: 700; clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%); }
+.ar.g { background: var(--gold); color: var(--on-gold); }
+.chain .usm-body { font-size: 28px; line-height: 1.35; margin-top: 24px; padding: 0 20px 0 12px; }
+.fbox { box-sizing: border-box; background: var(--surface-subtle); border: 4px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
+.fbox p { font-size: 28px; margin-top: 8px; }
+.fbox.hot { background: var(--gold); border-color: var(--gold); }
+.fbox.hot p { color: var(--on-gold); }
+.stack { display: grid; gap: 16px; }
+.stack > div { display: grid; grid-template-columns: 400px 1fr 380px; gap: 40px; align-items: center; min-height: 140px; padding: 16px 40px; box-sizing: border-box; background: var(--surface-subtle); font-size: 30px; line-height: 1.3; }
+.stack b { font-size: 36px; color: var(--navy); }
+.stack span { color: var(--ink-muted); }
+.stack .g { background: var(--gold); color: var(--on-gold); }
+.stack .g span { color: var(--on-gold); }
+
+/* Netflix deck */
+.dense { display: grid; grid-template-columns: 560px 1fr; gap: 10px 28px; align-items: center; font-size: 26px; line-height: 1.2; }
+.dense > div { display: flex; align-items: center; gap: 18px; }
+.dense i { display: block; height: 30px; background: var(--ink-muted); flex: none; }
+.dense i.top { background: var(--gold); }
+.dense b { color: var(--navy); }
+.dense span { color: var(--ink-muted); }
+.grid { display: grid; grid-template-columns: 190px repeat(5, 200px) 1fr; gap: 12px; }
+.grid > * { height: 76px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative; font-size: 36px; background: var(--surface-subtle); color: var(--ink); }
+.grid > .h { background: none; font-size: 26px; font-weight: 700; color: var(--navy); text-align: center; height: 48px; }
+.grid > .n { background: none; justify-content: flex-start; font-weight: 700; color: var(--navy); font-size: 32px; }
+.grid > .s { background: none; justify-content: flex-start; padding-left: 20px; font-size: 28px; }
+.grid > .you { background: var(--navy); color: var(--on-navy); }
+.grid .pred { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--on-gold); font-weight: 800; }
+.chg { display: grid; grid-template-columns: 400px 190px 190px 1fr; align-items: center; font-size: 30px; line-height: 1.2; }
+.chg > * { height: 58px; box-sizing: border-box; display: flex; align-items: center; border-bottom: 2px solid var(--line); }
+.chg > .hd { height: 48px; align-items: flex-start; }
+.chg b { color: var(--navy); }
+.chg .bar { position: relative; }
+.chg .bar i { position: absolute; top: 12px; height: 32px; background: var(--ink-muted); }
+.chg .bar i.top { background: var(--navy); }
+.chg .bar i.bad { background: var(--gold); }
+.chg .bar b { position: absolute; top: 9px; }
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.cols4 > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px; min-height: 440px; box-sizing: border-box; }
+.cols4 .big { font-size: 58px; white-space: nowrap; }
+.cols4 .usm-body { font-size: 28px; line-height: 1.35; margin-top: 20px; }
+.colch { display: flex; align-items: flex-end; gap: 36px; height: 400px; border-bottom: 2px solid var(--line); }
+.colch > div { width: 160px; text-align: center; }
+.colch b { font-size: 34px; color: var(--navy); }
+.colch i { display: block; margin-top: 10px; background: var(--ink-muted); }
+.colch i.top { background: var(--navy); }
+.colch i.gold { background: var(--gold); }
+.colx { display: flex; gap: 36px; margin-top: 12px; }
+.colx p { width: 160px; text-align: center; font-size: 24px; line-height: 1.25; color: var(--ink-muted); }
+.rows.w > div { grid-template-columns: 420px 470px 1fr; padding: 22px 0; }
+.rows.t > div { grid-template-columns: 560px 300px 300px 1fr; padding: 12px 0; }
+
+/* Disruption deck */
+.chart { flex: none; }
+.chart text { font-family: var(--font-sans); }
+.lc { flex: none; margin-top: 16px; }
+.lc text { font-family: var(--font-sans); }
+.verd > div { grid-template-columns: 300px 420px 1fr !important; padding: 20px 0 !important; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.pair > div { background: var(--surface-subtle); border-top: 8px solid var(--navy); padding: 32px 40px 36px; box-sizing: border-box; }
+.pair > .g { border-color: var(--gold); }
+.pair .usm-list { margin-top: 24px; font-size: 30px; line-height: 1.35; }
+.pair .t { font-size: 38px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 14px; }
+.ph { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.ph img { width: 100%; height: 560px; object-fit: cover; display: block; }
+.ph p { margin-top: 16px; }
+.ocean { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.ocean > p { box-sizing: border-box; height: 92px; display: flex; align-items: center; padding: 0 36px; font-size: 32px; line-height: 1.2; background: var(--surface-subtle); }
+.ocean > .h { background: var(--ink-muted); color: var(--on-navy); font-weight: 700; font-size: 36px; }
+.ocean > .hb { background: var(--navy); color: var(--on-navy); }
+.ocean > .b { border-left: 8px solid var(--navy); color: var(--navy); font-weight: 500; }
+.ocean > .r { border-left: 8px solid var(--ink-muted); }
+.flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; align-items: stretch; }
+.flow > div { background: var(--surface-subtle); border-top: 8px solid var(--navy); padding: 24px 28px; box-sizing: border-box; min-height: 200px; }
+.flow > div.g { border-color: var(--gold); }
+.flow > i { align-self: center; justify-self: center; width: 0; height: 0; border: 14px solid transparent; border-left-color: var(--navy); margin-left: 14px; }
+.flow b { display: block; font-size: 34px; color: var(--navy); }
+.flow p { font-size: 28px; line-height: 1.3; margin-top: 10px; }
+.quote { font-size: 44px; line-height: 1.35; font-weight: 500; color: var(--navy); border-left: 8px solid var(--gold); padding-left: 40px; max-width: 1540px; }
+.ytd { display: grid; grid-template-columns: 300px 1fr; row-gap: 9px; align-items: center; font-size: 28px; line-height: 1.2; }
+.ytd > b { color: var(--navy); }
+.ytd > div { position: relative; height: 40px; }
+.ytd i { position: absolute; top: 4px; height: 32px; background: var(--ink-muted); }
+.ytd i.up { background: var(--navy); }
+.ytd i.ix { background: var(--gold); }
+.ytd span { position: absolute; top: 3px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.wide .colch > div, .wide .colx p { width: 230px; }
+.two > div { grid-template-columns: 1fr 1fr !important; gap: 64px !important; padding: 20px 0 !important; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Disruptive innovation" style="justify-content:flex-end">
+  <img src="images/robo_cabbie.jpg" alt="A taxi driver shaking a fist at a driverless robotaxi" style="position:absolute;right:0;top:0;width:1200px;height:1080px;object-fit:cover;object-position:50% 50%">
+  <div class="usm-stack-4" style="width:580px">
+    <h1 class="usm-h1" style="font-size:92px">Disruptive innovation</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Why is this driver so angry?</li>
+      <li>Taxi drivers have already been through this once, with Uber and Lyft. Now the driver might go away completely.</li>
+      <li>Today we’ll use “disruption” in two ways: the everyday word, and a specific theory from Clay Christensen. They don’t mean the same thing.</li>
+      <li>Then we’ll use the theory on something happening right now: whether the AI companies are disrupting software.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="medallions" data-menu-title="Taxi medallions">
+  <p class="usm-eyebrow">New York City taxis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">New York limited its cabs with medallions</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+<div style="display:grid;grid-template-columns:1fr 620px;gap:80px;align-items:start"><ul class="usm-list usm-body" style="max-width:1550px;max-width:940px"><li><b class="k">Limited number:</b> scarcity to limit congestion</li><li><b class="k">Fare rates:</b> price controls to protect consumers</li><li><b class="k">Service and safety:</b> vehicle rules and background checks</li><li><b class="k">Fairness:</b> fines for refusing passengers</li><li><b class="k">Recourse:</b> complaints, and labor protection for drivers</li></ul><img src="images/medallion.jpg" alt="A New York City taxi medallion fixed to a yellow hood" style="width:620px;height:470px;object-fit:cover"></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">There are 13,587 medallions. A yellow cab can’t operate without one</p>
+  <aside class="notes">
+    <ul>
+      <li>Let’s look at cab regulations to help us understand disruption.</li>
+      <li>If you look at pre-Uber, becoming a NYC cabbie was a low-skill job. You mostly needed a license.</li>
+      <li>There are other regulations and reasons, but these are some of the more common ones.</li>
+      <li>Many drivers don’t own medallions, but worked for companies that owned them.</li>
+      <li>A common path to ownership: an extended family of immigrant cabbies pooled resources and took out loans to buy a medallion.</li>
+      <li>They reinvested the revenue to buy more medallions. When they ran out of family to drive, they leased cabs to other drivers for a fee.</li>
+      <li>For medallion holders, it was hard work but a decent living.</li>
+      <li>For non-medallion drivers, it was hard work and not a decent living.</li>
+      <li>The drivers’ union is the New York Taxi Workers Alliance (NYTWA).</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="medallion-price" data-menu-title="Medallion prices">
+  <p class="usm-eyebrow">New York City taxis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">A $1 million medallion now sells for about $107,000</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<svg class="chart" viewBox="0 0 1664 590" width="1664" height="590" role="img" aria-label="Line chart of average New York taxi medallion prices, 1990 to 2025"><line x1="130" x2="1400" y1="540" y2="540" stroke="var(--line)" stroke-width="2"/><text x="114" y="548" text-anchor="end" font-size="24" fill="var(--ink-muted)">$0</text><line x1="130" x2="1400" y1="424" y2="424" stroke="var(--line)" stroke-width="2"/><text x="114" y="432" text-anchor="end" font-size="24" fill="var(--ink-muted)">$250K</text><line x1="130" x2="1400" y1="308" y2="308" stroke="var(--line)" stroke-width="2"/><text x="114" y="316" text-anchor="end" font-size="24" fill="var(--ink-muted)">$500K</text><line x1="130" x2="1400" y1="192" y2="192" stroke="var(--line)" stroke-width="2"/><text x="114" y="200" text-anchor="end" font-size="24" fill="var(--ink-muted)">$750K</text><line x1="130" x2="1400" y1="76" y2="76" stroke="var(--line)" stroke-width="2"/><text x="114" y="84" text-anchor="end" font-size="24" fill="var(--ink-muted)">$1M</text><text x="130" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">1990</text><text x="306" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">1995</text><text x="483" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2000</text><text x="659" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2005</text><text x="836" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2010</text><text x="1012" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2015</text><text x="1188" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2020</text><text x="1365" y="578" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2025</text><path d="M149.4 455.4L155.5 455.4L161.6 455.4L167.7 455.9L173.8 455.9L180.0 456.3L186.1 456.3L192.2 456.8L198.3 456.8L204.4 456.8L210.5 457.3L216.7 457.3L222.8 457.3L228.9 457.3L235.0 457.3L241.1 457.3L247.3 457.3L253.4 457.3L259.5 457.3L265.6 457.7L271.7 457.7L277.8 457.7L284.0 457.7L290.1 458.6L296.2 458.6L302.3 458.6L308.4 458.6L314.5 459.1L320.7 459.1L326.8 459.1L332.9 459.1L339.0 458.6L345.1 458.6L351.3 457.7L357.4 457.7L363.5 457.7L369.6 457.3L375.7 457.3L381.8 456.3L388.0 455.9L394.1 455.9L400.2 455.4L406.3 454.9L412.4 454.5L418.5 454.0L424.7 453.6L430.8 453.6L436.9 453.6L443.0 453.1L449.1 452.6L455.2 452.6L461.4 452.6L467.5 452.6L473.6 452.6L479.7 452.6L485.8 452.6L492.0 453.6L498.1 453.6L504.2 453.6L510.3 453.6L516.4 454.0L522.5 454.0L528.7 454.5L534.8 454.5L540.9 454.5L547.0 454.0L553.1 454.0L559.2 453.6L565.4 453.6L571.5 453.6L577.6 452.6L583.7 451.7L589.8 450.8L596.0 449.9L602.1 448.9L608.2 444.3L614.3 436.9L620.4 430.0L626.5 424.4L632.7 420.3L638.8 412.0L644.9 402.7L651.0 395.8L657.1 389.8L663.2 387.5L669.4 386.5L675.5 385.1L681.6 382.8L687.7 378.7L693.8 376.4L700.0 372.2L706.1 366.2L712.2 356.9L718.3 351.9L724.4 350.0L730.5 347.2L736.7 345.4L742.8 343.5L748.9 343.1L755.0 343.5L761.1 342.6L767.2 340.3L773.4 334.3L779.5 317.2L785.6 297.3L791.7 288.1L797.8 283.0L803.9 279.8L810.1 276.5L816.2 275.1L822.3 273.7L828.4 271.0L834.5 268.7L840.7 265.4L846.8 261.3L852.9 258.0L859.0 255.3L865.1 250.6L871.2 244.2L877.4 235.4L883.5 228.4L889.6 223.4L895.7 218.7L901.8 215.5L907.9 213.7L914.1 213.7L920.2 213.2L926.3 207.6L932.4 188.2L938.5 160.0L944.7 117.5L950.8 87.5L956.9 73.6L963.0 82.4L969.1 99.5L975.2 95.3L981.4 76.4L987.5 77.3L993.6 97.6L999.7 130.0L1005.8 152.6L1011.9 175.7L1018.1 193.3L1024.2 221.0L1030.3 233.1L1036.4 225.7L1042.5 226.1L1048.6 265.0L1054.8 300.6L1060.9 286.7L1067.0 277.9L1073.1 285.8L1079.2 314.4L1085.4 362.0L1091.5 383.8L1097.6 393.0L1103.7 429.5L1109.8 441.5L1115.9 449.9L1122.1 454.0L1128.2 455.9L1134.3 458.2L1140.4 460.5L1146.5 461.9L1152.6 465.6L1158.8 472.0L1164.9 479.0L1171.0 485.9L1177.1 492.9L1183.2 498.4L1189.4 503.0L1195.5 503.0L1201.6 503.5L1207.7 503.5L1213.8 504.4L1219.9 503.9" fill="none" stroke="var(--navy)" stroke-width="7" stroke-linejoin="round"/><path d="M1219.9 503.9L1347.1 491.6L1382.4 490.5" fill="none" stroke="var(--navy)" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round"/><circle cx="624" cy="424" r="12" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="599.8888888888889" y="350.43759630200304" text-anchor="end" font-size="30" font-weight="700" fill="var(--navy)">2004: the bubble forms</text><text x="599.8888888888889" y="384.43759630200304" text-anchor="end" font-size="26" fill="var(--ink-muted)">Drivers take bigger and bigger loans</text><circle cx="885" cy="228" r="12" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="860.9444444444476" y="174.44375963020025" text-anchor="end" font-size="30" font-weight="700" fill="var(--navy)">2011: Uber arrives</text><text x="860.9444444444476" y="208.44375963020025" text-anchor="end" font-size="26" fill="var(--ink-muted)">Prices keep rising for three years</text><text x="1023.8333333333301" y="78.36363636363637" text-anchor="start" font-size="30" font-weight="700" fill="var(--navy)">2014: over $1 million</text><text x="1023.8333333333301" y="112.36363636363637" text-anchor="start" font-size="26" fill="var(--ink-muted)">Then the crash</text><circle cx="1382" cy="490" r="12" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="1412.361111111111" y="482.4558181818182" text-anchor="start" font-size="30" font-weight="700" fill="var(--navy)">2025: $106,860</text><text x="1412.361111111111" y="516.4558181818181" text-anchor="start" font-size="26" fill="var(--ink-muted)">Average sale</text></svg>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Redrawn from Financial Times research, 1990 to 2021. 2024 and 2025: Marblegate Capital annual report</p>
+  <aside class="notes">
+    <ul>
+      <li>Is this disruption? In the everyday sense, clearly yes.</li>
+      <li>But look at the timing. Uber arrived in 2011 and the price kept climbing until 2014.</li>
+      <li>A New York Times investigation found that reckless lending inflated the price. Uber is what popped it, not the only thing that caused it.</li>
+      <li>About 950 drivers went bankrupt, and several took their own lives.</li>
+      <li>Many of the companies went bankrupt too. Marblegate, which was the largest holder of medallion loans, now owns or holds loans on about 29% of all medallions.</li>
+      <li>Prices have been fairly steady for the last two years, at around a tenth of the peak.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="ridesharing" data-menu-title="Ridesharing’s impact">
+  <p class="usm-eyebrow">Ridesharing</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">How has ridesharing affected the New York commuter?</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="cols4" style="grid-template-columns:repeat(3,1fr)">
+    <div class="fragment"><p class="usm-eyebrow">Traffic</p><p class="big">About 60%</p><p class="usm-body">of rideshare users in big cities would otherwise have taken transit, walked, biked or stayed home</p></div>
+    <div class="fragment" style="border-color:var(--gold)"><p class="usm-eyebrow">Access</p><p class="big">10% vs. 30%+</p><p class="usm-body">of pickups outside Manhattan: about 10% for yellow cabs, over 30% for Uber by late 2015</p></div>
+    <div class="fragment"><p class="usm-eyebrow">Cost</p><p class="usm-body" style="margin-top:36px;font-size:32px">Most commuters spend more: trains and buses are cheaper, just less convenient</p></div></div><ul class="usm-list usm-body" style="max-width:1550px;margin-top:44px"><li>Since the city began charging a toll to drive into lower Manhattan in 2025, traffic there moves about 5% faster</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Schaller, The New Automobility, 2018; Gorback, Your Uber Has Arrived (Wharton); NYC Taxi and Limousine Commission, February 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Ask the question first, then click for each one.</li>
+      <li>60% of rideshare trips would otherwise have been public transportation, walking, biking, or not made at all.</li>
+      <li>If you used it as a bus substitute, your commute time went down.</li>
+      <li>But average Manhattan bus commutes took longer. Why? Congestion.</li>
+      <li>On the upside, access improved in some areas.</li>
+      <li>For example, Brownsville, Brooklyn is one of the highest crime areas in NYC.</li>
+      <li>You are getting in a cab in Manhattan and they ask where to. You say Brownsville, and the driver refuses.</li>
+      <li>Technically illegal to do, but common nonetheless.</li>
+      <li>Post ridesharing, access went way up.</li>
+      <li>You hail an Uber on the app, and you are a “safer” prospect because you are vetted through the app.</li>
+      <li>There is often surge pricing to and from bad neighborhoods due to low driver supply, so the driver makes more money.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="sketchy" data-menu-title="But my driver is sketchy">
+  <p class="usm-eyebrow">Ridesharing</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Is a rideshare driver sketchier? The data can’t tell us</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:72px">
+<ul class="usm-list usm-body" style="max-width:1550px;font-size:38px;row-gap:28px"><li>No national data compares assaults in taxis and rideshares</li><li><b class="k">Consumers</b> have benefited</li><li><b class="k">City streets</b> have not</li><li><b class="k">Medallion owners</b> have not</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: U.S. Government Accountability Office, report GAO-26-108552, 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The government’s own auditors looked at this in 2026 and said the available city data is not complete or comparable.</li>
+      <li>Chicago police data for 2023 to 2025 shows more assaults tied to rideshares than taxis, but rideshares also give far more rides.</li>
+      <li>So be careful with anyone who tells you one is safer, in either direction.</li>
+      <li>It didn’t help that the taxi industry in NYC was somewhat corrupt.</li>
+      <li>If you didn’t have a medallion, you often had to bribe the dispatcher to get a car.</li>
+      <li>So who won and who lost? Consumers won. The streets and the medallion owners didn’t.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="robots" data-menu-title="What if the driver is a robot?">
+  <p class="usm-eyebrow">Class discussion</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">What happens to New York when the driver is a robot?</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="pair"><div><p class="usm-eyebrow">Human drivers</p><p class="t">Break small rules to make the street work</p><ul class="usm-list"><li>Double-park to drop you off</li><li>Idle in no-standing zones</li><li>Wait at bus stops and hydrants</li></ul></div><div class="g fragment"><p class="usm-eyebrow">Robotaxis</p><p class="t">Are programmed to follow the rules</p><ul class="usm-list"><li>So where do they stop?</li><li>Where do they wait between rides?</li><li>Or do they just keep driving around?</li></ul></div></div><p class="usm-lead" style="color:var(--navy);margin-top:52px;max-width:1600px">Nobody can run a robotaxi service in New York City yet. The city started a task force on December 18, 2026 to study it.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: New York City Mayor’s Office, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Let’s assume self-driving cars replace drivers. What might the impact be on NYC?</li>
+      <li>NYC laws are not made for rideshare or cabs.</li>
+      <li>Both will consistently double-park, idle in no-standing zones, and hang around bus stops or hydrants.</li>
+      <li>They are technically breaking the law.</li>
+      <li>This law breaking actually creates a functional benefit due to the infrastructure constraints.</li>
+      <li>Robots mostly don’t break the law. NYC will have to create staging areas, or vehicle miles traveled will likely increase with the robots.</li>
+      <li>Waymo is the only company that has gotten a permit to even test here, and state law still requires a person behind the wheel.</li>
+      <li>The task force holds public hearings in every borough, starting in March.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="theory" data-menu-title="Christensen’s theory">
+  <p class="usm-eyebrow">Disruptive innovation theory</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Disruptors start where the incumbent doesn’t care</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:24px">
+<svg class="chart" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Christensen’s model: an incumbent improves past what customers need while a cheaper entrant improves from below; a second chart shows a new market of non-customers"><line x1="60" y1="540" x2="60" y2="40" stroke="var(--ink-muted)" stroke-width="4"/><polygon points="60.0,29.6 67.4,42.5 52.6,42.5" fill="var(--ink-muted)"/><line x1="60" y1="540" x2="930" y2="540" stroke="var(--ink-muted)" stroke-width="4"/><polygon points="940.4,540.0 927.5,547.4 927.5,532.6" fill="var(--ink-muted)"/><text x="20" y="24" font-size="26" font-weight="700" fill="var(--navy)" text-anchor="start">Performance</text><text x="930" y="580" font-size="26" font-weight="700" fill="var(--navy)" text-anchor="end">Time</text><line x1="60" y1="200" x2="920" y2="140" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><text x="940" y="149" font-size="26" font-weight="400" fill="var(--ink-muted)" text-anchor="start">High-end customers</text><line x1="60" y1="290" x2="920" y2="230" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><text x="940" y="239" font-size="26" font-weight="400" fill="var(--ink-muted)" text-anchor="start">Average customers</text><line x1="60" y1="380" x2="920" y2="320" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><text x="940" y="329" font-size="26" font-weight="400" fill="var(--ink-muted)" text-anchor="start">Good enough</text><line x1="60" y1="310" x2="850" y2="62" stroke="var(--navy)" stroke-width="9"/><polygon points="872.3,55.0 849.6,79.5 839.6,47.9" fill="var(--navy)"/><text x="90" y="80" font-size="28" font-weight="700" fill="var(--navy)" text-anchor="start">The incumbent keeps improving</text><text x="90" y="114" font-size="24" font-weight="400" fill="var(--ink-muted)" text-anchor="start">(sustaining innovation)</text><g class="fragment" data-fragment-index="1"><line x1="330" y1="490" x2="880" y2="238" stroke="var(--gold)" stroke-width="12"/><polygon points="908.4,225.0 882.3,261.3 863.9,221.0" fill="var(--gold)"/><text x="560" y="470" font-size="28" font-weight="700" fill="var(--navy)" text-anchor="start">Low-end disruption</text><text x="560" y="504" font-size="24" font-weight="400" fill="var(--ink-muted)" text-anchor="start">Cheap and worse, then good enough</text></g><g class="fragment" data-fragment-index="2"><line x1="1240" y1="540" x2="1240" y2="150" stroke="var(--ink-muted)" stroke-width="4"/><polygon points="1240.0,139.6 1247.4,152.5 1232.6,152.5" fill="var(--ink-muted)"/><line x1="1240" y1="540" x2="1610" y2="540" stroke="var(--ink-muted)" stroke-width="4"/><polygon points="1620.4,540.0 1607.5,547.4 1607.5,532.6" fill="var(--ink-muted)"/><text x="1210" y="64" font-size="28" font-weight="700" fill="var(--navy)" text-anchor="start">New-market disruption</text><text x="1210" y="98" font-size="24" font-weight="400" fill="var(--ink-muted)" text-anchor="start">Sells to people who bought nothing</text><text x="1610" y="580" font-size="26" font-weight="700" fill="var(--navy)" text-anchor="end">Time</text><line x1="1240" y1="300" x2="1600" y2="270" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><line x1="1240" y1="370" x2="1600" y2="340" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><line x1="1240" y1="440" x2="1600" y2="410" stroke="var(--ink-muted)" stroke-width="3" stroke-dasharray="10 10"/><line x1="1250" y1="510" x2="1580" y2="250" stroke="var(--gold)" stroke-width="12"/><polygon points="1604.5,230.7 1587.8,272.1 1560.4,237.3" fill="var(--gold)"/></g></svg>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Redrawn from Christensen’s disruptive innovation model. Dashed lines show the performance each group of customers can use</p>
+  <aside class="notes">
+    <ul>
+      <li>Disruptive innovation theory is often misunderstood.</li>
+      <li>That is partly because Clay Christensen used a common word to name his theory that has a similar but different meaning.</li>
+      <li>In the theory, disruption starts in one of two places: the low end, or people who aren’t customers yet.</li>
+      <li>The top dashed line shows the high end of customer desire. Mid is average. Low is what is acceptable.</li>
+      <li>The incumbent keeps improving until it goes past what even the high-end customers can use. That is overserving the market.</li>
+      <li>Click: the low-end disruptor comes in cheap and worse. It gets good enough for the bottom, then moves up.</li>
+      <li>Click: the new-market disruptor sells to people who weren’t buying at all. That’s called non-consumption.</li>
+      <li>Anyone able to think of a new-market disruption? Hold that thought, we’ll come back to it with AI.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="gillette" data-menu-title="Gillette, a low-end example">
+  <p class="usm-eyebrow">Disruptive innovation theory</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Gillette kept improving, and cheap became good enough</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="usm-cols" style="grid-template-columns:700px 1fr;gap:96px"><div><p class="usm-eyebrow">Gillette’s share of U.S. men’s razors</p><div class="colch" style="margin-top:20px;height:420px"><div><b>70%+</b><i style="height:350px"></i></div><div><b>59%</b><i style="height:295px"></i></div><div><b>54%</b><i class="gold" style="height:270px"></i></div></div><div class="colx"><p>2010</p><p>2015</p><p>2016</p></div></div><div><ul class="usm-list usm-body" style="max-width:1550px;margin-top:40px;max-width:820px;row-gap:28px"><li><b class="k">Dollar Shave Club (2011)</b> and <b class="k">Harry’s (2013)</b> sold cheap blades by mail</li><li>Good enough for the low end, then they moved up</li><li>Gillette didn’t want to undercut its own expensive blades</li><li>In 2017 it gave in and cut prices by about 12% on average</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Euromonitor estimates reported by The Wall Street Journal, via Aseem Gupta. Procter & Gamble, which owns Gillette, disputed them</p>
+  <aside class="notes">
+    <ul>
+      <li>Gillette is a perfect example.</li>
+      <li>They continued to improve their blades through sustaining innovations until it pretty much met the demands of the high-end customers.</li>
+      <li>Then they continued improving the blades and essentially overserved the market. Who needs a fifth blade?</li>
+      <li>Dollar Shave Club and Harry’s came in with cheap blades that eventually met the low end of the market, then moved upwards.</li>
+      <li>Gillette didn’t die, but they did lose significant market share.</li>
+      <li>They resisted entering the cheap subscription blade market because they didn’t want to cannibalize their own sales. This is a problem for incumbents.</li>
+      <li>These are the latest share figures I have. They stop in 2016.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="video" data-menu-title="Video: disruptive innovation explained">
+  <p class="usm-eyebrow">Disruptive innovation theory</p>
+  <h2 class="usm-h2" style="margin-top:20px">Christensen explains it himself</h2>
+  <iframe class="video" style="width:1244px;height:700px;margin-top:28px" data-src="https://www.youtube.com/embed/qDrMAzCHFUU" title="Disruptive Innovation Explained, Harvard Business Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="usm-caption" style="margin-top:auto">Video: Disruptive Innovation Explained, Harvard Business Review, on YouTube</p>
+  <aside class="notes">
+    <ul>
+      <li>Play the video.</li>
+      <li>Listen for where he says the disruptor starts, and why the incumbent lets it happen.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="innovators" data-menu-title="Disruptive innovators?">
+  <p class="usm-eyebrow">Class task</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Which of these are disruptive innovators?</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="rows verd"><div><p class="usm-eyebrow">Company</p><p class="usm-eyebrow">By the theory</p><p class="usm-eyebrow">Why</p></div><div class="usm-body"><b>Uber</b><span class="fragment" data-fragment-index="1"><b>No</b></span><span class="fragment" data-fragment-index="1">Started with people who already took cabs, and wasn’t worse or much cheaper</span></div><div class="usm-body"><b>Netflix</b><span class="fragment" data-fragment-index="2"><b>Yes</b></span><span class="fragment" data-fragment-index="2">Started with DVDs by mail, which Blockbuster’s main customers didn’t want</span></div><div class="usm-body"><b>Tesla</b><span class="fragment" data-fragment-index="3"><b>No</b></span><span class="fragment" data-fragment-index="3">Started with expensive cars and worked down</span></div><div class="usm-body"><b>BYD</b><span class="fragment" data-fragment-index="4"><b>Probably</b></span><span class="fragment" data-fragment-index="4">Started cheap and moved up, with heavy help from the Chinese government</span></div><div class="usm-body"><b>Amazon</b><span class="fragment" data-fragment-index="5"><b>Yes</b></span><span class="fragment" data-fragment-index="5">Started with cheap books, and changed what a bookstore had to be</span></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Uber and Netflix: Christensen, Raynor and McDonald, Harvard Business Review, December 2015. The others are my judgment</p>
+  <aside class="notes">
+    <ul>
+      <li>Give them a few minutes, then click for each answer.</li>
+      <li>Uber is a perfect example of Christensen’s problem.</li>
+      <li>He wrote an article explaining that since Uber came in at the mainstream and higher end of hired cars, they were not disruptive innovators.</li>
+      <li>If you purchased a taxi medallion in NYC in 2013, they were about $1 million. Now they are about $107,000.</li>
+      <li>So no, Uber is not a disruptive innovator, but it very clearly disrupted (English word) the taxi market.</li>
+      <li>Netflix is a disruptive innovator because they entered as cheap DVD rentals by mail. They killed Blockbuster.</li>
+      <li>Tesla never started with cheap cars, so not a disruptive innovator.</li>
+      <li>BYD is, but it is a little cloudy due to massive investment by the Chinese government.</li>
+      <li>Amazon: cheap books. Borders died. Barnes &amp; Noble shrank, but it survived and opened about 60 stores in 2026.</li>
+      <li>You’ll notice sometimes disruptors destroy companies and industries, and other times, like with Gillette, they weaken them.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="iphone" data-menu-title="Prediction: the iPhone">
+  <p class="usm-eyebrow">Christensen’s infamous predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">He predicted that the iPhone wouldn’t succeed</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<blockquote class="quote" style="font-size:36px">“The iPhone is a sustaining technology relative to Nokia. In other words, Apple is leaping ahead on the sustaining curve [by building a better phone]. But the prediction of the theory would be that Apple won’t succeed with the iPhone. They’ve launched an innovation that the existing players in the industry are heavily motivated to beat: It’s not [truly] disruptive. History speaks pretty loudly on that, that the probability of success is going to be limited.”</blockquote><p class="usm-body" style="margin-top:28px;padding-left:48px">Clay Christensen, BusinessWeek, 2007</p><div class="usm-panel fragment" style="margin-top:40px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy)">Apple sold <strong>$254 billion</strong> of iPhones in its 2026 fiscal year.</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: BusinessWeek, June 2007; Apple fiscal 2026 results</p>
+  <aside class="notes">
+    <ul>
+      <li>You’ve seen a piece of this quote before, when we talked about bad predictions.</li>
+      <li>Now you know the theory behind it. He saw the iPhone as a better phone, so the phone companies should have fought back and won.</li>
+      <li>What did he miss? One argument: it wasn’t competing with phones. It was a cheap, worse laptop that fit in your pocket.</li>
+      <li>Management theories help explain things.</li>
+      <li>They aren’t particularly good at predicting the future.</li>
+      <li>Predicting the future is hard.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="colleges" data-menu-title="Prediction: half of universities">
+  <p class="usm-eyebrow">Christensen’s infamous predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">He predicted that half of universities could go bankrupt</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<blockquote class="quote">“In fifteen years from now, half of US universities may be in bankruptcy.”</blockquote><p class="usm-body" style="margin-top:24px;padding-left:48px">Clay Christensen, 2013</p><div class="cols4 fragment" style="grid-template-columns:repeat(3,1fr);margin-top:48px"><div style="min-height:300px"><p class="usm-eyebrow">2012-13</p><p class="big">4,726</p><p class="usm-body">colleges in the U.S. that grant degrees</p></div><div style="min-height:300px"><p class="usm-eyebrow">2020-21</p><p class="big">3,931</p><p class="usm-body">eight years later, 17% fewer</p></div><div style="min-height:300px;border-color:var(--gold)"><p class="usm-eyebrow">2008 to October 2026</p><p class="big">486</p><p class="usm-body">colleges closed, and over 60% of them were for-profit</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: The EvoLLLution (quote); National Center for Education Statistics; The Hechinger Report College Closure Tracker</p>
+  <aside class="notes">
+    <ul>
+      <li>He was talking about online learning, including MOOCs: massive open online courses.</li>
+      <li>He made this prediction for years, usually as 10 to 15 years. In 2017 someone asked if he still believed half would close or go bankrupt within a decade. He said yes.</li>
+      <li>His fifteen years are up in 2028.</li>
+      <li>Click: there are fewer colleges, but nowhere near half.</li>
+      <li>The first two numbers fall for more than one reason. Mergers count too, not just closures.</li>
+      <li>Most of the closures were for-profit colleges, and they peaked in 2016. That wasn’t because of MOOCs.</li>
+      <li>Small private colleges are in real trouble now, mostly because there are fewer 18-year-olds.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="amenities" data-menu-title="Colleges competed on comfort">
+  <p class="usm-eyebrow">Higher education</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Instead of getting cheaper, many colleges got nicer</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<div class="ph"><div><img src="images/hp_uni.jpg" alt="Two students in a bright, modern dorm room"><p class="usm-body">A dorm room at Hawaii Pacific University</p></div><div><img src="images/lsu_pool.jpg" alt="A large outdoor pool complex with a lazy river" ><p class="usm-body">The recreation center pool at LSU</p></div></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>This is a dorm room at Hawaii Pacific University, and the pool at LSU.</li>
+      <li>Think about Gillette. Is this the fifth blade?</li>
+      <li>These are sustaining innovations: better and better for the customers they already have.</li>
+      <li>Ask: did amenities matter when you picked a school?</li>
+      <li>By the theory, this is exactly what an incumbent does right before a cheap alternative comes in from below.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="tuition" data-menu-title="Tuition">
+  <p class="usm-eyebrow">Higher education</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Tuition doubled after inflation, then started to slip</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="wide"><p class="usm-eyebrow">In-state public tuition and fees, 2025 dollars</p><div class="colch" style="margin-top:20px;height:470px;gap:56px"><div><b>$5,940</b><i class="" style="height:181px"></i></div><div><b>$9,050</b><i class="" style="height:275px"></i></div><div><b>$12,810</b><i class="" style="height:390px"></i></div><div><b>$13,150</b><i class="gold" style="height:400px"></i></div><div><b>$12,090</b><i class="" style="height:368px"></i></div><div><b>$11,950</b><i class="top" style="height:363px"></i></div></div><div class="colx" style="gap:56px"><p>1995-96</p><p>2005-06</p><p>2015-16</p><p>2020-21</p><p>2022-23</p><p>2025-26</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Published prices at four-year colleges. Source: College Board, Trends in College Pricing, 2025</p>
+  <aside class="notes">
+    <ul>
+      <li>These prices already take out inflation. If tuition had just kept up with inflation, the bars would all be the same height.</li>
+      <li>Tuition doubled in real terms between 1995 and 2015. That’s why Christensen thought colleges were ripe for disruption.</li>
+      <li>It peaked in 2020-21 and has lost ground to inflation since.</li>
+      <li>The sticker price for 2026-27 is $12,290.</li>
+      <li>These are published prices, before any grants or scholarships. Many students pay less.</li>
+      <li>So the expensive incumbent got a bit cheaper. Does that make it harder to disrupt?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="blue-ocean" data-menu-title="Blue ocean strategy">
+  <p class="usm-eyebrow">Blue ocean strategy</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">A blue ocean is a new market with no one to fight</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+<div class="ocean"><p class="h">Red ocean</p><p class="h hb">Blue ocean</p><p class="r"><span>Compete in <b>existing</b> markets</span></p><p class="b"><span>Create <b>uncontested</b> markets</span></p><p class="r"><span><b>Beat</b> the competition</span></p><p class="b"><span>Make the competition <b>irrelevant</b></span></p><p class="r"><span>Exploit <b>existing</b> demand</span></p><p class="b"><span>Create and capture <b>new</b> demand</span></p><p class="r"><span><b>Make</b> the value-cost trade-off</span></p><p class="b"><span><b>Break</b> the value-cost trade-off</span></p><p class="r"><span>Choose differentiation <b>or</b> low cost</span></p><p class="b"><span>Pursue differentiation <b>and</b> low cost</span></p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Redrawn from W. Chan Kim and Renée Mauborgne, Blue Ocean Strategy</p>
+  <aside class="notes">
+    <ul>
+      <li>Blue ocean strategy comes from Chan Kim &amp; Renée Mauborgne, a couple of strategy profs at INSEAD, one of the top b-schools in the world.</li>
+      <li>Red ocean: everyone fights over the same customers, so the water turns red with blood.</li>
+      <li>Blue ocean initially looks a lot like Christensen’s new-market disruption.</li>
+      <li>It differs in that it can be non-disruptive: nobody has to lose. They call that nondisruptive creation.</li>
+      <li>Examples would include life coaching, Viagra, Kickstarter and Square’s card reader for small businesses.</li>
+      <li>Amazon’s move into cloud services is another one I’d add.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="coursera" data-menu-title="Coursera’s first model">
+  <p class="usm-eyebrow">Coursera</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px"><a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a> started by giving college courses away</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:72px">
+<ul class="usm-list usm-body" style="max-width:1550px;font-size:38px;row-gap:32px"><li>Free if you weren’t taking the course for credit</li><li>Free certificates, until it started charging $30 to $70 in 2014</li><li>Mostly undergraduate-level courses at first</li></ul><div class="usm-panel fragment" style="margin-top:72px;padding:36px 48px"><p class="usm-lead" style="color:var(--navy);max-width:1500px">Was this a <strong>blue ocean</strong>, or was it <strong>disrupting</strong> higher education?</p></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>It launched in 2012 as a private company, so we don’t know its early financials, but giving everything away burned cash.</li>
+      <li>Their strategy was blue ocean: let’s provide education to people who can’t get it.</li>
+      <li>Christensen saw this as disrupting higher education.</li>
+      <li>Click and ask which one they think it is.</li>
+      <li>Notice it’s the same thing: free courses for people who aren’t in college. The difference is whether colleges lose students because of it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="penn" data-menu-title="Coursera’s problem">
+  <p class="usm-eyebrow">Coursera</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Most people who finished already had a degree</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="usm-cols" style="grid-template-columns:1fr 1fr;gap:64px"><div class="usm-panel" style="border-top:8px solid var(--gold)"><p class="big" style="font-size:120px;margin-top:0">4%</p><p class="usm-body">of the people who signed up finished the course</p></div><div class="usm-panel" style="border-top:8px solid var(--navy)"><p class="big" style="font-size:120px;margin-top:0">80%</p><p class="usm-body">of those who kept going already had at least a bachelor’s degree</p></div></div><ul class="usm-list usm-body" style="max-width:1550px;margin-top:52px"><li>A million users of 16 courses from the University of Pennsylvania</li><li>Courses for college, for work and for fun</li><li>Users were mostly American, and more educated, male and wealthy than average</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: University of Pennsylvania Graduate School of Education study of Coursera users, June 2012 to June 2013</p>
+  <aside class="notes">
+    <ul>
+      <li>The courses ran from calculus and microeconomics, to pharmacology, to one on growing old around the globe.</li>
+      <li>So who did free college courses reach? People who had already been to college.</li>
+      <li>That’s a problem for the blue ocean idea. These weren’t the people who couldn’t get an education.</li>
+      <li>It’s also a problem for the disruption idea. These weren’t people skipping college.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="pivots" data-menu-title="Coursera’s pivots">
+  <p class="usm-eyebrow">Coursera</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Coursera kept changing what it sells</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<div class="tl" style="height:420px"><i class="rule" style="left:0;top:207px;width:1664px;height:6px"></i><i class="dot" style="left:16px;top:196px"></i><i class="rule" style="left:29px;top:146px;width:2px;height:50px"></i><div style="left:26px;bottom:282px;width:300px"><p class="d">2012</p><b style="font-size:30px">Free college courses</b></div><i class="dot" style="left:236px;top:196px"></i><i class="rule" style="left:249px;top:224px;width:2px;height:50px"></i><div style="left:246px;top:280px;width:260px"><p class="d">2014</p><b style="font-size:30px">Paid certificates</b></div><i class="dot" style="left:516px;top:196px"></i><i class="rule" style="left:529px;top:146px;width:2px;height:50px"></i><div style="left:526px;bottom:282px;width:300px"><p class="d">2017</p><b style="font-size:30px">Online degrees with universities</b></div><i class="dot" style="left:766px;top:196px"></i><i class="rule" style="left:779px;top:224px;width:2px;height:50px"></i><div style="left:776px;top:280px;width:340px"><p class="d">2019</p><b style="font-size:30px">Job training, such as Google’s IT certificate</b></div><i class="dot" style="left:1036px;top:196px"></i><i class="rule" style="left:1049px;top:146px;width:2px;height:50px"></i><div style="left:1046px;bottom:282px;width:260px"><p class="d">March 2021</p><b style="font-size:30px">Goes public</b></div><i class="dot gold" style="left:1376px;top:196px"></i><i class="rule" style="left:1389px;top:224px;width:2px;height:50px"></i><div style="left:1386px;top:280px;width:280px"><p class="d">May 2026</p><b style="font-size:30px">Buys Udemy, another course site</b></div></div><ul class="usm-list usm-body" style="max-width:1550px;margin-top:24px"><li>An online Illinois MBA costs $27,288, against about $70,000 on campus when it launched</li><li>Over a million people have finished a Google career certificate</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Gies College of Business, 2026-27 tuition; Google, December 2024; Coursera</p>
+  <aside class="notes">
+    <ul>
+      <li>Online degrees: the Illinois MBA started at about $22,000, against $70,000 for out-of-state students on campus.</li>
+      <li>Google’s IT Support certificate launched as a set of short courses at $49 a month. The end goal is a tech support job or the CompTIA certification.</li>
+      <li>Completion was about 21%. That sounds bad until you compare it with 4%.</li>
+      <li>About 60% of those who applied identified as female, Latino, Black or veteran.</li>
+      <li>It counted for up to 12 credits at community colleges in fifteen states.</li>
+      <li>It launched Coursera for Campus in 2019, so colleges became customers.</li>
+      <li>In May 2026 it bought Udemy. In November it announced it would cut 10% of its staff.</li>
+      <li>Notice the direction: away from replacing college, toward selling to colleges and employers.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="moocs-success" data-menu-title="Not disruptive but successful?">
+  <p class="usm-eyebrow">Coursera</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Online courses grew without replacing universities</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+<div class="cols4" style="grid-template-columns:repeat(3,1fr)"><div style="min-height:340px"><p class="usm-eyebrow">Georgia Tech</p><p class="big">16,609</p><p class="usm-body">students in its online computer science master’s in spring 2025</p></div><div style="min-height:340px"><p class="usm-eyebrow">Coursera and Udemy</p><p class="big">310 million+</p><p class="usm-body">registered learners by fall 2026</p></div><div style="min-height:340px;border-color:var(--gold)"><p class="usm-eyebrow">Coursera’s third quarter</p><p class="big">$377 million</p><p class="usm-body">in revenue, and a $26 million loss</p></div></div><ul class="usm-list usm-body" style="max-width:1550px;margin-top:48px"><li><a href="https://www.luminafoundation.org/resource/microcredentials-impact-report-2025-insights-from-students-and-employers/" target="_blank" rel="noopener">Employers value microcredentials</a></li><li>I haven’t seen a large shift of students or money from universities to MOOCs</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Wikipedia (Georgia Tech enrollment); Coursera shareholder letter, third quarter of 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Georgia Tech’s program costs under $7,000 in total, so it’s cheap, online and huge.</li>
+      <li>But who runs it? A university. The incumbent did it.</li>
+      <li>It started on Udacity, then moved to Georgia Tech’s own system in 2020.</li>
+      <li>Coursera’s revenue looks like it nearly doubled, up 94%, but that’s from buying Udemy.</li>
+      <li>Put both companies together for both years and revenue fell about 3%.</li>
+      <li>Consumer sales fell 9%. Sales to companies rose 2%.</li>
+      <li>So lots of learners, a weak business. Is that successful?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="cour" data-menu-title="Coursera share price, live">
+  <p class="usm-eyebrow">Coursera · share price</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">Coursera went from $45 on its first day to under $4</h2>
+  <div class="sk-read"><b id="cour-price"></b><span class="usm-body" id="cour-info"></span></div>
+  <svg id="cour-svg" class="lc" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of Coursera’s share price since it went public in 2021" data-prevent-swipe></svg>
+  <p class="usm-caption" id="cour-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>Clearly not successful for shareholders.</li>
+      <li>It closed its first day at $45 in March 2021. On December 30, 2026 it was at $3.83.</li>
+      <li>There were good days: it jumped 36% in one day in July 2025.</li>
+      <li>The worst recent day was October 30, 2026, down 26% after its third-quarter results.</li>
+      <li>It is still losing money, but it isn’t about to run out.</li>
+      <li>It depends on your definition of successful.</li>
+      <li>Pour AI on top of this and we’ll see. Would you pay for a course when you can ask an AI to teach you?</li>
+      <li>Move over the line to read any week.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide usm-slide--navy" id="ai-section" data-menu-title="Are AI companies disrupting software?" style="justify-content:center">
+  <span class="usm-edge"></span>
+  <h1 class="usm-h1" style="max-width:1400px">Are the AI companies disrupting software?</h1>
+  <p class="usm-lead" style="margin-top:48px;max-width:1300px;color:var(--on-navy-muted)">We have the theory. Let’s try it on something that is happening now.</p>
+  <aside class="notes">
+    <ul>
+      <li>Foundation model companies are the ones that build the big general AI models: OpenAI, Anthropic, Google.</li>
+      <li>They didn’t set out to build a photo editor or a video editor. But the same model can do a piece of both jobs.</li>
+      <li>Keep the theory in mind: low end, new market, and the incumbent moving up.</li>
+      <li>And remember that the theory is bad at predictions.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="image" data-menu-title="ChatGPT vs. Photoshop">
+  <p class="usm-eyebrow">Images</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">ChatGPT is good enough if you never learned Photoshop</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="pair"><div class="g"><p class="usm-eyebrow">ChatGPT Images</p><p class="t">Describe it and get a picture</p><ul class="usm-list"><li>Free, with limits, and nothing to learn</li><li>Swaps backgrounds, removes people, changes styles</li><li>Weak spots: redraws the whole image, so faces and small text can change</li></ul></div>
+    <div><p class="usm-eyebrow">Adobe Photoshop</p><p class="t">Control every pixel</p><ul class="usm-list"><li>$22.99 a month, and years to master</li><li>Layers, masks, exact colors and print-size files</li><li>Changes only what you touch, the same way every time</li></ul></div></div>
+    <div class="usm-panel fragment" style="margin-top:44px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy);max-width:1560px"><strong>130 million</strong> people made <strong>700 million</strong> images in its first week. How many would have hired a designer?</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: OpenAI, 2025, via Wikipedia; Offshore Clipping, December 2026; Adobe U.S. price for individuals, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Anyone use ChatGPT to generate an image?</li>
+      <li>Would you have hired a graphic designer or professional photographer to do that? No, you were a non-consumer.</li>
+      <li>That’s new-market disruption: people who would never have bought Photoshop.</li>
+      <li>OpenAI put this in ChatGPT in March 2025. The latest version is Images 2.5, from September 2026.</li>
+      <li>It’s also moving up. Each version is better with text and with keeping faces the same between edits.</li>
+      <li>OpenAI itself says the model can still struggle with precise text placement.</li>
+      <li>A pro retoucher, a magazine or a billboard still needs Photoshop.</li>
+      <li>Remember that Adobe didn’t ignore this. Photoshop works inside ChatGPT, and Photoshop offers other companies’ models.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="video-edit" data-menu-title="Claude, FFmpeg and HyperFrames vs. Premiere">
+  <p class="usm-eyebrow">Video</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Claude can edit a simple video with free tools</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:40px">
+<div class="flow"><div><p class="usm-eyebrow">You ask</p><p style="color:var(--navy);font-weight:500">“Cut this to one minute, add captions and an animated title”</p></div><i></i><div class="g"><p class="usm-eyebrow">Claude</p><p>Transcribes, checks frames, writes the commands</p></div><i></i><div><p class="usm-eyebrow">FFmpeg</p><p>Free tool that cuts, joins and captions the video</p></div><i></i><div><p class="usm-eyebrow">HyperFrames</p><p>Free tool that turns web code into motion graphics</p></div></div>
+    <div class="pair" style="margin-top:36px"><div class="g" style="padding-bottom:28px"><p class="t" style="margin-top:0">Claude does well</p><ul class="usm-list" style="margin-top:18px"><li>Short talking-head clips, captions, resizing</li><li>The same edit on fifty videos</li><li>$20 a month for Claude Pro; the other two are free</li></ul></div>
+    <div style="padding-bottom:28px"><p class="t" style="margin-top:0">Adobe Premiere still does better</p><ul class="usm-list" style="margin-top:18px"><li>An editor’s ear and eye for tone and motion</li><li>Many cameras, color, sound and fine timing</li><li>A timeline you can adjust by hand, for $22.99 a month</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: HeyGen (HyperFrames); Eddie AI and Synthesys tests, 2026 (both sell video tools); Claude and Adobe U.S. prices, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>FFmpeg has been around since 2000. It’s powerful and hard to use, because you type commands.</li>
+      <li>HyperFrames is new. HeyGen released it in 2026, and it was built for AI agents to use.</li>
+      <li>So what changed? The free tools were always there. Claude removed the hard part, which was knowing the commands.</li>
+      <li>A real command looks like this: ffmpeg -i talk.mp4 -ss 12 -to 75 -vf subtitles=talk.srt clip.mp4. That cuts a clip and burns in captions.</li>
+      <li>In one test, a nearly four-minute talking-head recording became a one-minute captioned vertical video in about eight minutes.</li>
+      <li>It was one clean recording with one speaker, tested by a company that sells a video tool. Don’t read too much into it.</li>
+      <li>Can Claude watch the video? Pretty close. It runs a tool that transcribes and timestamps the speech, and it can look at the video frame by frame as images.</li>
+      <li>What it can miss is what isn’t in the words or the frames it looks at: tone of voice, music, and movement between frames. So play the result before you use it.</li>
+      <li>Nobody is cutting a feature film this way.</li>
+      <li>Adobe’s response: more than 50 of its tools also work inside Claude.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="fits" data-menu-title="Does it fit the theory?">
+  <p class="usm-eyebrow">Testing the theory</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">It looks like Christensen’s pattern, with one big difference</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:40px">
+<div class="rows w"><div><p class="usm-eyebrow">The theory says</p><p class="usm-eyebrow">Does it fit?</p><p class="usm-eyebrow">What we see</p></div><div class="usm-body fragment"><b>Starts with non-customers</b><span><b>Yes</b></span><span>Millions who never opened Photoshop</span></div><div class="usm-body fragment"><b>Cheap and worse at first</b><span><b>Yes</b></span><span>Free or $20 a month, not for pros yet</span></div><div class="usm-body fragment"><b>Moves up over time</b><span><b>So far</b></span><span>New versions every few months</span></div><div class="usm-body fragment"><b>Incumbents ignore it</b><span><b>No</b></span><span>Adobe has added AI since 2023</span></div></div><div class="usm-panel fragment" style="margin-top:44px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy);max-width:1560px">The difference: Dollar Shave Club wanted Gillette’s customers. OpenAI and Anthropic weren’t after Adobe’s. Editing came <strong>with the model</strong>.</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">The verdicts are my judgment</p>
+  <aside class="notes">
+    <ul>
+      <li>Click through each row and ask the class before you show the answer.</li>
+      <li>Starts with non-customers: yes, that’s the clearest fit.</li>
+      <li>Cheap and worse: yes.</li>
+      <li>Moves up: so far. The theory says it will keep going until it’s good enough for most people. That’s a prediction, so be careful.</li>
+      <li>Ignoring it: this is where it doesn’t fit. Adobe moved early. Gillette waited years.</li>
+      <li>The big difference: one model improves at images, video, code, legal work and spreadsheets at the same time.</li>
+      <li>So a software company can be threatened by a company that isn’t even thinking about its market.</li>
+      <li>That brings us to February 2026.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="saas-start" data-menu-title="The SaaSpocalypse begins">
+  <p class="usm-eyebrow">The SaaSpocalypse</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">In February 2026, investors decided AI might eat software</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<div class="tl" style="height:440px"><i class="rule" style="left:0;top:225px;width:1664px;height:6px"></i><i class="dot" style="left:16px;top:214px"></i><i class="rule" style="left:29px;top:164px;width:2px;height:50px"></i><div style="left:26px;bottom:284px;width:330px"><p class="d">January 12, 2026</p><b style="font-size:30px">Anthropic launches Claude Cowork, an agent for office work</b></div><i class="dot" style="left:326px;top:214px"></i><i class="rule" style="left:339px;top:242px;width:2px;height:50px"></i><div style="left:336px;top:298px;width:360px"><p class="d">January 30</p><b style="font-size:30px">It adds 11 free plugins for jobs like sales and legal review</b></div><i class="dot gold" style="left:716px;top:214px"></i><i class="rule" style="left:729px;top:164px;width:2px;height:50px"></i><div style="left:726px;bottom:284px;width:360px"><p class="d">February 3</p><b style="font-size:30px">Software and data stocks lose about $285 billion in a day</b></div><i class="dot" style="left:1036px;top:214px"></i><i class="rule" style="left:1049px;top:242px;width:2px;height:50px"></i><div style="left:1046px;top:298px;width:330px"><p class="d">That week</p><b style="font-size:30px">A Jefferies trader’s name for it sticks: SaaSpocalypse</b></div><i class="dot" style="left:1376px;top:214px"></i><i class="rule" style="left:1389px;top:164px;width:2px;height:50px"></i><div style="left:1386px;bottom:284px;width:280px"><p class="d">April 10</p><b style="font-size:30px">Software stocks hit bottom, 37% below their peak</b></div></div><div class="usm-cols" style="grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:56px"><p class="usm-body">February 3: <b class="k">LegalZoom</b> −20%</p><p class="usm-body"><b class="k">Thomson Reuters</b> −16%</p><p class="usm-body"><b class="k">Adobe</b> −7%</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: DeepLearning.AI; Fortune; Yahoo Finance prices. The bottom is measured with IGV, a fund that holds U.S. software stocks</p>
+  <aside class="notes">
+    <ul>
+      <li>SaaS means software as a service: you rent it by the month, usually per person. Think Salesforce, Zoom or Adobe.</li>
+      <li>The name is credited to Jeffrey Favuzza at Jefferies, an investment bank.</li>
+      <li>The slide had already started. Software stocks peaked in September 2025 and were down before any of this.</li>
+      <li>What spooked people was how small the trigger was: free plugins, which are mostly written instructions for the AI.</li>
+      <li>No company had reported bad results that day. It was a bet about the future.</li>
+      <li>Why per-person pricing is the worry: if AI lets five people do the work of ten, you sell five subscriptions instead of ten.</li>
+      <li>Anthropic makes Claude, the same one from the video slide.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="igv" data-menu-title="Software stocks, live">
+  <p class="usm-eyebrow">The SaaSpocalypse · Software stocks (IGV fund)</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">Software stocks crashed, came back, then wobbled again</h2>
+  <div class="sk-read"><b id="igv-price"></b><span class="usm-body" id="igv-info"></span></div>
+  <svg id="igv-svg" class="lc" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of the IGV software stock fund since August 2025" data-prevent-swipe></svg>
+  <p class="usm-caption" id="igv-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>IGV is a fund that holds a big basket of U.S. software and security companies. It’s the usual scoreboard for this.</li>
+      <li>February 3 is the day it got its name, but the bottom came on April 10.</li>
+      <li>In May it rose 21%, its best month since 2001. Strong results from companies like Snowflake helped.</li>
+      <li>Headlines said the SaaSpocalypse was over.</li>
+      <li>It almost got back to its old high in October.</li>
+      <li>Then November: a sell-off that started with chip stocks after the election spread to software. That one hit the AI winners hardest.</li>
+      <li>At the end of December it was up about 1% for the year. So nothing happened?</li>
+      <li>That average hides the real story. Next slide.</li>
+      <li>Move over the line to read any day.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="saas-now" data-menu-title="Where it is now">
+  <p class="usm-eyebrow">The SaaSpocalypse</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">By December the average had recovered. Many apps hadn’t</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:36px">
+<p class="usm-eyebrow">Share price change in 2026</p><div class="ytd" style="margin-top:20px"><b>Palo Alto Networks</b><div><i class="up" style="left:420px;width:792px"></i><span style="left:1226px">+189%</span></div><b>CrowdStrike</b><div><i class="up" style="left:420px;width:577px"></i><span style="left:1011px">+137%</span></div><b>Datadog</b><div><i class="up" style="left:420px;width:215px"></i><span style="left:649px">+51%</span></div><b>Snowflake</b><div><i class="up" style="left:420px;width:176px"></i><span style="left:610px">+42%</span></div><b>Software fund (IGV)</b><div><i class="ix" style="left:420px;width:4px"></i><span style="left:438px">+1%</span></div><b>Workday</b><div><i class="" style="left:332px;width:88px"></i><span style="right:calc(100% - 318px)">−21%</span></div><b>Salesforce</b><div><i class="" style="left:245px;width:175px"></i><span style="right:calc(100% - 231px)">−42%</span></div><b>Adobe</b><div><i class="" style="left:244px;width:176px"></i><span style="right:calc(100% - 230px)">−42%</span></div><b>ServiceNow</b><div><i class="" style="left:223px;width:197px"></i><span style="right:calc(100% - 209px)">−47%</span></div><b>Monday.com</b><div><i class="" style="left:188px;width:232px"></i><span style="right:calc(100% - 174px)">−55%</span></div><b>Intuit</b><div><i class="" style="left:175px;width:245px"></i><span style="right:calc(100% - 161px)">−58%</span></div><b>HubSpot</b><div><i class="" style="left:167px;width:253px"></i><span style="right:calc(100% - 153px)">−60%</span></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Yahoo Finance, December 31, 2025 to December 30, 2026. Selected companies</p>
+  <aside class="notes">
+    <ul>
+      <li>The top four sell security, or the plumbing that AI runs on. More AI means more business for them.</li>
+      <li>The bottom group mostly sells apps that people log into, priced per person.</li>
+      <li>Here’s the strange part: Adobe, Salesforce and Intuit all still grew revenue by 11% to 13% in their latest quarter.</li>
+      <li>So why did they fall? Investors are pricing in the future. Adobe expects its yearly subscription revenue to grow only about 3% in 2027.</li>
+      <li>ServiceNow fell 27% in one day in October after a weak forecast.</li>
+      <li>AI isn’t the only reason. Intuit’s problems, for example, are blamed mostly on Mailchimp.</li>
+      <li>So where is it now? Not over, and not the end of software. It split software into winners and losers.</li>
+      <li>Ask: if these prices are wrong, what are investors missing?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="steamroll" data-menu-title="Two ways to build on AI">
+  <p class="usm-eyebrow">Strategy</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Sam Altman warned software companies in 2024</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<blockquote class="quote">“I think fundamentally there are two strategies to build on AI right now. There’s one strategy which is to assume the model is not going to get better …”</blockquote><blockquote class="quote fragment" style="margin-top:40px">“… when we just do our fundamental job, because we … have a mission, we’re going to steamroll you.”</blockquote><p class="usm-body" style="margin-top:28px;padding-left:48px">Sam Altman, OpenAI CEO, on the 20VC podcast, April 2024</p><div class="usm-panel" style="margin-top:44px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy);max-width:1560px">April 17, 2026: Anthropic launches Claude Design. <strong>Figma falls 7%</strong> the same day.</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Tech Startups, April 2024 (quotes shortened); Gizmodo; Yahoo Finance prices</p>
+  <aside class="notes">
+    <ul>
+      <li>The first strategy: find something the model does badly today, and sell a fix for it.</li>
+      <li>The second: assume the model keeps getting better, and build something that improves when it does.</li>
+      <li>He said 95% of the world should be betting on the second one, but a lot of startups had been built on the first.</li>
+      <li>He runs OpenAI, so he has a reason to want people to believe this.</li>
+      <li>Figma makes design software. It didn’t do anything wrong that day. Someone else had a product launch.</li>
+      <li>So if you run a software company, what would you do about this?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="reexamine" data-menu-title="Reexamine your strategy">
+  <p class="usm-eyebrow">Strategy</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">If you dread the next AI model, reexamine your strategy</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="rows two"><div><p class="usm-eyebrow">The next model hurts you if</p><p class="usm-eyebrow">The next model helps you if</p></div><div class="usm-body fragment"><span>You sell a fix for what the model can’t do yet</span><span><b>You get better when the model gets better</b></span></div><div class="usm-body fragment"><span>Your product is a nice screen on top of someone else’s model</span><span><b>You have data nobody else has</b></span></div><div class="usm-body fragment"><span>You charge for each person who logs in</span><span><b>You charge for the work that gets done</b></span></div><div class="usm-body fragment"><span>Customers could switch in an afternoon</span><span><b>You’re built into how customers work, with security and rules handled</b></span></div></div><p class="usm-lead fragment" style="margin-top:52px;color:var(--navy);max-width:1600px">A better model is a <strong>cheaper, better ingredient</strong>. If that’s bad news for you, what were you really selling?</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">My view, building on Fortune, “SaaSpocalypse winners and losers,” February 2026 (data and pricing)</p>
+  <aside class="notes">
+    <ul>
+      <li>Lots of software companies say they are leaning into AI. Here is a simple test: how do you feel the morning a new model comes out?</li>
+      <li>If you are worried about new model releases eating your profits, you probably need to reexamine your strategy.</li>
+      <li>It means your advantage was a gap in the model, and the gap is closing.</li>
+      <li>Bring back VRIO. A wrapper around somebody else’s model is valuable, but it isn’t rare and it’s easy to imitate.</li>
+      <li>Unique data, being built into the customer’s work, and trust are much harder to copy.</li>
+      <li>Careful: this is easier to say than to do. Changing from per-person pricing can hurt your revenue first, like Gillette and cheap blades.</li>
+      <li>Where does Adobe fit? It has customers’ files and habits, but it mostly charges per person.</li>
+      <li>This is my view. The market hasn’t settled it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="task" data-menu-title="Class task: apply it">
+  <p class="usm-eyebrow">Class task</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1640px">Pick a software company you use. Will the next AI model help it or hurt it?</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:72px">
+<ul class="usm-list usm-body" style="max-width:1550px;font-size:38px;row-gap:32px"><li>What does it sell that a model can’t do <b class="k">yet</b>?</li><li>What does it have that a model will <b class="k">never</b> have?</li><li>How does it charge, and what happens if its customers need fewer people?</li><li>Is it being disrupted in Christensen’s sense, or just the everyday one?</li></ul>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Talk with the people around you for five minutes, then we’ll share.</li>
+      <li>If you’re stuck: Canva, Grammarly, Duolingo, QuickBooks, Zoom, Brightspace.</li>
+      <li>Push them on the second question. “It’s easier to use” isn’t a good answer.</li>
+      <li>There isn’t a right answer to the last one. I want to hear them use the theory.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide usm-slide--navy" id="closing" data-menu-title="Remember the iPhone" style="justify-content:center">
+  <p class="usm-eyebrow">Remember the iPhone</p>
+  <h2 class="usm-h1" style="margin-top:32px;max-width:1500px">The theory can explain what happened to Gillette. It can’t tell us what will happen to Adobe.</h2>
+  <span class="usm-bar" style="margin-top:56px"></span>
+  <aside class="notes">
+    <ul>
+      <li>Christensen had the best theory of disruption there is, and he still got the iPhone and universities wrong.</li>
+      <li>Management theory is good at explaining the past and bad at predicting the future.</li>
+      <li>If Adobe fades, we’ll say it was overserving the market. If it comes back, we’ll say it adapted in time.</li>
+      <li>So use the theory to ask better questions, not to buy stocks.</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live share prices. Yahoo Finance does not let web pages read it directly, so the requests go
+   through the free relay proxy.cors.dev. If that fails, the saved prices below are shown. */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', L = 90, R = 1640, T = 20, B = 550;
+  function make(o) {
+    var data = o.saved.map(function (d) { return [d[0] * 864e5 + 576e5, d[1]]; });
+    var live = false, busy = false, last = 0, X, Y, hover;
+    var svg = document.getElementById(o.id + '-svg'), price = document.getElementById(o.id + '-price'), info = document.getElementById(o.id + '-info'), status = document.getElementById(o.id + '-status');
+    function fmt(t, f) { return new Date(t).toLocaleDateString('en-US', f || { month: 'short', day: 'numeric', year: 'numeric' }); }
+    function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+    function idle() {
+      var now = data[data.length - 1], ch = Math.round((now[1] / o.base - 1) * 100);
+      price.textContent = '$' + now[1].toFixed(2);
+      info.textContent = (live ? 'Latest price, ' : 'On ' + fmt(now[0]) + ', ') + (ch === 0 ? 'level with ' : Math.abs(ch) + '% ' + (ch > 0 ? 'above ' : 'below ')) + o.baseText;
+    }
+    function draw() {
+      var from = data[0][0], end = data[data.length - 1][0], max = Math.max(o.max, Math.ceil(Math.max.apply(null, data.map(function (d) { return d[1]; })) / o.step) * o.step);
+      X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+      svg.textContent = '';
+      for (var g = 0; g <= max; g += o.step) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+      var MO = ['Jan', 'Apr', 'Jul', 'Oct'], months = (end - from) / 2.63e9;
+      for (var q = Math.ceil((new Date(from).getUTCFullYear() - 1970) * 4 + new Date(from).getUTCMonth() / 3), k = months > 40 ? 4 : Math.max(1, Math.ceil(months / 36)), t; (t = Date.UTC(1970 + Math.floor(q / 4), q % 4 * 3, 1)) < end; q++) if (q % k === 0 && t >= from) el('text', { x: Math.min(Math.max(X(t), L + 30), R - 30), y: 588, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, MO[q % 4] + ' ' + (1970 + Math.floor(q / 4)));
+      el('path', { d: data.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+      o.events.forEach(function (e) {
+        var t = Date.parse(e[0]) + 576e5; if (t < from - 864e5 || t > end + 864e5) return;
+        var p = data.reduce(function (a, b) { return Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a; }), x = X(p[0]), left = e[3] < 0, below = e[2] > Y(p[1]);
+        el('line', { x1: x, x2: x, y1: e[2] - (below ? 46 : 20), y2: Y(p[1]) + (below ? 12 : -12), stroke: 'var(--ink-muted)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+        el('circle', { cx: x, cy: Y(p[1]), r: 9, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 3 });
+        el('text', { x: x + e[3], y: e[2], 'text-anchor': left ? 'end' : 'start', 'font-size': 26, 'font-weight': 700, fill: 'var(--navy)' }, e[1]);
+        el('text', { x: x + e[3], y: e[2] - 30, 'text-anchor': left ? 'end' : 'start', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(t, { month: 'long', day: 'numeric', year: 'numeric' }));
+      });
+      hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+      el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+      idle();
+    }
+    svg.addEventListener('pointermove', function (e) {
+      var m = svg.getScreenCTM(); if (!m) return;
+      var x = (e.clientX - m.e) / m.a, best = data.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+      hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('cx', X(best[0])); hover.firstChild.setAttribute('cy', Y(best[1]));
+      price.textContent = '$' + best[1].toFixed(2); info.textContent = 'Closing price, ' + fmt(best[0]);
+    });
+    svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); idle(); });
+    function load() {
+      if (busy || Date.now() - last < 6e4) return; busy = true;
+      var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+      fetch('https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/' + o.symbol + '?period1=' + o.start + '&period2=4102444800&interval=1d', { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+        if (r.meta.symbol !== o.symbol) throw 0;
+        r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+        if (d.length < 300) throw 0;
+        data = d; live = true; last = Date.now(); draw();
+        status.textContent = 'Live from Yahoo Finance, daily prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+      }).catch(function () { }).then(function () { clearTimeout(timer); busy = false; });
+    }
+    function active() { var s = Reveal.getCurrentSlide(); return s && s.id === o.id; }
+    draw(); status.textContent = 'Saved copy through December 30, 2026, because the live feed did not load. Source: Yahoo Finance';
+    Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+    setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+  }
+  /* saved: [day number since 1970, closing price] */
+  make({ id: 'cour', symbol: 'COUR', start: 1617148800, max: 60, step: 20, base: 45, baseText: 'its first-day close of $45',
+    events: [['2021-03-31', 'First day: $45', 480, 14], ['2025-07-25', 'Strong results, +36%', 330, -14], ['2026-10-30', 'Weak quarter, −26%', 250, -14]],
+    saved: [[18717,45.0],[18718,45.78],[18726,53.65],[18733,45.98],[18740,46.37],[18747,44.7],[18754,36.14],[18761,38.12],[18768,37.53],[18775,38.0],[18782,39.65],[18789,46.95],[18796,44.14],[18803,42.56],[18810,40.07],[18817,40.03],[18824,38.14],[18831,39.09],[18838,35.59],[18845,40.05],[18852,38.49],[18859,36.53],[18866,37.68],[18873,39.73],[18880,37.59],[18887,37.34],[18894,34.4],[18901,31.95],[18908,31.56],[18915,33.03],[18922,33.63],[18929,34.91],[18936,33.42],[18943,35.23],[18950,32.53],[18957,28.96],[18964,26.36],[18971,25.81],[18978,24.21],[18984,25.09],[18992,24.44],[18999,23.22],[19006,22.11],[19013,19.35],[19020,18.8],[19027,20.53],[19034,19.7],[19041,19.9],[19048,19.99],[19055,17.58],[19062,17.59],[19069,20.06],[19076,21.12],[19083,23.26],[19090,21.2],[19096,22.3],[19104,21.05],[19111,18.81],[19118,17.0],[19125,15.39],[19132,15.57],[19139,16.88],[19146,16.93],[19153,15.66],[19160,16.34],[19167,15.72],[19174,14.58],[19181,15.98],[19188,15.73],[19195,16.78],[19202,13.89],[19209,13.37],[19216,13.99],[19223,12.19],[19230,11.87],[19237,11.27],[19244,12.5],[19251,11.56],[19258,10.25],[19265,10.78],[19272,11.33],[19279,11.5],[19286,11.57],[19293,13.23],[19300,12.7],[19307,13.85],[19314,14.04],[19321,13.76],[19328,13.9],[19335,12.49],[19342,12.7],[19349,12.05],[19356,11.83],[19363,12.58],[19370,13.3],[19377,13.51],[19384,15.59],[19391,16.17],[19398,13.41],[19405,13.11],[19412,12.14],[19419,11.61],[19426,11.33],[19433,11.2],[19440,10.87],[19447,11.52],[19453,11.15],[19461,11.17],[19468,10.49],[19475,12.44],[19482,10.96],[19489,11.59],[19496,12.0],[19503,12.44],[19510,13.18],[19517,12.97],[19524,13.06],[19531,12.66],[19538,13.02],[19545,12.91],[19552,13.33],[19559,13.27],[19566,15.31],[19573,15.87],[19580,15.73],[19587,15.81],[19594,16.89],[19601,17.42],[19608,18.11],[19615,18.22],[19622,18.11],[19629,18.69],[19636,18.21],[19643,18.19],[19650,17.84],[19657,17.2],[19664,18.05],[19671,18.66],[19678,19.18],[19685,19.61],[19692,20.21],[19699,20.72],[19706,19.76],[19713,19.87],[19720,19.37],[19727,18.8],[19734,19.6],[19741,17.56],[19748,19.86],[19755,18.21],[19762,17.87],[19769,16.86],[19776,16.48],[19783,15.93],[19790,15.17],[19797,14.18],[19804,13.95],[19810,14.02],[19818,13.84],[19825,13.1],[19832,11.95],[19839,11.97],[19846,9.61],[19853,8.83],[19860,8.49],[19867,7.69],[19874,7.6],[19881,7.14],[19888,6.65],[19895,6.6],[19902,7.16],[19909,7.19],[19916,7.11],[19923,7.18],[19930,10.72],[19937,8.69],[19944,7.91],[19951,8.25],[19958,8.36],[19965,8.1],[19972,7.3],[19979,7.91],[19986,8.12],[19993,8.22],[20000,7.72],[20007,7.56],[20014,7.67],[20021,6.88],[20028,6.95],[20035,7.44],[20042,6.93],[20049,7.11],[20056,7.95],[20063,8.25],[20070,8.26],[20077,8.31],[20084,8.39],[20091,8.53],[20098,8.32],[20105,8.51],[20112,8.65],[20119,7.71],[20126,8.04],[20133,8.85],[20140,8.03],[20147,7.92],[20154,7.14],[20161,6.97],[20168,7.13],[20175,6.8],[20182,6.26],[20189,6.79],[20195,7.31],[20203,8.75],[20210,8.51],[20217,8.96],[20224,9.0],[20231,8.47],[20238,8.85],[20245,8.93],[20252,8.3],[20259,8.29],[20266,8.75],[20272,8.57],[20280,8.09],[20287,8.74],[20294,12.37],[20301,12.17],[20308,12.13],[20315,11.91],[20322,11.38],[20329,11.5],[20336,11.26],[20343,10.97],[20350,11.65],[20357,11.72],[20364,10.25],[20371,9.96],[20378,10.03],[20385,9.2],[20392,8.42],[20399,8.25],[20406,8.48],[20413,8.11],[20420,7.95],[20427,8.44],[20434,8.08],[20441,7.57],[20448,7.43],[20455,7.08],[20462,7.29],[20469,6.29],[20476,6.5],[20483,6.06],[20490,5.91],[20497,5.92],[20504,6.03],[20511,6.41],[20518,6.16],[20525,6.04],[20532,5.84],[20539,5.51],[20545,5.91],[20553,5.36],[20560,6.36],[20567,5.28],[20574,6.15],[20581,5.78],[20588,5.28],[20595,5.32],[20602,5.39],[20609,5.47],[20616,5.34],[20622,5.35],[20630,5.74],[20636,5.9],[20644,5.71],[20651,5.56],[20658,5.37],[20665,5.31],[20672,5.81],[20679,5.78],[20686,6.0],[20693,6.47],[20700,5.8],[20707,5.22],[20714,5.04],[20721,5.05],[20728,5.02],[20735,5.16],[20742,4.94],[20749,5.08],[20756,3.47],[20763,3.74],[20770,3.51],[20777,3.43],[20784,3.8],[20791,3.9],[20798,3.69],[20805,3.77],[20811,4.08],[20817,3.83]] });
+  make({ id: 'igv', symbol: 'IGV', start: 1754006400, max: 125, step: 25, base: 105.69, baseText: 'where it ended 2025 ($105.69)',
+    events: [['2025-09-22', 'The peak', 180, 14], ['2026-02-03', '$285 billion day', 440, -14], ['2026-04-10', 'The bottom, −37%', 480, 14], ['2026-05-29', 'Best month since 2001', 50, -14], ['2026-11-05', 'AI sell-off', 330, -14]],
+    saved: [[20301,108.63],[20304,110.98],[20305,110.55],[20306,111.81],[20307,109.6],[20308,109.63],[20311,108.37],[20312,109.56],[20313,109.54],[20314,108.34],[20315,109.11],[20318,109.41],[20319,106.58],[20320,106.33],[20321,105.96],[20322,107.46],[20325,106.69],[20326,106.57],[20327,107.45],[20328,109.09],[20329,108.1],[20333,107.27],[20334,107.32],[20335,106.84],[20336,108.14],[20339,110.02],[20340,110.52],[20341,112.24],[20342,112.4],[20343,111.67],[20346,112.81],[20347,112.72],[20348,113.22],[20349,115.37],[20350,117.19],[20353,117.79],[20354,116.4],[20355,115.22],[20356,113.9],[20357,114.97],[20360,115.98],[20361,115.01],[20362,115.07],[20363,115.72],[20364,114.83],[20367,115.62],[20368,114.37],[20369,115.69],[20370,115.67],[20371,112.09],[20374,114.64],[20375,113.59],[20376,113.29],[20377,112.8],[20378,112.68],[20381,113.89],[20382,115.01],[20383,113.51],[20384,114.79],[20385,116.0],[20388,117.08],[20389,116.72],[20390,115.22],[20391,113.97],[20392,115.51],[20395,115.7],[20396,112.0],[20397,111.75],[20398,109.31],[20399,109.48],[20402,111.78],[20403,111.03],[20404,109.85],[20405,106.84],[20406,107.44],[20409,105.49],[20410,104.41],[20411,103.89],[20412,100.8],[20413,100.92],[20416,102.23],[20417,103.19],[20418,102.97],[20420,104.09],[20423,104.07],[20424,105.22],[20425,106.68],[20426,107.95],[20427,109.46],[20430,109.4],[20431,109.95],[20432,110.08],[20433,109.78],[20434,107.97],[20437,105.39],[20438,106.31],[20439,104.7],[20440,106.18],[20441,107.76],[20444,108.95],[20445,108.07],[20446,108.23],[20448,108.1],[20451,107.39],[20452,106.99],[20453,105.69],[20455,102.62],[20458,103.63],[20459,104.92],[20460,106.24],[20461,104.44],[20462,105.0],[20465,105.35],[20466,103.35],[20467,101.07],[20468,99.78],[20469,98.31],[20473,95.93],[20474,95.4],[20475,96.94],[20476,97.71],[20479,98.81],[20480,97.76],[20481,97.06],[20482,92.27],[20483,90.31],[20486,89.52],[20487,85.39],[20488,83.84],[20489,79.67],[20490,82.46],[20493,85.06],[20494,85.41],[20495,83.23],[20496,80.96],[20497,82.77],[20501,80.96],[20502,82.0],[20503,81.78],[20504,80.78],[20507,76.94],[20508,78.41],[20509,80.85],[20510,82.6],[20511,81.57],[20514,82.77],[20515,84.12],[20516,85.65],[20517,87.62],[20518,87.97],[20521,87.71],[20522,85.65],[20523,85.74],[20524,84.99],[20525,84.19],[20528,84.95],[20529,85.53],[20530,84.34],[20531,84.46],[20532,82.99],[20535,84.44],[20536,80.82],[20537,80.4],[20538,79.75],[20539,76.89],[20542,77.62],[20543,80.05],[20544,79.77],[20545,80.34],[20549,80.46],[20550,80.5],[20551,79.75],[20552,76.64],[20553,74.67],[20556,78.7],[20557,79.48],[20558,82.98],[20559,84.36],[20560,85.08],[20563,86.3],[20564,86.68],[20565,88.74],[20566,83.57],[20567,85.2],[20570,85.43],[20571,85.0],[20572,84.5],[20573,83.91],[20574,86.63],[20577,88.44],[20578,88.27],[20579,87.82],[20580,90.85],[20581,91.15],[20584,90.69],[20585,89.44],[20586,88.6],[20587,90.64],[20588,91.78],[20591,92.87],[20592,91.95],[20593,93.32],[20594,92.48],[20595,94.01],[20599,94.05],[20600,93.05],[20601,95.68],[20602,101.66],[20605,107.7],[20606,104.73],[20607,100.2],[20608,100.06],[20609,95.85],[20612,95.65],[20613,92.95],[20614,91.58],[20615,90.92],[20616,90.7],[20619,92.68],[20620,91.37],[20621,89.16],[20622,89.09],[20626,87.31],[20627,87.32],[20628,86.17],[20629,84.76],[20630,88.2],[20633,89.89],[20634,90.6],[20635,93.34],[20636,93.57],[20640,94.79],[20641,94.13],[20642,92.48],[20643,93.88],[20644,92.41],[20647,92.7],[20648,93.63],[20649,93.94],[20650,93.7],[20651,92.8],[20654,92.98],[20655,91.82],[20656,89.02],[20657,87.1],[20658,87.98],[20661,90.91],[20662,91.78],[20663,92.37],[20664,93.31],[20665,94.58],[20668,97.42],[20669,102.0],[20670,101.31],[20671,99.42],[20672,102.69],[20675,105.01],[20676,103.92],[20677,103.08],[20678,106.28],[20679,104.08],[20682,101.99],[20683,101.96],[20684,102.81],[20685,101.91],[20686,103.37],[20689,102.45],[20690,101.85],[20691,102.39],[20692,110.32],[20693,109.5],[20696,109.98],[20697,106.18],[20698,103.42],[20699,106.95],[20700,104.57],[20704,102.66],[20705,101.83],[20706,101.2],[20707,101.52],[20710,106.64],[20711,105.55],[20712,104.96],[20713,105.78],[20714,104.35],[20717,107.13],[20718,106.75],[20719,108.1],[20720,107.15],[20721,106.01],[20724,105.43],[20725,105.22],[20726,106.48],[20727,108.23],[20728,108.43],[20731,109.72],[20732,111.16],[20733,109.84],[20734,109.59],[20735,112.67],[20738,111.28],[20739,110.98],[20740,107.65],[20741,109.6],[20742,104.34],[20745,105.99],[20746,106.93],[20747,108.82],[20748,108.72],[20749,110.59],[20752,111.39],[20753,111.78],[20754,111.91],[20755,107.97],[20756,104.29],[20759,101.9],[20760,102.66],[20761,103.56],[20762,99.01],[20763,98.88],[20766,101.46],[20767,100.33],[20768,102.23],[20769,101.45],[20770,101.19],[20773,99.0],[20774,95.74],[20775,96.94],[20776,96.1],[20777,91.66],[20780,95.26],[20781,95.35],[20782,95.02],[20784,97.53],[20787,98.75],[20788,99.81],[20789,100.4],[20790,102.25],[20791,100.92],[20794,98.76],[20795,102.65],[20796,101.23],[20797,97.73],[20798,97.09],[20801,96.0],[20802,96.6],[20803,97.9],[20804,101.2],[20805,104.43],[20808,104.61],[20809,103.49],[20810,103.58],[20811,104.87],[20815,104.21],[20816,104.66],[20817,106.52]] });
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
