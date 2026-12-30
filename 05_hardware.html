@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Hardware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+.k { color: var(--navy); }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 400px 1fr 400px; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; font-size: 30px; line-height: 1.3; }
+.rows b { color: var(--navy); }
+.mini { display: flex; justify-content: space-between; }
+.mini p { width: 500px; }
+.mini b { display: block; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+/* Timelines */
+.tl { position: relative; flex: none; width: 1664px; }
+.tl > * { position: absolute; }
+.tl i { display: block; background: var(--navy); }
+.tl i.mid { background: var(--ink-muted); }
+.tl i.gold { background: var(--gold); }
+.tl i.rule { background: var(--line); }
+.tl b { display: block; font-size: 34px; line-height: 1.2; color: var(--navy); }
+.tl p { font-size: 28px; line-height: 1.3; }
+/* Horizontal bars */
+.bars { display: grid; grid-template-columns: 340px 1fr; gap: 28px 32px; align-items: center; }
+.bars > div { display: flex; align-items: center; gap: 24px; }
+.bars i { display: block; height: 52px; background: var(--ink-muted); flex: none; }
+.bars i.top { background: var(--gold); }
+.bars b { color: var(--navy); }
+.bars .usm-body { max-width: none; }
+/* Dated steps */
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.dates > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.dates .last { border-color: var(--gold); }
+.dates b { display: block; font-size: 36px; line-height: 1.2; color: var(--navy); }
+.dates p { font-size: 28px; line-height: 1.35; margin-top: 16px; }
+.video { flex: none; width: 1312px; height: 738px; margin-top: 32px; border: 0; background: var(--surface-subtle); }
+#sk { flex: none; margin-top: 16px; }
+#sk text { font-family: var(--font-sans); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 20px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+
+/* This deck */
+.q { display: flex; flex-direction: column; }
+.q blockquote { font-size: 40px; line-height: 1.35; font-weight: 500; color: var(--navy); border-left: 8px solid var(--gold); padding-left: 36px; min-height: 216px; }
+.q > .usm-body { margin-top: 32px; padding-left: 44px; font-size: 28px; }
+.q > .usm-body b { color: var(--navy); }
+.out { background: var(--surface-subtle); padding: 28px 44px; margin-top: 32px; min-height: 236px; box-sizing: border-box; }
+.big { font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); margin: 16px 0 8px; }
+.vrio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.vrio > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px 32px 36px; }
+.vrio > .no { border-color: var(--gold); }
+.let { font-size: 112px; line-height: 1; font-weight: 800; color: var(--navy); }
+.nm { font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 16px; }
+.ask { font-size: 26px; line-height: 1.3; color: var(--ink-muted); margin-top: 8px; }
+.vrio .usm-body { font-size: 28px; line-height: 1.35; margin-top: 28px; }
+.tl .dot { width: 28px; height: 28px; border-radius: 50%; }
+.tl .d { font-size: 24px; color: var(--ink-muted); }
+.rows.r4 > div { grid-template-columns: 290px 340px 470px 1fr; gap: 32px; padding: 24px 0; }
+.rows.r3 > div { grid-template-columns: 440px 1fr 500px; padding: 22px 0; }
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+.ar { display: flex; align-items: center; height: 120px; box-sizing: border-box; padding: 0 44px 0 48px; background: var(--navy); color: var(--on-navy); font-size: 28px; line-height: 1.15; font-weight: 700; clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%); }
+.ar.g { background: var(--gold); color: var(--on-gold); }
+.chain .usm-body { font-size: 28px; line-height: 1.35; margin-top: 24px; padding: 0 20px 0 12px; }
+.fbox { box-sizing: border-box; background: var(--surface-subtle); border: 4px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
+.fbox p { font-size: 28px; margin-top: 8px; }
+.fbox.hot { background: var(--gold); border-color: var(--gold); }
+.fbox.hot p { color: var(--on-gold); }
+.stack { display: grid; gap: 16px; }
+.stack > div { display: grid; grid-template-columns: 400px 1fr 380px; gap: 40px; align-items: center; min-height: 140px; padding: 16px 40px; box-sizing: border-box; background: var(--surface-subtle); font-size: 30px; line-height: 1.3; }
+.stack b { font-size: 36px; color: var(--navy); }
+.stack span { color: var(--ink-muted); }
+.stack .g { background: var(--gold); color: var(--on-gold); }
+.stack .g span { color: var(--on-gold); }
+
+/* Hardware deck */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.tbl { border-top: 2px solid var(--line); }
+.tbl > div { display: grid; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); font-size: 30px; line-height: 1.3; align-items: baseline; }
+.tbl > div > b { color: var(--navy); }
+.tbl > .hd { padding: 12px 0; }
+.cores { display: grid; gap: 4px; background: var(--surface-subtle); border: 6px solid var(--navy); padding: 14px; box-sizing: border-box; }
+.cores i { display: block; background: var(--navy); }
+.cores.g { border-color: var(--gold); }
+.cores.g i { background: var(--gold); }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; }
+.chips .cores { width: 300px; height: 300px; }
+.chips .big { font-size: 52px; }
+.chips .usm-body { font-size: 28px; line-height: 1.35; }
+.bars.s { font-size: 30px; row-gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.cards > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px 36px 36px; box-sizing: border-box; }
+.cards > .g { border-color: var(--gold); }
+.cards .usm-list { font-size: 28px; line-height: 1.35; gap: 18px; margin-top: 24px; }
+.cards .usm-list li { padding-left: 40px; }
+.pair { display: grid; grid-template-columns: 420px 1fr; gap: 10px 32px; align-items: center; font-size: 28px; }
+.pair b { color: var(--navy); }
+.pair > div { display: grid; gap: 6px; }
+.pair span { display: flex; align-items: center; gap: 16px; }
+.pair i { display: block; height: 30px; background: var(--ink-muted); }
+.pair i.top { background: var(--gold); }
+.neg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.neg > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.neg > .g { border-color: var(--gold); }
+.neg .r { display: grid; grid-template-columns: 170px 1fr; align-items: center; margin-top: 18px; font-size: 28px; }
+.neg .r span { display: flex; align-items: center; gap: 14px; }
+.neg .r i { display: block; height: 44px; background: var(--ink-muted); }
+.neg .r i.top { background: var(--navy); }
+.neg .r b { color: var(--navy); }
+svg.d { display: block; flex: none; }
+svg.d text { font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Hardware" style="justify-content:flex-end">
+  <img src="images/moore_city.jpg" alt="An illustrated chip with rows of tiny blocks, in front of a city skyline" style="position:absolute;right:0;top:0;width:1080px;height:1080px;object-fit:cover">
+  <div class="usm-stack-4" style="width:680px">
+    <h1 class="usm-h1" style="font-size:112px">Hardware</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+    <p class="usm-lead" style="margin-top:48px">Chips, who makes them, and who is allowed to buy them</p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Part of the chapter covers cloud computing which I leave alone since SDL 1 focuses on that.</li>
+      <li>What is this a picture of?</li>
+      <li>SM: What is Moore’s Law?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="moore" data-menu-title="Moore’s Law misconceptions">
+  <p class="usm-eyebrow">Moore’s Law</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Moore’s Law is an observation, and most people misquote it</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="tbl"><div class="hd" style="grid-template-columns:760px 1fr"><p class="usm-eyebrow">What people say</p><p class="usm-eyebrow">What is true</p></div><div style="grid-template-columns:760px 1fr;padding:22px 0"><b>“It’s a law of physics”</b><span>Gordon Moore noticed a trend in 1965</span></div><div style="grid-template-columns:760px 1fr;padding:22px 0"><b>“CPU performance doubles every 18 months”</b><span>He counted transistors on a chip, not speed</span></div><div style="grid-template-columns:760px 1fr;padding:22px 0"><b>“It hasn’t changed since the 1960s”</b><span>Every year in 1965; every two years from 1975</span></div><div style="grid-template-columns:760px 1fr;padding:22px 0"><b>“The cost of a chip halves”</b><span>The cost of each transistor was falling, not of the chip</span></div><div style="grid-template-columns:760px 1fr;padding:22px 0"><b>“It will inevitably continue”</b><span>It has slowed since about 2016</span></div></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>It’s an observation that was made by Gordon Moore in 1965 and refined in 1975, not a physical law.</li>
+      <li>Moore was talking about the number of transistors on a chip, not performance. There are other factors like clock speed that come into play.</li>
+      <li>Moore originally said every year, 10 years later he said every 2 years. 18 months is what is often quoted, and it came from an Intel executive, David House, who was talking about performance.</li>
+      <li>In 2016 when we reached 14 nm nodes, it slowed down.</li>
+      <li>Today, in its original form, it is effectively over. We are doing things like 3D stacking, chiplets, and other architectural tricks to improve performance.</li>
+      <li>It took about 3 years to go from 3nm to 2nm and with great cost.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="transistors" data-menu-title="Transistors per chip">
+  <p class="usm-eyebrow">Moore’s Law</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Chips went from 2,250 transistors to 336 billion in 55 years</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<svg class="d" viewBox="0 0 1664 640" width="1664" height="640" role="img" aria-label="Transistors per chip from 1971 to 2026 on a scale where each line is 1,000 times the last"><line x1="110" x2="1640" y1="580" y2="580" stroke="var(--line)" stroke-width="2"/><text x="96" y="588" text-anchor="end" font-size="22" fill="var(--ink-muted)">1,000</text><line x1="110" x2="1640" y1="400" y2="400" stroke="var(--line)" stroke-width="2"/><text x="96" y="408" text-anchor="end" font-size="22" fill="var(--ink-muted)">1 million</text><line x1="110" x2="1640" y1="220" y2="220" stroke="var(--line)" stroke-width="2"/><text x="96" y="228" text-anchor="end" font-size="22" fill="var(--ink-muted)">1 billion</text><line x1="110" x2="1640" y1="40" y2="40" stroke="var(--line)" stroke-width="2"/><text x="96" y="48" text-anchor="end" font-size="22" fill="var(--ink-muted)">1 trillion</text><text x="110" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">1970</text><text x="365" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">1980</text><text x="620" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">1990</text><text x="876" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2000</text><text x="1131" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2010</text><text x="1386" y="622" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2020</text><path d="M136 559L314 492L697 371L876 303L1029 252L1309 141L1437 106L1539 68" fill="none" stroke="var(--navy)" stroke-width="5"/><circle cx="136" cy="559" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="160" y="579" font-size="26" fill="var(--ink)"><tspan font-weight="700" fill="var(--navy)">Intel 4004</tspan> 2,250</text><circle cx="314" cy="492" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="296" y="466" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Intel 8086</tspan> 29,000</text><circle cx="697" cy="371" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="679" y="345" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Pentium</tspan> 3.1 million</text><circle cx="876" cy="303" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="858" y="277" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Pentium 4</tspan> 42 million</text><circle cx="1029" cy="252" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="1011" y="226" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Core 2 Duo</tspan> 291 million</text><circle cx="1309" cy="141" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="1291" y="115" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Nvidia Volta</tspan> 21 billion</text><circle cx="1437" cy="106" r="9" fill="var(--navy)" stroke="var(--navy)" stroke-width="3"/><text x="1333" y="160" font-size="26" fill="var(--ink)"><tspan font-weight="700" fill="var(--navy)">Nvidia Hopper</tspan> 80 billion</text><circle cx="1539" cy="68" r="12" fill="var(--gold)" stroke="var(--navy)" stroke-width="3"/><text x="1521" y="42" text-anchor="end" font-size="26" fill="var(--ink)" stroke="var(--surface)" stroke-width="8" paint-order="stroke"><tspan font-weight="700" fill="var(--navy)">Nvidia Rubin</tspan> 336 billion</text></svg>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Wikipedia, Transistor count. Rubin is one package made of two dies</p>
+  <aside class="notes">
+    <ul>
+      <li>Careful with the scale: each line is 1,000 times the one below it. On a normal scale you would only see the last two dots.</li>
+      <li>The first five are CPUs. The last three are Nvidia data center GPUs.</li>
+      <li>Rubin gets to 336 billion partly by putting two dies in one package. That is one of the tricks that replaced simple shrinking.</li>
+      <li>Ask: if the count keeps going up, why do people say Moore’s Law is over? Because each step costs more and takes longer, and we get there by adding silicon rather than only shrinking it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="density" data-menu-title="Where density matters">
+  <p class="usm-eyebrow">Moore’s Law</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Moore’s Law covers every kind of chip, not just CPUs</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="cols4x" style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px"><div class="usm-panel" style="border-top:8px solid var(--navy);padding:36px;min-height:330px;box-sizing:border-box"><p class="nm" style="margin-top:0;font-size:40px">CPUs</p><p class="usm-body" style="font-size:28px;margin-top:20px">The general-purpose processor in every computer</p></div><div class="usm-panel" style="border-top:8px solid var(--navy);padding:36px;min-height:330px;box-sizing:border-box"><p class="nm" style="margin-top:0;font-size:40px">GPUs and NPUs</p><p class="usm-body" style="font-size:28px;margin-top:20px">Many small cores for graphics and AI</p></div><div class="usm-panel" style="border-top:8px solid var(--navy);padding:36px;min-height:330px;box-sizing:border-box"><p class="nm" style="margin-top:0;font-size:40px">SoCs</p><p class="usm-body" style="font-size:28px;margin-top:20px">A whole system on one chip, as in phones and Macs</p></div><div class="usm-panel" style="border-top:8px solid var(--gold);padding:36px;min-height:330px;box-sizing:border-box"><p class="nm" style="margin-top:0;font-size:40px">Memory</p><p class="usm-body" style="font-size:28px;margin-top:20px">Most of Intel’s sales in 1975, and what AI is short of now</p></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>More transistors in the same space means more work, or more storage, for each chip made</li></ul>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Moore was not originally talking about CPUs.</li>
+      <li>When he first came out with the statement in 1965, Intel didn’t exist.</li>
+      <li>He was working at Fairchild, on integrated circuits in general.</li>
+      <li>In 1975, when he revised the statement, most of Intel’s sales were still memory.</li>
+      <li>We attribute Moore’s law to CPUs specifically because of Intel’s marketing from the 1980s onward.</li>
+      <li>Memory is back in the news: AI chips need so much of it that there is a shortage. Hold that thought for Huawei.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="chefs" data-menu-title="CPU vs GPU">
+  <p class="usm-eyebrow">CPU and GPU</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">A CPU is a head chef; a GPU is a room full of line cooks</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<svg class="d" viewBox="0 0 1664 500" width="1664" height="500" role="img" aria-label="One head chef handles four different jobs in order; eighteen line cooks chop at the same time"><text x="0" y="28" font-size="34" font-weight="700" fill="var(--navy)">CPU: the head chef</text><g transform="translate(0 70) scale(2.1)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="260" y="80" width="400" height="60" fill="var(--surface-subtle)" stroke="var(--line)" stroke-width="2"/><text x="284" y="120" font-size="28" fill="var(--ink)">1. Taste the sauce</text><rect x="260" y="158" width="400" height="60" fill="var(--surface-subtle)" stroke="var(--line)" stroke-width="2"/><text x="284" y="198" font-size="28" fill="var(--ink)">2. Fix the seasoning</text><rect x="260" y="236" width="400" height="60" fill="var(--surface-subtle)" stroke="var(--line)" stroke-width="2"/><text x="284" y="276" font-size="28" fill="var(--ink)">3. Plate the dish</text><rect x="260" y="314" width="400" height="60" fill="var(--surface-subtle)" stroke="var(--line)" stroke-width="2"/><text x="284" y="354" font-size="28" fill="var(--ink)">4. Answer the waiter</text><text x="0" y="446" font-size="28" fill="var(--ink)">Can do anything, one or two things at a time</text><line x1="760" x2="760" y1="0" y2="460" stroke="var(--line)" stroke-width="2"/><text x="840" y="28" font-size="34" font-weight="700" fill="var(--navy)">GPU: the line cooks</text><g transform="translate(840 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="838" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(943 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="941" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1046 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1044" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1149 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1147" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1252 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1250" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1355 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1353" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1458 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1456" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(1561 60) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1559" y="152" width="70" height="8" fill="var(--gold)"/><g transform="translate(840 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="838" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(943 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="941" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1046 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1044" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1149 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1147" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1252 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1250" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1355 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1353" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1458 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1456" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(1561 176) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1559" y="268" width="70" height="8" fill="var(--gold)"/><g transform="translate(840 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="838" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(943 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="941" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1046 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1044" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1149 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1147" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1252 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1250" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1355 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1353" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1458 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1456" y="384" width="70" height="8" fill="var(--gold)"/><g transform="translate(1561 292) scale(0.66)"><rect x="22" y="0" width="56" height="34" rx="14" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><rect x="28" y="28" width="44" height="16" fill="var(--surface)" stroke="var(--navy)" stroke-width="5"/><circle cx="50" cy="64" r="20" fill="var(--navy)"/><path d="M12 140 Q12 92 50 92 Q88 92 88 140 Z" fill="var(--navy)"/></g><rect x="1559" y="384" width="70" height="8" fill="var(--gold)"/><text x="840" y="446" font-size="28" fill="var(--ink)">Each does one simple job: all chop at the same time</text></svg>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>If you go to a really large restaurant, how many head chefs do you see there at one time? One.</li>
+      <li>How about line cooks, sous chefs, junior chefs? Many.</li>
+      <li>The head chef is highly skilled and can handle any task in the kitchen, from creating complex sauces to plating the final dish. However, the head chef can only focus on one or two complex tasks at a time. This is analogous to a CPU, which is designed to handle a wide variety of tasks in order.</li>
+      <li>The line cooks represent the GPU. They are specialized in performing a single, repetitive task: chopping vegetables. By working in parallel, they can chop a massive amount of vegetables very quickly. This is similar to how a GPU works, with thousands of cores that are designed to perform the same operation at the same time.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="workloads" data-menu-title="What each one runs">
+  <p class="usm-eyebrow">CPU and GPU</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Everyday apps use the CPU; huge repetitive jobs, the GPU</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="two"><div class="usm-panel"><p class="usm-eyebrow">Mostly CPU</p><ul class="usm-list usm-body" style="margin-top:32px"><li>Excel spreadsheets</li><li>Web browsing</li><li>Email</li><li>Video conferencing</li><li>Word processing</li></ul></div><div class="usm-panel" style="border-top:8px solid var(--gold);padding-top:40px"><p class="usm-eyebrow">GPU-accelerated</p><ul class="usm-list usm-body" style="margin-top:32px"><li>Training and running AI models</li><li>Large-scale analytics</li><li>Video editing and rendering</li><li>Some cryptocurrency mining</li><li>Gaming: graphics and physics</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source for the notes: Nvidia, third quarter of fiscal 2027</p>
+  <aside class="notes">
+    <ul>
+      <li>Most of the applications you interact with lean heavily on the CPU.</li>
+      <li>This is why, traditionally, the CPU mattered most.</li>
+      <li>When we do a really large task at scale, say like training an AI foundation model, we are effectively saying “chop ten million carrots”.</li>
+      <li>Who are you going to give that task to?</li>
+      <li>Until a few years ago, the big market for GPUs was gaming.</li>
+      <li>Now data centers are 93% of Nvidia’s sales.</li>
+      <li>Bitcoin moved from GPUs to purpose-built chips years ago, and Ethereum stopped mining in 2022, so crypto matters much less than it did.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="cores" data-menu-title="Cores">
+  <p class="usm-eyebrow">Cores</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">When chips couldn’t run faster, they got more cores</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="chips"><div><div class="cores" style="grid-template-columns:repeat(1,1fr);grid-template-rows:repeat(1,1fr)"><i></i></div><p class="big">1 core</p><p class="usm-body"><b class="k">Intel 8086, 1978</b><br>One core was the rule on PCs until 2005</p></div><div><div class="cores" style="grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(1,1fr)"><i></i><i></i></div><p class="big">2 cores</p><p class="usm-body"><b class="k">Pentium D, 2005</b><br>Heat stopped clock speeds from climbing</p></div><div><div class="cores" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="big">12 cores</p><p class="usm-body"><b class="k">Apple M6, 2026</b><br>The CPU part of the chip in a Mac mini</p></div><div><div class="cores g" style="grid-template-columns:repeat(40,1fr);grid-template-rows:repeat(40,1fr);gap:1px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="big">16,896 cores</p><p class="usm-body"><b class="k">Nvidia H100, 2022</b><br>Small, simple cores. Each square here stands for about 10</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Apple, August 2026; Nvidia product specifications. The first three show one square per core</p>
+  <aside class="notes">
+    <ul>
+      <li>Intel came out with the 8086 CPU in 1978.</li>
+      <li>Its cheaper sibling, the 8088, went into the first IBM PC in 1981.</li>
+      <li>From 1978 until 2005, Intel’s PC chips were what was known as single core processors.</li>
+      <li>They got performance improvements from cramming more transistors on a chip and increasing clock speeds.</li>
+      <li>But they started hitting walls due to physical limits, mainly heat.</li>
+      <li>The multi-core processor didn’t effectively exist on PCs until the Pentium D came out in 2005 along with the AMD Athlon 64 X2.</li>
+      <li>Extra cores kept alive the misconception that Moore’s law is about processing power.</li>
+      <li>Today’s processors don’t run at dramatically higher clock speeds than they did in 2005, but they do have a lot more cores.</li>
+      <li>A GPU core is not the same thing as a CPU core. It is far simpler, so don’t compare the counts directly.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="software" data-menu-title="Games learned to use GPUs">
+  <p class="usm-eyebrow">Cores</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Software had to be rewritten to use all those cores</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<div class="tl" style="height:400px"><i class="rule" style="left:0;top:190px;width:1664px;height:6px"></i><i class="dot" style="left:20px;top:179px"></i><i class="rule" style="left:33px;top:139px;width:2px;height:40px"></i><div style="left:30px;bottom:267px;width:290px"><p class="d">1992</p><b style="font-size:28px">SGI releases OpenGL for 3D workstations</b></div><i class="dot" style="left:330px;top:179px"></i><i class="rule" style="left:343px;top:207px;width:2px;height:40px"></i><div style="left:340px;top:253px;width:290px"><p class="d">1996</p><b style="font-size:28px">Microsoft adds OpenGL to Windows 95</b></div><i class="dot" style="left:620px;top:179px"></i><i class="rule" style="left:633px;top:139px;width:2px;height:40px"></i><div style="left:630px;bottom:267px;width:290px"><p class="d">1997</p><b style="font-size:28px">Quake II ships with OpenGL support</b></div><i class="dot gold" style="left:910px;top:179px"></i><i class="rule" style="left:923px;top:207px;width:2px;height:40px"></i><div style="left:920px;top:253px;width:300px"><p class="d">1999</p><b style="font-size:28px">Nvidia’s GeForce 256, sold as the first GPU</b></div><i class="dot" style="left:1240px;top:179px"></i><i class="rule" style="left:1253px;top:139px;width:2px;height:40px"></i><div style="left:1250px;bottom:267px;width:300px"><p class="d">2005</p><b style="font-size:28px">Dual-core PC processors arrive</b></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Most PC software was single-threaded: it could use only one core</li><li>Games were CPU-only until the mid-1990s</li><li>Graphics was the first everyday job split into thousands of pieces</li></ul>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Single threaded is designed to run on a single CPU core.</li>
+      <li>If you run a single threaded application today on a multi-core CPU it only uses one core.</li>
+      <li>OpenGL wasn’t made for gaming, there weren’t any consumer GPUs out there.</li>
+      <li>It was used in the more expensive 3D rendering workstations from companies like SGI, Sun and HP, not PCs at all.</li>
+      <li>It was made to render in parallel.</li>
+      <li>Even after Microsoft added OpenGL support, on Windows it was mostly professional CAD apps that used it.</li>
+      <li>Then the Quake games added OpenGL versions for the small but growing market for 3D cards from small companies like 3dfx and ATI.</li>
+      <li>Nvidia had a card called the Riva 128, but if you were serious about Quake you wanted a 3dfx Voodoo card.</li>
+      <li>The GeForce 256 was the card Nvidia marketed as “the world’s first GPU”.</li>
+      <li>You could add it to your PC as a card.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="pivot" data-menu-title="Nvidia’s pivot">
+  <p class="usm-eyebrow">Nvidia</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Nvidia turned gaming chips into the engine of AI</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:20px">
+<div class="tl" style="height:440px"><i class="rule" style="left:0;top:205px;width:1664px;height:6px"></i><i class="dot" style="left:10px;top:194px"></i><i class="rule" style="left:23px;top:154px;width:2px;height:40px"></i><div style="left:20px;bottom:292px;width:270px"><p class="d">2006</p><b style="font-size:28px">GeForce 8800: 128 small general-purpose cores</b></div><i class="dot gold" style="left:200px;top:194px"></i><i class="rule" style="left:213px;top:222px;width:2px;height:40px"></i><div style="left:210px;top:268px;width:290px"><p class="d">2007</p><b style="font-size:28px">CUDA lets programmers use those cores for science</b></div><i class="dot gold" style="left:520px;top:194px"></i><i class="rule" style="left:533px;top:154px;width:2px;height:40px"></i><div style="left:530px;bottom:292px;width:240px"><p class="d">2017</p><b style="font-size:28px">Volta: designed for data centers first</b></div><i class="dot" style="left:700px;top:194px"></i><i class="rule" style="left:713px;top:222px;width:2px;height:40px"></i><div style="left:710px;top:268px;width:150px"><p class="d">2020</p><b style="font-size:28px">Ampere</b></div><i class="dot" style="left:860px;top:194px"></i><i class="rule" style="left:873px;top:154px;width:2px;height:40px"></i><div style="left:870px;bottom:292px;width:150px"><p class="d">2022</p><b style="font-size:28px">Hopper</b></div><i class="dot" style="left:1020px;top:194px"></i><i class="rule" style="left:1033px;top:222px;width:2px;height:40px"></i><div style="left:1030px;top:268px;width:160px"><p class="d">2024</p><b style="font-size:28px">Blackwell</b></div><i class="dot" style="left:1190px;top:194px"></i><i class="rule" style="left:1203px;top:154px;width:2px;height:40px"></i><div style="left:1200px;bottom:292px;width:210px"><p class="d">2026</p><b style="font-size:28px">Vera Rubin, now shipping</b></div><i class="dot" style="left:1420px;top:194px"></i><i class="rule" style="left:1433px;top:222px;width:2px;height:40px"></i><div style="left:1430px;top:268px;width:220px"><p class="d">2028</p><b style="font-size:28px">Feynman, planned</b></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Until 2017: build a gaming chip, then adapt it for science</li><li>Since 2017: build an AI chip, then adapt it for gaming</li><li>CUDA is the moat: 20 years of software that expects Nvidia hardware</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Nvidia; Tom’s Hardware (roadmap)</p>
+  <aside class="notes">
+    <ul>
+      <li>DirectX, from Microsoft, quickly overtook OpenGL for gaming on Windows. It is a collection of APIs.</li>
+      <li>When the GeForce 8800 was released, they marketed the parallelism of it. Multi-core was not yet a marketing term for graphics cards.</li>
+      <li>CUDA is a toolkit that is a set of packages that initially extended C/C++.</li>
+      <li>It was not made for gaming, it was made to use the parallelism of Nvidia chips for scientific high-performance computing (HPC).</li>
+      <li>Later in 2007 they released the Tesla C870 for HPC. It was built on the GeForce architecture.</li>
+      <li>Up until 2017, Nvidia focused on gaming GPUs, then used those GPUs as the basis for HPC.</li>
+      <li>Starting with Volta, the Tesla V100, Nvidia pivoted to first making HPC GPUs, then having that technology filter to gaming GPUs, which was a reversal.</li>
+      <li>Vera is the CPU and Rubin is the GPU. They are sold together as Vera Rubin.</li>
+      <li>Remember VRIO: CUDA is the part that is hard to imitate.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="training" data-menu-title="Training first, gaming second">
+  <p class="usm-eyebrow">Nvidia</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">AI chips train the big models first, then reach gamers</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<div class="tbl"><div class="hd" style="grid-template-columns:300px 240px 520px 1fr"><p class="usm-eyebrow">Chip</p><p class="usm-eyebrow">Year</p><p class="usm-eyebrow">OpenAI model it trained</p><p class="usm-eyebrow">Gaming cards that followed</p></div><div style="grid-template-columns:300px 240px 520px 1fr;padding:20px 0"><b>Volta</b><span>2017</span><span>GPT-3</span><span>GeForce RTX 20</span></div><div style="grid-template-columns:300px 240px 520px 1fr;padding:20px 0"><b>Ampere</b><span>2020</span><span>GPT-4 (reported)</span><span>GeForce RTX 30</span></div><div style="grid-template-columns:300px 240px 520px 1fr;padding:20px 0"><b>Hopper</b><span>2022</span><span>GPT-5</span><span>GeForce RTX 40</span></div><div style="grid-template-columns:300px 240px 520px 1fr;padding:20px 0"><b>Blackwell</b><span>2024</span><span>GPT-5.2, along with Hopper</span><span>GeForce RTX 50</span></div><div style="grid-template-columns:300px 240px 520px 1fr;padding:20px 0"><b>Rubin</b><span>2026</span><span>Now shipping to data centers</span><span>None yet; reported for 2027 or 2028</span></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Nvidia still ships about 89% of desktop graphics cards; AMD ships about 9%</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: OpenAI; Nvidia; wccftech; Jon Peddie Research, third quarter of 2026, via TweakTown; Tom’s Hardware</p>
+  <aside class="notes">
+    <ul>
+      <li>You might think with its strategic shift, Nvidia may have lost gaming market share.</li>
+      <li>Who is Nvidia’s biggest competitor in gaming GPUs? AMD.</li>
+      <li>It hasn’t lost it. It shipped 89% of desktop graphics cards in the third quarter of 2026.</li>
+      <li>But gamers are waiting longer. Memory is going to AI chips, and the next gaming generation has reportedly slipped to 2027 or 2028.</li>
+      <li>The gaming cards are related designs, not always the same chip.</li>
+      <li>OpenAI doesn’t say what trained GPT-4. The 2020 chip is what has been widely reported.</li>
+      <li>Ask: if you ran Nvidia, how much would you care about gamers now?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="apple-cores" data-menu-title="Everyone has cores">
+  <p class="usm-eyebrow">Systems on a chip</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Apple puts the CPU, the GPU and the AI cores on one chip</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:40px">
+<div class="tbl"><div class="hd" style="grid-template-columns:520px 480px 1fr"><p class="usm-eyebrow"></p><p class="usm-eyebrow">M6 · Mac mini</p><p class="usm-eyebrow">M5 Ultra · Mac Studio</p></div><div style="grid-template-columns:520px 480px 1fr;padding:20px 0"><b>CPU cores</b><span>12</span><span>Up to 36</span></div><div style="grid-template-columns:520px 480px 1fr;padding:20px 0"><b>GPU cores</b><span>12</span><span>Up to 80</span></div><div style="grid-template-columns:520px 480px 1fr;padding:20px 0"><b>Neural Engine cores</b><span>32 (two sets of 16)</span><span>32</span></div><div style="grid-template-columns:520px 480px 1fr;padding:20px 0"><b>Memory, shared by all of them</b><span>Up to 32 GB</span><span>Up to 512 GB</span></div><div style="grid-template-columns:520px 480px 1fr;padding:20px 0"><b>Memory speed</b><span>170 GB per second</span><span>1,200 GB per second</span></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Keeping everything close together saves energy, which suits laptops</li><li>A PC with several Nvidia cards is faster, and uses far more power</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Apple, August 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The M6 and the M5 Ultra both came out in August 2026. The M6 is the first one made at 2 nanometers.</li>
+      <li>Apple skipped the M4 Ultra.</li>
+      <li>Apple makes what is known as SoC chips - system on a chip.</li>
+      <li>In the Windows world Qualcomm, AMD, and Intel all have products.</li>
+      <li>The Neural Engine is purpose built for machine learning tasks like matrix multiplication.</li>
+      <li>Apple now also puts a small AI accelerator in every GPU core.</li>
+      <li>Apple chips are built to run in laptops and are extremely energy efficient.</li>
+      <li>If you wanted to build a Windows or Linux PC to run foundation models locally and you had unlimited budget you would buy a CPU and multiple GPUs.</li>
+      <li>This type of discrete configuration will outperform Apple on speed.</li>
+      <li>It would also use several times more energy.</li>
+      <li>Apple’s edge is memory: 512 GB that the GPU can use directly is more than any single graphics card has.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="tsmc" data-menu-title="TSMC makes almost everyone’s best chips">
+  <p class="usm-eyebrow">Manufacturing</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Rivals design their own chips; TSMC makes most of them</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:32px">
+<svg class="d" viewBox="0 0 1664 572" width="1664" height="572" role="img" aria-label="Process node by year for Nvidia data center chips and Apple M chips"><line x1="150" x2="1650" y1="60" y2="60" stroke="var(--line)" stroke-width="2"/><text x="134" y="68" text-anchor="end" font-size="24" fill="var(--ink-muted)">12 nm</text><line x1="150" x2="1650" y1="150" y2="150" stroke="var(--line)" stroke-width="2"/><text x="134" y="158" text-anchor="end" font-size="24" fill="var(--ink-muted)">7 nm</text><line x1="150" x2="1650" y1="240" y2="240" stroke="var(--line)" stroke-width="2"/><text x="134" y="248" text-anchor="end" font-size="24" fill="var(--ink-muted)">5 nm class</text><line x1="150" x2="1650" y1="330" y2="330" stroke="var(--line)" stroke-width="2"/><text x="134" y="338" text-anchor="end" font-size="24" fill="var(--ink-muted)">3 nm</text><line x1="150" x2="1650" y1="420" y2="420" stroke="var(--line)" stroke-width="2"/><text x="134" y="428" text-anchor="end" font-size="24" fill="var(--ink-muted)">2 nm</text><line x1="150" x2="1650" y1="490" y2="490" stroke="var(--line)" stroke-width="2"/><text x="134" y="498" text-anchor="end" font-size="24" fill="var(--ink-muted)">1.6 nm</text><text x="150" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2017</text><text x="281" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2018</text><text x="412" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2019</text><text x="543" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2020</text><text x="674" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2021</text><text x="805" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2022</text><text x="935" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2023</text><text x="1066" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2024</text><text x="1197" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2025</text><text x="1328" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2026</text><text x="1459" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2027</text><text x="1590" y="562" text-anchor="middle" font-size="22" fill="var(--ink-muted)">2028</text><path d="M543 240L805 240L935 330L1066 330L1197 330L1328 420" fill="none" stroke="var(--ink-muted)" stroke-width="4"/><path d="M150 60L543 150L805 240L1066 240L1328 330L1590 490" fill="none" stroke="var(--navy)" stroke-width="5"/><rect x="534" y="231" width="18" height="18" fill="var(--ink-muted)"/><text x="543" y="280" text-anchor="middle" font-size="26" fill="var(--ink)">M1</text><rect x="796" y="231" width="18" height="18" fill="var(--ink-muted)"/><text x="805" y="280" text-anchor="middle" font-size="26" fill="var(--ink)">M2</text><rect x="926" y="321" width="18" height="18" fill="var(--ink-muted)"/><text x="935" y="370" text-anchor="middle" font-size="26" fill="var(--ink)">M3</text><rect x="1057" y="321" width="18" height="18" fill="var(--ink-muted)"/><text x="1066" y="370" text-anchor="middle" font-size="26" fill="var(--ink)">M4</text><rect x="1188" y="321" width="18" height="18" fill="var(--ink-muted)"/><text x="1197" y="370" text-anchor="middle" font-size="26" fill="var(--ink)">M5</text><rect x="1319" y="411" width="18" height="18" fill="var(--ink-muted)"/><text x="1328" y="460" text-anchor="middle" font-size="26" fill="var(--ink)">M6</text><circle cx="150" cy="60" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="150" y="38" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Volta</text><circle cx="543" cy="150" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="543" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Ampere</text><circle cx="805" cy="240" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="805" y="218" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Hopper</text><circle cx="1066" cy="240" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="1066" y="218" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Blackwell</text><circle cx="1328" cy="330" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="1328" y="308" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Rubin</text><circle cx="1590" cy="490" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="1562" y="522" text-anchor="end" font-size="26" font-weight="700" fill="var(--navy)">Feynman</text><rect x="1160" y="34" width="490" height="100" fill="var(--surface)"/><circle cx="1180" cy="56" r="11" fill="var(--gold)" stroke="var(--navy)" stroke-width="4"/><text x="1204" y="65" font-size="26" fill="var(--ink)">Nvidia data center chips</text><rect x="1171" y="94" width="18" height="18" fill="var(--ink-muted)"/><text x="1204" y="112" font-size="26" fill="var(--ink)">Apple Mac chips</text></svg>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Nvidia; Apple; Tom’s Hardware; Epoch AI (Feynman, reported)</p>
+  <aside class="notes">
+    <ul>
+      <li>TSMC doesn’t actually design chips, they manufacture them for others. This is what a fab, or foundry, is by definition.</li>
+      <li>For comparison sake, a human hair is about 80,000 nanometers wide.</li>
+      <li>The numbers are now marketing names. Nothing on a “3 nanometer” chip is 3 nanometers wide.</li>
+      <li>TSMC also makes AMD’s processors: the Radeon GPUs and the Ryzen CPUs.</li>
+      <li>There are exceptions. Samsung made Nvidia’s RTX 30 gaming cards, and Intel still makes many of its own chips.</li>
+      <li>It wasn’t too long ago that Intel had 90% of the gaming CPUs.</li>
+      <li>On Steam in November 2026, it was 53% Intel and 47% AMD.</li>
+      <li>Feynman’s 1.6 nanometers is reported, not confirmed by Nvidia.</li>
+      <li>Apple usually gets the newest process first. Nvidia follows a year or two later.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="fab-tour" data-menu-title="Video: inside a TSMC fab">
+  <p class="usm-eyebrow">Manufacturing</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">A chip fab may be the most complex factory in the world</h2>
+  <iframe class="video" data-src="https://www.youtube.com/embed/divOKxuYklM" title="TSMC Fab Tour, TSMC Museum of Innovation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <aside class="notes">
+    <ul>
+      <li>TSMC is usually estimated to make about 90% of the world’s most advanced chips.</li>
+      <li>They are building out fabs in Arizona, but this is not comparable to what they can do in Taiwan since the entire supply chain is there.</li>
+      <li>Arizona makes 4 nanometer chips now, and Nvidia’s Blackwell is one of them. 3 nanometer is due in 2027.</li>
+      <li>Taiwan has been making 2 nanometer since late 2025.</li>
+      <li>One estimate puts Arizona at 30,000 wafers a month, against 250,000 to 300,000 advanced wafers in Taiwan.</li>
+      <li>And many Arizona chips still fly back to Taiwan to be packaged.</li>
+      <li>TSMC has now committed $265 billion to the U.S.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="asml" data-menu-title="Video: ASML’s lithography machine">
+  <p class="usm-eyebrow">Manufacturing</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">The best chips all depend on one Dutch company</h2>
+  <iframe class="video" data-src="https://www.youtube.com/embed/h_zgURwr6nA" title="Unveiling High NA EUV, ASML" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <aside class="notes">
+    <ul>
+      <li>Lithography, printing the pattern with light, is the most complex step.</li>
+      <li>ASML is the only manufacturer of extreme ultraviolet (EUV) lithography machines. They have 100% of that market.</li>
+      <li>You can get to about 7 nanometers without EUV by printing the same layer several times, which is what China does. It is slow and wastes a lot of chips.</li>
+      <li>They are headquartered in Veldhoven (FELT-ho-van) in The Netherlands.</li>
+      <li>The newest machines, like the one in this video, cost about $400 million each.</li>
+      <li>Reuters reported in December 2025 that China has a working prototype in Shenzhen. It makes the light, but had not made a working chip.</li>
+      <li>People close to that project said 2030 is realistic for working chips.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="cost" data-menu-title="Compute keeps getting cheaper">
+  <p class="usm-eyebrow">Cost</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Compute gets cheaper over decades, but not every year</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:40px">
+<p class="usm-eyebrow">Hardware cost of one billion calculations per second (1 GFLOPS)</p><div style="margin-top:28px"><div class="bars s" style="grid-template-columns:120px 1fr;row-gap:20px"><b>1997</b><div><i style="width:897px"></i><b>$30,000</b><span>Two clusters of PCs</span></div><b>2003</b><div><i style="width:559px"></i><b>$84</b><span>A cluster of PCs</span></div><b>2012</b><div><i style="width:288px"></i><b>$0.75</b><span>Four AMD graphics cards</span></div><b>2017</b><div><i style="width:143px"></i><b>$0.06</b><span>One gaming card</span></div><b>2025</b><div><i class=top style="width:52px"></i><b>$0.01</b><span>One gaming card</span></div></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>AI chips: twice the computing power per dollar about every 2.5 years</li><li>2026 went the other way: renting an Nvidia B200 rose from $5.62 to $6.94 an hour in under three months</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Wikipedia, FLOPS (not adjusted for inflation); Epoch AI; Silicon Data index via FourWeekMBA, September to November 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>GFLOPS = billion floating-point operations per second.</li>
+      <li>The bars are on a compressed scale. If they were drawn to size, everything after 1997 would be invisible.</li>
+      <li>These are the cheapest systems anyone had built at the time, not what a typical buyer paid.</li>
+      <li>From 1997 to 2025 the price fell by a factor of about 2.4 million.</li>
+      <li>So why did rental prices go up in 2026? Demand for AI is growing faster than supply.</li>
+      <li>Ask: does cheaper compute mean companies spend less on it? No, they do more with it. That is called the Jevons paradox.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="export-history" data-menu-title="Export rules, 2022 to 2026">
+  <p class="usm-eyebrow">Export controls</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">The U.S. has changed its China chip rules almost every year</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:24px">
+<div class="tl" style="height:560px"><i class="rule" style="left:0;top:265px;width:1664px;height:6px"></i><i class="dot" style="left:10px;top:254px"></i><i class="rule" style="left:23px;top:214px;width:2px;height:40px"></i><div style="left:20px;bottom:352px;width:330px"><p class="d">October 2022</p><b style="font-size:28px">A100 and H100 banned. Nvidia designs the slower H800 for China</b></div><i class="dot" style="left:230px;top:254px"></i><i class="rule" style="left:243px;top:282px;width:2px;height:40px"></i><div style="left:240px;top:328px;width:300px"><p class="d">October 2023</p><b style="font-size:28px">The H800 is banned too. Nvidia designs the H20</b></div><i class="dot" style="left:500px;top:254px"></i><i class="rule" style="left:513px;top:214px;width:2px;height:40px"></i><div style="left:510px;bottom:352px;width:270px"><p class="d">April 2025</p><b style="font-size:28px">The H20 now needs a license, so sales stop</b></div><i class="dot" style="left:700px;top:254px"></i><i class="rule" style="left:713px;top:282px;width:2px;height:40px"></i><div style="left:710px;top:328px;width:250px"><p class="d">July 2025</p><b style="font-size:28px">Reversed: H20 sales can resume</b></div><i class="dot" style="left:900px;top:254px"></i><i class="rule" style="left:913px;top:214px;width:2px;height:40px"></i><div style="left:910px;bottom:352px;width:290px"><p class="d">January 2026</p><b style="font-size:28px">The more powerful H200 is allowed, case by case</b></div><i class="dot gold" style="left:1090px;top:254px"></i><i class="rule" style="left:1103px;top:282px;width:2px;height:40px"></i><div style="left:1100px;top:328px;width:300px"><p class="d">January 2026</p><b style="font-size:28px">China’s customs blocks H200 shipments anyway</b></div><i class="dot" style="left:1330px;top:254px"></i><i class="rule" style="left:1343px;top:214px;width:2px;height:40px"></i><div style="left:1340px;bottom:352px;width:250px"><p class="d">August 2026</p><b style="font-size:28px">First H200 shipments reach China</b></div><i class="dot gold" style="left:1436px;top:254px"></i><i class="rule" style="left:1449px;top:282px;width:2px;height:40px"></i><div style="left:1446px;top:328px;width:214px"><p class="d">December 2026</p><b style="font-size:28px">Nvidia has stopped; Congress passes a new law</b></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Commerce Department; Reuters; CNBC; The Guardian; South China Morning Post; Nvidia quarterly report, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Assumptions: 1 ring to rule them all, China bad.</li>
+      <li>Nvidia and AMD lobbied the Trump administration hard.</li>
+      <li>They said they were losing billions in sales to companies like Huawei.</li>
+      <li>The H800 was modified by cutting the speed at which it talks to other chips to less than half of the H100’s.</li>
+      <li>That hurts when you train a big model across thousands of chips.</li>
+      <li>In 2025 the government also asked for a share of the sales: 15% on the H20. In 2026 there was a 25% tariff on chips like the H200.</li>
+      <li>China discouraged its companies from buying, because it wants them to use Chinese chips.</li>
+      <li>Nvidia sold $2.4 billion of older chips to China in the quarter that ended in October, then stopped.</li>
+      <li>Ask: what does a rule that keeps changing do to a company’s planning?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="smuggling" data-menu-title="Smuggling and the Entity List">
+  <p class="usm-eyebrow">Export controls</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Banned chips reached China through other countries</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+<div class="chain" style="grid-template-columns:repeat(4,1fr);margin-top:0"><div><p class="ar" style="justify-content:center;text-align:center">U.S. chip designer</p><p class="usm-body">Nvidia sells to approved buyers</p></div><div><p class="ar" style="justify-content:center;text-align:center">Server maker</p><p class="usm-body">Chips are built into servers, often in Taiwan</p></div><div><p class="ar" style="justify-content:center;text-align:center">Reseller or cloud firm</p><p class="usm-body">In Singapore, Malaysia, the UAE or elsewhere</p></div><div><p class="ar g" style="justify-content:center;text-align:center">China</p><p class="usm-body">Shipped there, or used over the internet</p></div></div><ul class="usm-list usm-body" style="margin-top:52px;max-width:1550px"><li>The Entity List names companies that can’t get U.S. technology without a license</li><li>December 18, 2026: 47 more names, from Brazil, France, Japan, Malaysia, Singapore, Taiwan, the UAE and others</li><li>U.S. prosecutors have charged three men in an alleged scheme worth over $2.5 billion</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: ABC News (Australia) and Reuters, December 28, 2026; The Trade Lab, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The list names firms and people, not countries. Neither administration put a whole country on it.</li>
+      <li>Earlier examples were tiny trading companies in the UAE and Singapore. One was called Al Menha Foodstuff Trading.</li>
+      <li>The 2026 cases are much bigger: cloud companies with thousands of servers.</li>
+      <li>The one to remember is Megaspeed, a cloud company in Singapore that bought billions of dollars of Nvidia chips.</li>
+      <li>The U.S. put it on the Entity List in November 2026.</li>
+      <li>Singapore charged Megaspeed on December 28, 2026. It has denied breaking U.S. export rules, and it isn’t charged in the U.S. case.</li>
+      <li>Charged means accused. Nobody in these cases that I found has been convicted.</li>
+      <li>Megaspeed is also how the CEO of Nvidia got into trouble.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="scandal" data-menu-title="The Jensen Huang scandal">
+  <p class="usm-eyebrow">Nvidia’s leadership crisis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Nvidia’s CEO resigned over an affair, then came back</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:20px">
+<div class="tl" style="height:600px"><i class="rule" style="left:0;top:285px;width:1664px;height:6px"></i><i class="dot" style="left:10px;top:274px"></i><i class="rule" style="left:23px;top:234px;width:2px;height:40px"></i><div style="left:20px;bottom:372px;width:330px"><p class="d">October 29</p><b style="font-size:28px">The New York Times reports his close ties to a former executive at Megaspeed, a customer</b></div><i class="dot" style="left:250px;top:274px"></i><i class="rule" style="left:263px;top:302px;width:2px;height:40px"></i><div style="left:260px;top:348px;width:330px"><p class="d">November 8</p><b style="font-size:28px">Jensen Huang tells employees he was unfaithful to his wife. The board investigates</b></div><i class="dot gold" style="left:500px;top:274px"></i><i class="rule" style="left:513px;top:234px;width:2px;height:40px"></i><div style="left:510px;bottom:372px;width:270px"><p class="d">November 12</p><b style="font-size:28px">He resigns as CEO. Finance chief Colette Kress steps in</b></div><i class="dot" style="left:700px;top:274px"></i><i class="rule" style="left:713px;top:302px;width:2px;height:40px"></i><div style="left:710px;top:348px;width:290px"><p class="d">November 20</p><b style="font-size:28px">Reuters reports that the SEC is looking at Nvidia’s accounting</b></div><i class="dot gold" style="left:880px;top:274px"></i><i class="rule" style="left:893px;top:234px;width:2px;height:40px"></i><div style="left:890px;bottom:372px;width:290px"><p class="d">November 23</p><b style="font-size:28px">The board brings him back, citing input from the U.S. government</b></div><i class="dot" style="left:1100px;top:274px"></i><i class="rule" style="left:1113px;top:302px;width:2px;height:40px"></i><div style="left:1110px;top:348px;width:270px"><p class="d">December 3</p><b style="font-size:28px">He tells the Senate that Nvidia chips were smuggled into China</b></div><i class="dot" style="left:1290px;top:274px"></i><i class="rule" style="left:1303px;top:234px;width:2px;height:40px"></i><div style="left:1300px;bottom:372px;width:250px"><p class="d">December 4</p><b style="font-size:28px">Nvidia says it will file its quarterly report late</b></div><i class="dot" style="left:1440px;top:274px"></i><i class="rule" style="left:1453px;top:302px;width:2px;height:40px"></i><div style="left:1450px;top:348px;width:220px"><p class="d">December 9</p><b style="font-size:28px">It files, and confirms several investigations</b></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Forbes; Al Jazeera and Reuters; Associated Press; Nvidia statements</p>
+  <aside class="notes">
+    <ul>
+      <li>Everything on this slide is from 2026. He was out for 11 days.</li>
+      <li>Why is an affair a business story? Megaspeed was a customer, and it was being investigated for sending chips to China.</li>
+      <li>So it is a conflict of interest, and maybe a security risk. Not only a private matter.</li>
+      <li>He said he didn’t tell the board about it.</li>
+      <li>He also acknowledged a relationship with a senior Nvidia employee.</li>
+      <li>I’m leaving the names of the women out. They aren’t public figures the way a CEO is.</li>
+      <li>On November 17 the board’s chair said it did not intend to bring him back. Five days later it did, unanimously.</li>
+      <li>President Trump had publicly urged the board to rehire him.</li>
+      <li>Ask: who was the board working for when it made that decision?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="known" data-menu-title="What is known and what isn’t">
+  <p class="usm-eyebrow">Nvidia’s leadership crisis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Separate what was admitted from what is only alleged</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="cards"><div class="" style="min-height:560px"><p class="usm-eyebrow">Admitted or on the record</p><ul class="usm-list"><li>Huang had the affair and didn’t tell the board, which cited his “lack of candor”</li><li>Nvidia chips were smuggled into China</li><li>Nvidia found “material weaknesses” in its internal controls</li><li>The SEC, Justice and Commerce departments are investigating</li></ul></div><div class="g" style="min-height:560px"><p class="usm-eyebrow">Alleged and disputed</p><ul class="usm-list"><li>U.S. officials suspected the woman was a Chinese intelligence asset</li><li>The FBI reportedly found the evidence doesn’t establish that</li><li>China calls it groundless. Huang told Congress he doesn’t believe it</li><li>She has not been charged</li></ul></div><div class="" style="min-height:560px"><p class="usm-eyebrow">Not known yet</p><ul class="usm-list"><li>Whether Huang broke any law</li><li>Whether anyone at Nvidia knowingly helped move chips to China</li><li>What the board’s own investigation will find</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Associated Press; Reuters; CBS News; Fortune; Wikipedia, for the status of each claim on December 28, 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>This is the most important slide in this section. A lot of what you read online mixes these three columns.</li>
+      <li>The Senate hearing was on December 3. That is where he acknowledged the smuggling.</li>
+      <li>The agencies reportedly disagree. The CIA’s director said he believes she shared information with Chinese intelligence.</li>
+      <li>The Attorney General said Huang is not a target of the criminal investigation.</li>
+      <li>Huang denies wrongdoing, and says Nvidia followed the export rules.</li>
+      <li>Singapore looked at her too. It gave her a warning over inaccurate paperwork and barred her from returning, but found too little evidence to charge her.</li>
+      <li>This is where things stood on December 30, 2026. Check for updates before class.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="governance" data-menu-title="What it cost Nvidia’s governance">
+  <p class="usm-eyebrow">Nvidia’s leadership crisis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">The affair became a governance problem, with a price tag</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px"><div style="border-top:8px solid var(--gold);background:var(--surface-subtle);padding:32px;min-height:350px;box-sizing:border-box"><p class="usm-eyebrow">His pay</p><p class="big" style="font-size:58px;white-space:nowrap">$189 million</p><p class="usm-body" style="font-size:28px;line-height:1.35;margin-top:20px">in unvested stock given up, and a salary cut to $1</p></div><div style="border-top:8px solid var(--navy);background:var(--surface-subtle);padding:32px;min-height:350px;box-sizing:border-box"><p class="usm-eyebrow">Lawsuits</p><p class="big" style="font-size:58px;white-space:nowrap">8</p><p class="usm-body" style="font-size:28px;line-height:1.35;margin-top:20px">investor suits since November 9, by Nvidia’s count</p></div><div style="border-top:8px solid var(--navy);background:var(--surface-subtle);padding:32px;min-height:350px;box-sizing:border-box"><p class="usm-eyebrow">Report</p><p class="big" style="font-size:58px;white-space:nowrap">5 days late</p><p class="usm-body" style="font-size:28px;line-height:1.35;margin-top:20px">while Nvidia reviewed its internal controls</p></div><div style="border-top:8px solid var(--navy);background:var(--surface-subtle);padding:32px;min-height:350px;box-sizing:border-box"><p class="usm-eyebrow">Results</p><p class="big" style="font-size:58px;white-space:nowrap">$115.8 billion</p><p class="usm-body" style="font-size:28px;line-height:1.35;margin-top:20px">quarterly sales, up 103%, with no misstatement found</p></div></div><div class="usm-panel fragment" style="margin-top:44px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy)">Senior management “failed to set an appropriate tone at the top.”</p><p class="usm-body" style="margin-top:12px;max-width:none">Nvidia, in its notice to the SEC, December 4, 2026</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Fortune, December 9, 2026; Associated Press; Nvidia; CBS News</p>
+  <aside class="notes">
+    <ul>
+      <li>Internal controls are the checks that make a company’s numbers trustworthy. Think of who has to sign off and who has to disclose conflicts.</li>
+      <li>A material weakness means investors can’t fully rely on those checks.</li>
+      <li>Nvidia says its past results were not misstated.</li>
+      <li>The business itself is doing better than ever. Data centers were $107.6 billion of the $115.8 billion.</li>
+      <li>Moody’s lowered its outlook on Nvidia from positive to stable, citing governance.</li>
+      <li>One shareholder is suing the board for bringing him back before its own investigation finished.</li>
+      <li>Click for the quote, then ask: what would you have done if you were on the board?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="stock" data-menu-title="Nvidia share price, live">
+  <p class="usm-eyebrow">Nvidia’s leadership crisis · Nvidia share price</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">Nvidia’s share price fell about 40% in late 2026</h2>
+  <div class="sk-read"><b id="sk-price"></b><span class="usm-body" id="sk-info"></span></div>
+  <svg id="sk" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of the Nvidia share price since July 2026" data-prevent-swipe></svg>
+  <p class="usm-caption" id="sk-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>The highest close was $239.24 on October 6, 2026. On December 29 it was $140.11.</li>
+      <li>The lowest close was $119.22 on December 15, about half the peak.</li>
+      <li>November 5: the whole chip sector crashed after the midterm elections, on fears that data center building would slow. That wasn’t about Huang.</li>
+      <li>November 9: down 4% on the first trading day after he admitted the affair. Other chip stocks went up that day.</li>
+      <li>November 20: down 14%, after Reuters reported the SEC was looking at its accounting. The worst day since January 2025.</li>
+      <li>November 23: up 31.5% when he came back. The best day since 2003.</li>
+      <li>December 4: down 8% on news that its quarterly report would be late.</li>
+      <li>December 17: up 12% after the Commerce Secretary’s hearing produced nothing worse.</li>
+      <li>Move over the line to read any day.</li>
+      <li>Ask: is one person worth 31% of a company?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="impact" data-menu-title="How much was the scandal?">
+  <p class="usm-eyebrow">Nvidia’s leadership crisis</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">The scandal explains part of the fall, not all of it</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="neg"><div class=""><p class="usm-eyebrow">October 28 to November 6</p><p class="nm" style="min-height:82px">Before he admitted it</p><div class="r"><b>Nvidia</b><span><i class=top style="width:93px"></i><b>−13%</b></span></div><div class="r"><b>Chip fund</b><span><i style="width:150px"></i><b>−22%</b></span></div></div><div class="g"><p class="usm-eyebrow">November 6 to 20</p><p class="nm" style="min-height:82px">From the admission to his return</p><div class="r"><b>Nvidia</b><span><i class=top style="width:229px"></i><b>−33%</b></span></div><div class="r"><b>Chip fund</b><span><i style="width:67px"></i><b>−10%</b></span></div></div><div class=""><p class="usm-eyebrow">November 20 to December 29</p><p class="nm" style="min-height:82px">Since he came back</p><div class="r"><b>Nvidia</b><span><i class=top style="width:81px"></i><b>+12%</b></span></div><div class="r"><b>Chip fund</b><span><i style="width:94px"></i><b>+13%</b></span></div></div></div><ul class="usm-list usm-body" style="margin-top:56px;max-width:1600px"><li>At first all chip stocks fell, and Nvidia fell less than the fund</li><li>In the two weeks after he admitted it, Nvidia fell three times as much as other chip stocks</li><li>Since he returned it has moved with the sector, but it hasn’t won back the lost ground</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Yahoo Finance closing prices. The chip fund is the iShares Semiconductor ETF (SOXX). Changes calculated from those prices</p>
+  <aside class="notes">
+    <ul>
+      <li>To judge a company’s bad news, compare it with companies that didn’t have the bad news.</li>
+      <li>The chip fund is SOXX, which holds the big chip companies. It includes some Nvidia, so the real gap is a bit bigger.</li>
+      <li>October 28 is the last close before the first New York Times story.</li>
+      <li>From October 28 to December 29, Nvidia was down 35%, the chip fund 20%, AMD 18% and the Nasdaq 6%.</li>
+      <li>So something like 15 points of the 35 is specific to Nvidia.</li>
+      <li>This is a comparison, not proof. The SEC report and new export rules landed in the same two weeks.</li>
+      <li>Ask: why did the return of a CEO under investigation make the price go up? Investors thought losing him was worse.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="new-law" data-menu-title="The new export law">
+  <p class="usm-eyebrow">New regulation</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Congress has now written chip limits into law</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+<div class="two" style="grid-template-columns:1fr 1fr"><div><p class="usm-eyebrow">Export Controls Modernization Act of 2026</p><p class="big">331 to 0</p><p class="usm-body">in the House on December 21. The Senate passed it with no objections. President Trump declined to sign it, so it becomes law without him around January 1, 2027</p></div><div><ul class="usm-list usm-body" style="margin-top:0;font-size:29px;gap:14px"><li><b class="k">Top chips:</b> no licenses at all for China</li><li><b class="k">Lesser chips:</b> China can get at most half as many as U.S. customers do</li><li><b class="k">Cloud:</b> renting the chips remotely needs a license too</li><li><b class="k">Tracking:</b> sellers must be able to show chips weren’t diverted</li><li><b class="k">Allies:</b> 150 days to match U.S. limits on chipmaking machines</li></ul></div></div><div class="usm-panel" style="margin-top:28px;padding:22px 48px"><p class="usm-body" style="max-width:none;font-size:30px"><b class="k">Already in force since November 19:</b> a license to send advanced AI chips to Brazil, Indonesia, Malaysia, Singapore or Thailand, unless the buyer’s parent is a U.S. company</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Legis1; TechTimes; Wikipedia, December 2026; Mayer Brown (November rule)</p>
+  <aside class="notes">
+    <ul>
+      <li>What’s the difference between this and the earlier rules? Those came from the Commerce Department, and a president could change them. This one takes Congress to undo.</li>
+      <li>This grew out of bills like the AI OVERWATCH Act, which I covered last year. They were rolled into one.</li>
+      <li>The Nvidia scandal is a big part of why it passed so fast.</li>
+      <li>Trump called it unnecessary and warned it could damage relations with China.</li>
+      <li>A bill becomes law without a signature after 10 days, not counting Sundays, if Congress is in session.</li>
+      <li>Fines go up from $300,000 to $1.2 million per violation, or four times the value of the deal.</li>
+      <li>Most of the details still have to be written. The cloud rules are due in 60 days, and chip tracking within a year.</li>
+      <li>Nvidia had already told investors to expect no data center chip sales to China.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="countries" data-menu-title="What it means for other countries">
+  <p class="usm-eyebrow">New regulation</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">The U.S. needs its allies to go along, and many object</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:40px">
+<div class="tbl"><div class="hd" style="grid-template-columns:290px 610px 1fr"><p class="usm-eyebrow"></p><p class="usm-eyebrow">What is at stake</p><p class="usm-eyebrow">Response so far</p></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>Netherlands</b><span>China is about 20% of ASML’s sales</span><span>The prime minister called it “unnecessary and unwise”</span></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>Japan</b><span>Its chipmaking tool firms sell to China</span><span>Says it undermines cooperation between sovereign countries</span></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>South Korea</b><span>Samsung and SK Hynix run factories in China</span><span>Those look exempt, but need U.S. licenses every year</span></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>Taiwan</b><span>Makes the chips, and ships the servers</span><span>Plans its own controls on AI servers and chips</span></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>Malaysia, Singapore</b><span>Hubs for AI data centers and resellers</span><span>Need U.S. licenses since November; Singapore is prosecuting</span></div><div style="grid-template-columns:290px 610px 1fr;padding:9px 0"><b>China</b><span>The target</span><span>Promises “countermeasures”; may limit rare earths</span></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: CEPA; Innovation Origins; Asia Daily; TechTimes; AsiaAI export control tracker, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Multi-country limits aren’t new. The U.S. pushed the Netherlands and Japan to restrict chipmaking machines in 2023.</li>
+      <li>China still can’t purchase EUV lithography machines from ASML.</li>
+      <li>The new law goes after the older machines (DUV) and the servicing of ones China already has.</li>
+      <li>If allies don’t match the U.S. rules within 150 days, the U.S. can apply its own rules to machines made in their countries.</li>
+      <li>The European Union has also objected to U.S. rules reaching into its companies.</li>
+      <li>ASML has been complaining on two fronts: it is losing profits because it is caught in a geopolitical crossfire, and the restrictions are pushing China to build its own.</li>
+      <li>China’s leverage is rare earths, which go into motors, magnets and chips. It limited them in 2025 and European car plants had to stop.</li>
+      <li>Yes, the US officially doesn’t recognize Taiwan as a separate sovereign state or country AND</li>
+      <li>The PRC claims Taiwan is part of China BUT</li>
+      <li>On the ground, Taiwan is self-governed and operates independently.</li>
+      <li>Ask: should a U.S. law decide what a Dutch company can sell?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="cloudmatrix" data-menu-title="Huawei’s CloudMatrix">
+  <p class="usm-eyebrow">Huawei</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">CloudMatrix beats an Nvidia rack with far more chips</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:36px">
+<p class="usm-eyebrow">CloudMatrix 384 in gold; Nvidia GB200 NVL72 in gray</p><div style="margin-top:24px"><div class="pair"><b>AI chips</b><div><span><i class="top" style="width:760px"></i>384 Ascend 910C</span><span><i style="width:142px"></i>72 Blackwell</span></div><b>Computing power</b><div><span><i class="top" style="width:760px"></i>300 petaflops</span><span><i style="width:456px"></i>180 petaflops</span></div><b>Memory</b><div><span><i class="top" style="width:760px"></i>49.2 terabytes</span><span><i style="width:213px"></i>13.8 terabytes</span></div><b>Power needed</b><div><span><i class="top" style="width:760px"></i>559 kilowatts</span><span><i style="width:197px"></i>145 kilowatts</span></div><b>Computing per kilowatt</b><div><span><i class="top" style="width:329px"></i>0.5 petaflops</span><span><i style="width:760px"></i>1.2 petaflops</span></div></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Brute force: five times the chips and four times the power, for 1.7 times the computing</li><li>That suits China, which has plenty of electricity but can’t buy the best chips</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: SemiAnalysis, April 2025, via Tom’s Hardware. Computing per kilowatt is calculated from those figures</p>
+  <aside class="notes">
+    <ul>
+      <li>CloudMatrix is Huawei’s cluster: 384 Ascend chips across 16 racks, wired together with optical cables so they act like one computer.</li>
+      <li>Ascend is the name of the chip. CloudMatrix is the system built from it.</li>
+      <li>Each Ascend 910C does about a third of the work of one Blackwell.</li>
+      <li>This is impressive engineering. Huawei is a networking company, and the network is what makes it work.</li>
+      <li>The figures are an outside estimate from SemiAnalysis from April 2025.</li>
+      <li>Compare fairly: this is the Nvidia rack from 2024. Nvidia is now shipping the next one, Vera Rubin.</li>
+      <li>Huawei promised a much bigger system, the Atlas 950 with 8,192 chips, for the end of 2026.</li>
+      <li>In mid-December its own product page listed no more than 1,024 chips.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="ascend" data-menu-title="Huawei’s Ascend chips">
+  <p class="usm-eyebrow">Huawei</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Huawei plans to match Nvidia’s 2025 chip in 2028</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:36px">
+<div style="display:grid;grid-template-columns:1000px 1fr;gap:72px"><div><p class="usm-eyebrow">Peak computing per chip, petaflops</p><div style="margin-top:12px"><svg class="d" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Peak computing per chip in petaflops: Huawei and Nvidia by year"><line x1="0" x2="1000" y1="470" y2="470" stroke="var(--line)" stroke-width="2"/><rect x="20" y="328" width="160" height="142" fill="var(--ink-muted)"/><text x="100" y="314" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">13.5</text><text x="100" y="504" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Nvidia B300</text><text x="100" y="538" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2025</text><rect x="215" y="449" width="160" height="21" fill="var(--gold)"/><text x="295" y="435" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">2</text><text x="295" y="504" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Ascend 950</text><text x="295" y="538" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2026</text><rect x="410" y="386" width="160" height="84" fill="var(--gold)"/><text x="490" y="372" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">8</text><text x="490" y="504" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Ascend 960</text><text x="490" y="538" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2027</text><rect x="605" y="323" width="160" height="147" fill="var(--gold)"/><text x="685" y="309" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">14</text><text x="685" y="504" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Ascend 970</text><text x="685" y="538" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2028</text><rect x="800" y="71" width="160" height="399" fill="var(--ink-muted)"/><text x="880" y="57" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">38</text><text x="880" y="504" text-anchor="middle" font-size="26" font-weight="700" fill="var(--navy)">Rubin Ultra</text><text x="880" y="538" text-anchor="middle" font-size="24" fill="var(--ink-muted)">2028, est.</text></svg></div></div><div><ul class="usm-list usm-body" style="margin-top:48px"><li>Chip for chip, Huawei is three to four years behind</li><li>It can’t use TSMC or EUV machines, so its chips are stuck at about 5 to 7 nanometers</li><li>High-bandwidth memory is the biggest shortage</li><li>Its software, CANN, is far less mature than CUDA</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Epoch AI, September 2026. Later Ascend chips are Huawei’s announced plan</p>
+  <aside class="notes">
+    <ul>
+      <li>Huawei’s chips are in gold and Nvidia’s in gray.</li>
+      <li>These are peak numbers on paper, at the low precision used to run AI models (FP4).</li>
+      <li>The Huawei chips after 2026 are a company plan, not products you can buy.</li>
+      <li>Rubin Ultra is an estimate by Epoch AI.</li>
+      <li>Why the gap? The U.S. cut Huawei off from TSMC, so the Chinese company SMIC makes its chips with older machines.</li>
+      <li>Remember the memory slide. High-bandwidth memory (HBM) sits next to the AI chip and feeds it data. Three companies outside China make nearly all of it.</li>
+      <li>Huawei stockpiled foreign HBM. Epoch expected that to run out in 2026.</li>
+      <li>DeepSeek reportedly tried to train a model on Ascend, couldn’t finish, and went back to Nvidia.</li>
+      <li>It is now reported to be trying again with its next big model on newer Ascend chips. Neither company has confirmed it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="huawei-share" data-menu-title="Two different races">
+  <p class="usm-eyebrow">Huawei</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Huawei is winning ground in China, not in the world</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:52px">
+<div class="two" style="gap:96px"><div><p class="usm-eyebrow">Share of AI chips sold in China, first half of 2026</p><div style="margin-top:28px"><div class="bars s" style="grid-template-columns:190px 1fr"><b>Nvidia</b><div><i style="width:400px"></i><b>34%</b></div><b>Huawei</b><div><i class=top style="width:329px"></i><b>28%</b></div><b>Alibaba</b><div><i style="width:82px"></i><b>7%</b></div><b>Cambricon</b><div><i style="width:59px"></i><b>5%</b></div></div></div><ul class="usm-list usm-body" style="margin-top:36px"><li>Nvidia had about 55% in 2025</li><li>Huawei’s shipments nearly doubled in a year</li></ul></div><div><p class="usm-eyebrow">Total AI computing power made in 2026, estimate</p><div style="margin-top:28px"><div class="bars s" style="grid-template-columns:190px 1fr"><b>Nvidia</b><div><i style="width:360px"></i><b>23 million</b></div><b>Huawei</b><div><i class=top style="width:14px"></i><b>0.9 million</b></div></div></div><ul class="usm-list usm-body" style="margin-top:172px"><li>Counted in units of one Nvidia H100</li><li>Huawei makes less than 4% of what Nvidia makes</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: IDC via Reuters and New Market Pitch, October 2026; Epoch AI, September 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Left: how many chips were sold in China. Right: how much computing the chips add up to, worldwide.</li>
+      <li>Those are different questions, and you’ll see people use whichever one suits their argument.</li>
+      <li>In China: Nvidia shipped 678,000 and Huawei 572,000 in the first half of 2026.</li>
+      <li>Export rules did that. They took away Nvidia’s best products, and China’s government pushed buyers to local chips.</li>
+      <li>Huawei said in December that it shipped more than a million Ascend chips in 2026, and expects ten times that within five years.</li>
+      <li>It says the limit is supply, not demand.</li>
+      <li>Huawei’s AI chip sales were about $7.5 billion in 2025. Nvidia’s data center sales are $107.6 billion in one quarter.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="verdict" data-menu-title="Is Huawei closing the gap?">
+  <p class="usm-eyebrow">Huawei</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Huawei is closing the gap in China, not in technology</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<div class="tbl"><div class="hd" style="grid-template-columns:480px 330px 1fr"><p class="usm-eyebrow">Where</p><p class="usm-eyebrow">Verdict</p><p class="usm-eyebrow">Evidence</p></div><div style="grid-template-columns:480px 330px 1fr;padding:20px 0"><b>Sales inside China</b><span><b class="k">Closing fast</b></span><span>25% of Nvidia’s unit sales a year ago; 84% now</span></div><div style="grid-template-columns:480px 330px 1fr;padding:20px 0"><b>Whole systems</b><span><b class="k">Competitive</b></span><span>CloudMatrix wins on size, and pays for it in electricity</span></div><div style="grid-template-columns:480px 330px 1fr;padding:20px 0"><b>Each chip</b><span><b class="k">Not closing</b></span><span>Three to four years behind through 2030</span></div><div style="grid-template-columns:480px 330px 1fr;padding:20px 0"><b>Total output</b><span><b class="k">Not closing yet</b></span><span>Under 4% of Nvidia’s; memory is the limit</span></div><div style="grid-template-columns:480px 330px 1fr;padding:20px 0"><b>Software</b><span><b class="k">Behind</b></span><span>CUDA has a head start of more than a decade</span></div></div><div class="usm-panel fragment" style="margin-top:44px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy)">Do export controls slow China down, or push it to build its own?</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: IDC via New Market Pitch; SemiAnalysis; Epoch AI. Verdicts are my judgment, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The verdicts are my reading of the evidence, mostly Epoch AI’s and IDC’s.</li>
+      <li>The 84% is 572,000 Huawei chips against 678,000 from Nvidia. A year earlier it was just over 300,000 against 1.21 million.</li>
+      <li>What would change my mind? China making its own high-bandwidth memory at scale, or a working EUV machine.</li>
+      <li>Epoch thinks Huawei could reach 21% to 32% of Nvidia’s 2028 output by 2030. That is still years behind.</li>
+      <li>The controls seem to do both: they hold back the technology, and they handed Huawei its home market.</li>
+      <li>Click for the question. Have them pick a side and use one number from this section to defend it.</li>
+      <li>Then tie it back to strategy: which of Nvidia’s advantages did the export rules weaken?</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live Nvidia share price. Yahoo Finance does not let web pages read it directly, so the request goes
+   through the free relay proxy.cors.dev. If that fails, the saved daily prices below are shown. */
+(function () {
+  var URL_ = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1782864000&period2=4102444800&interval=1d';
+  var NS = 'http://www.w3.org/2000/svg', L = 90, R = 1640, T = 20, B = 550;
+  /* Daily closing prices from Yahoo Finance, saved after the close on December 29, 2026: [day number since 1970, price] */
+  var data = [[20635,197.58],[20636,194.83],[20640,195.55],[20641,196.93],[20642,204.12],[20643,202.78],[20644,210.96],[20647,203.53],[20648,211.8],[20649,212.5],[20650,207.4],[20651,202.81],[20654,203.28],[20655,207.29],[20656,212.06],[20657,208.76],[20658,206.84],[20661,196.51],[20662,197.01],[20663,190.01],[20664,195.04],[20665,200.75],[20668,206.64],[20669,211.94],[20670,219.22],[20671,218.99],[20672,223.96],[20675,217.55],[20676,217.5],[20677,224.09],[20678,225.3],[20679,225.16],[20682,225.01],[20683,219.74],[20684,217.56],[20685,216.85],[20686,214.72],[20689,208.48],[20690,213.05],[20691,209.66],[20692,227.98],[20693,217.55],[20696,220.78],[20697,217.44],[20698,224.41],[20699,228.45],[20700,230.36],[20704,225.73],[20705,223.67],[20706,218.36],[20707,218.29],[20710,210.96],[20711,212.17],[20712,213.9],[20713,219.34],[20714,222.27],[20717,227.38],[20718,228.87],[20719,225.51],[20720,224.58],[20721,225.07],[20724,228.86],[20725,227.21],[20726,228.38],[20727,230.86],[20728,233.95],[20731,238.9],[20732,239.24],[20733,237.47],[20734,230.48],[20735,229.28],[20738,226.32],[20739,228.52],[20740,221.3],[20741,217.23],[20742,214.13],[20745,217.09],[20746,216.47],[20747,221.97],[20748,212.21],[20749,210.96],[20752,216.0],[20753,217.94],[20754,215.38],[20755,213.66],[20756,204.64],[20759,202.06],[20760,206.69],[20761,200.13],[20762,181.6],[20763,186.64],[20766,178.67],[20767,168.89],[20768,173.73],[20769,166.19],[20770,162.85],[20773,156.14],[20774,155.46],[20775,150.96],[20776,145.98],[20777,125.53],[20780,165.05],[20781,155.38],[20782,149.3],[20784,150.49],[20787,152.55],[20788,156.67],[20789,151.72],[20790,150.57],[20791,138.81],[20794,130.87],[20795,129.86],[20796,132.82],[20797,125.57],[20798,127.53],[20801,123.62],[20802,119.22],[20803,123.28],[20804,137.77],[20805,141.22],[20808,141.44],[20809,134.93],[20810,140.81],[20811,141.83],[20815,141.85],[20816,140.11]].map(function (d) { return [d[0] * 864e5 + 576e5, d[1]]; });
+  var live = false, busy = false, last = 0, X, Y, hover;
+  var EV = [['2026-11-05', 'All chip stocks fall, −9%', 300, -14], ['2026-11-09', 'Admits the affair, −4%', 385, -14, 'November 8'], ['2026-11-12', 'Resigns, −4%', 470, -14], ['2026-11-20', 'SEC report, −14%', 540, -14], ['2026-11-23', 'Returns, +31%', 52, 14], ['2026-12-04', 'Late filing, −8%', 142, 14]];
+  var svg = document.getElementById('sk'), price = document.getElementById('sk-price'), info = document.getElementById('sk-info'), status = document.getElementById('sk-status');
+  function fmt(t, o) { return new Date(t).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+  function idle() {
+    var now = data[data.length - 1], pk = data.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    price.textContent = '$' + now[1].toFixed(2);
+    info.textContent = (live ? 'Latest price, ' : 'On ' + fmt(now[0]) + ', ') + Math.round((1 - now[1] / pk[1]) * 100) + '% below its peak in ' + fmt(pk[0], { month: 'long', year: 'numeric' });
+  }
+  function draw() {
+    var from = data[0][0], end = data[data.length - 1][0], max = 250;
+    X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+    svg.textContent = '';
+    for (var g = 0; g <= max; g += 50) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+    var months = (end - from) / 2.63e9, step = Math.max(1, Math.ceil(months / 14)), f = new Date(from);
+    for (var q = f.getUTCFullYear() * 12 + f.getUTCMonth(), t; (t = Date.UTC(Math.floor(q / 12), q % 12, 1)) < end; q += step) if (t >= from - 6e8) el('text', { x: Math.max(X(t), L + 30), y: 588, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(t + 432e5, { month: 'short', year: 'numeric', timeZone: 'UTC' }));
+    el('path', { d: data.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    EV.forEach(function (e) {
+      var t = Date.parse(e[0]) + 576e5; if (t < from || t > end) return;
+      var p = data.reduce(function (a, b) { return Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a; }), x = X(p[0]), left = e[3] < 0;
+      el('line', { x1: x, x2: x, y1: e[2] - (e[2] > Y(p[1]) ? 46 : 20), y2: Y(p[1]) + (e[2] > Y(p[1]) ? 12 : -12), stroke: 'var(--ink-muted)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+      el('circle', { cx: x, cy: Y(p[1]), r: 9, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 3 });
+      el('text', { x: x + e[3], y: e[2], 'text-anchor': left ? 'end' : 'start', 'font-size': 26, 'font-weight': 700, fill: 'var(--navy)', stroke: 'var(--surface)', 'stroke-width': 8, 'paint-order': 'stroke' }, e[1]);
+      el('text', { x: x + e[3], y: e[2] - 30, 'text-anchor': left ? 'end' : 'start', 'font-size': 22, fill: 'var(--ink-muted)' }, e[4] || fmt(t, { month: 'long', day: 'numeric' }));
+    });
+    hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+    el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+    idle();
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var m = svg.getScreenCTM(); if (!m) return;
+    var x = (e.clientX - m.e) / m.a, best = data.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+    hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('cx', X(best[0])); hover.firstChild.setAttribute('cy', Y(best[1]));
+    price.textContent = '$' + best[1].toFixed(2); info.textContent = (live ? 'Closing price, ' : 'Closing price, ') + fmt(best[0]);
+  });
+  svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); idle(); });
+  function load() {
+    if (busy || Date.now() - last < 6e4) return; busy = true;
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+    fetch(URL_, { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+      if (r.meta.symbol !== 'NVDA') throw 0;
+      r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+      if (d.length < 100) throw 0;
+      data = d; live = true; last = Date.now(); draw();
+      status.textContent = 'Live from Yahoo Finance, daily prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    }).catch(function () { }).then(function () { clearTimeout(timer); busy = false; });
+  }
+  function active() { var s = Reveal.getCurrentSlide(); return s && s.id === 'stock'; }
+  draw(); status.textContent = 'Saved copy through December 29, 2026, because the live feed did not load. Source: Yahoo Finance, daily prices';
+  Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+  setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
