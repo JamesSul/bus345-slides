@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Strategy and technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+.k { color: var(--navy); }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 400px 1fr 400px; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; font-size: 30px; line-height: 1.3; }
+.rows b { color: var(--navy); }
+.mini { display: flex; justify-content: space-between; }
+.mini p { width: 500px; }
+.mini b { display: block; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+/* Timelines */
+.tl { position: relative; flex: none; width: 1664px; }
+.tl > * { position: absolute; }
+.tl i { display: block; background: var(--navy); }
+.tl i.mid { background: var(--ink-muted); }
+.tl i.gold { background: var(--gold); }
+.tl i.rule { background: var(--line); }
+.tl b { display: block; font-size: 34px; line-height: 1.2; color: var(--navy); }
+.tl p { font-size: 28px; line-height: 1.3; }
+/* Horizontal bars */
+.bars { display: grid; grid-template-columns: 340px 1fr; gap: 28px 32px; align-items: center; }
+.bars > div { display: flex; align-items: center; gap: 24px; }
+.bars i { display: block; height: 52px; background: var(--ink-muted); flex: none; }
+.bars i.top { background: var(--gold); }
+.bars b { color: var(--navy); }
+.bars .usm-body { max-width: none; }
+/* Dated steps */
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.dates > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.dates .last { border-color: var(--gold); }
+.dates b { display: block; font-size: 36px; line-height: 1.2; color: var(--navy); }
+.dates p { font-size: 28px; line-height: 1.35; margin-top: 16px; }
+.video { flex: none; width: 1312px; height: 738px; margin-top: 32px; border: 0; background: var(--surface-subtle); }
+#sk { flex: none; margin-top: 16px; }
+#sk text { font-family: var(--font-sans); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 20px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+
+/* This deck */
+.q { display: flex; flex-direction: column; }
+.q blockquote { font-size: 40px; line-height: 1.35; font-weight: 500; color: var(--navy); border-left: 8px solid var(--gold); padding-left: 36px; min-height: 216px; }
+.q > .usm-body { margin-top: 32px; padding-left: 44px; font-size: 28px; }
+.q > .usm-body b { color: var(--navy); }
+.out { background: var(--surface-subtle); padding: 28px 44px; margin-top: 32px; min-height: 236px; box-sizing: border-box; }
+.big { font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); margin: 16px 0 8px; }
+.vrio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.vrio > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px 32px 36px; }
+.vrio > .no { border-color: var(--gold); }
+.let { font-size: 112px; line-height: 1; font-weight: 800; color: var(--navy); }
+.nm { font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 16px; }
+.ask { font-size: 26px; line-height: 1.3; color: var(--ink-muted); margin-top: 8px; }
+.vrio .usm-body { font-size: 28px; line-height: 1.35; margin-top: 28px; }
+.tl .dot { width: 28px; height: 28px; border-radius: 50%; }
+.tl .d { font-size: 24px; color: var(--ink-muted); }
+.rows.r4 > div { grid-template-columns: 290px 340px 470px 1fr; gap: 32px; padding: 24px 0; }
+.rows.r3 > div { grid-template-columns: 440px 1fr 500px; padding: 22px 0; }
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+.ar { display: flex; align-items: center; height: 120px; box-sizing: border-box; padding: 0 44px 0 48px; background: var(--navy); color: var(--on-navy); font-size: 28px; line-height: 1.15; font-weight: 700; clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%); }
+.ar.g { background: var(--gold); color: var(--on-gold); }
+.chain .usm-body { font-size: 28px; line-height: 1.35; margin-top: 24px; padding: 0 20px 0 12px; }
+.fbox { box-sizing: border-box; background: var(--surface-subtle); border: 4px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
+.fbox p { font-size: 28px; margin-top: 8px; }
+.fbox.hot { background: var(--gold); border-color: var(--gold); }
+.fbox.hot p { color: var(--on-gold); }
+.stack { display: grid; gap: 16px; }
+.stack > div { display: grid; grid-template-columns: 400px 1fr 380px; gap: 40px; align-items: center; min-height: 140px; padding: 16px 40px; box-sizing: border-box; background: var(--surface-subtle); font-size: 30px; line-height: 1.3; }
+.stack b { font-size: 36px; color: var(--navy); }
+.stack span { color: var(--ink-muted); }
+.stack .g { background: var(--gold); color: var(--on-gold); }
+.stack .g span { color: var(--on-gold); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Strategy and technology" style="justify-content:flex-end">
+  <img src="images/strategy_technology.jpg" alt="Four people around a glowing chessboard, with a cracked crystal ball beside it" style="position:absolute;right:0;top:0;width:1160px;height:1080px;object-fit:cover;object-position:92% 50%">
+  <div class="usm-stack-4" style="width:620px">
+    <h1 class="usm-h1" style="font-size:100px">Strategy and technology</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>People, including academics and practitioners, tend to misunderstand management theory.</li>
+      <li>It can help us make sense of the world.</li>
+      <li>It can help us explain why things happen.</li>
+      <li>It can help us understand possible future outcomes.</li>
+      <li>But it is very bad at predicting the future.</li>
+      <li>Part of this is because predicting the future is kinda hard.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="bad-internet" data-menu-title="Bad predictions: the internet">
+  <p class="usm-eyebrow">Famously bad predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Experts said the internet would fizzle</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="q"><blockquote>“By 2005 or so, it will become clear that the Internet’s impact on the economy has been no greater than the fax machine’s.”</blockquote><p class="usm-body"><b>Paul Krugman</b><br>Economist at MIT, 1998</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">$7.1 trillion</p><p class="usm-body">in online retail sales worldwide in 2026</p></div></div>
+    <div class="q"><blockquote>“I predict the Internet … will soon go spectacularly supernova and in 1996 catastrophically collapse.”</blockquote><p class="usm-body"><b>Robert Metcalfe</b><br>Co-inventor of Ethernet, 1995</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">6.3 billion</p><p class="usm-body">people online in 2026</p></div></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Quote Investigator; eMarketer; ITU, November 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Click once for each “what happened.”</li>
+      <li>Krugman wrote this in Red Herring magazine in June 1998. He later won the Nobel prize in economics.</li>
+      <li>The internet also underpins more than 10% of global GDP and most new firm creation.</li>
+      <li>Metcalfe wrote his in InfoWorld in December 1995, and he promised to eat his words if he was wrong.</li>
+      <li>In 1997 he famously ate a blended copy of his column onstage.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="bad-shopping" data-menu-title="Bad predictions: news and phones">
+  <p class="usm-eyebrow">Famously bad predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">They doubted online news, online shopping and the iPhone</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="q"><blockquote>“The truth is no online database will replace your daily newspaper.”</blockquote><p class="usm-body"><b>Clifford Stoll</b><br>Astronomer and author, 1995</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">88%</p><p class="usm-body">of U.S. adults get news on digital devices; 22% still use print</p></div></div>
+    <div class="q"><blockquote>“The prediction of the theory would be that Apple won’t succeed with the iPhone.”</blockquote><p class="usm-body"><b>Clay Christensen</b><br>Harvard Business School, 2007</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">$254 billion</p><p class="usm-body">in iPhone sales in Apple’s 2026 fiscal year</p></div></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Newsweek, February 1995; BusinessWeek, June 2007; Pew Research Center, August 2026; Apple fiscal 2026 results</p>
+  <aside class="notes">
+    <ul>
+      <li>Stoll also mocked online shopping. He asked why his local mall did more business in an afternoon than the entire internet did in a month.</li>
+      <li>Global e-commerce has grown faster than brick-and-mortar every year since 2015.</li>
+      <li>“The theory” is Christensen’s own theory of disruption, which we’ll cover later.</li>
+      <li>He added that history speaks “pretty loudly” that the probability of success was going to be limited.</li>
+      <li>iPhone revenue alone now tops the entire revenue of the median Fortune 500 firm.</li>
+      <li>Apple is one of the world’s most valuable companies.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="bad-ai" data-menu-title="Bad predictions: AI">
+  <p class="usm-eyebrow">Famously bad predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">AI pioneers thought it would be quick</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="q"><blockquote>“Within a generation … the problems of creating ‘artificial intelligence’ will be substantially solved.”</blockquote><p class="usm-body"><b>Marvin Minsky</b><br>MIT, 1967</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">Almost 60 years</p><p class="usm-body">later, AI is impressive, but human-level general intelligence isn’t solved</p></div></div>
+    <div class="q"><blockquote>“Within ten years a digital computer will be the world’s chess champion.”</blockquote><p class="usm-body"><b>Herbert Simon and Allen Newell</b><br>Carnegie and RAND, 1958</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">39 years</p><p class="usm-body">until IBM’s Deep Blue beat Garry Kasparov in 1997</p></div></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Quote Investigator (both quotes); IBM</p>
+  <aside class="notes">
+    <ul>
+      <li>Generative AI is impressive, but human-level general intelligence remains unsolved almost 60 years later.</li>
+      <li>Some people in the industry say it is close. Remember these quotes when you hear that.</li>
+      <li>Simon first said this in a 1957 speech; the paper with Newell came out in 1958.</li>
+      <li>Deep Blue didn’t beat Kasparov until 1997: four decades, not one.</li>
+      <li>So they were right about what would happen and wrong about when.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="bad-work" data-menu-title="Bad predictions: work and spam">
+  <p class="usm-eyebrow">Famously bad predictions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">We still work long weeks and still get spam</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="q"><blockquote>“Three-hour shifts or a fifteen-hour week may put off the problem for a great while.”</blockquote><p class="usm-body"><b>John Maynard Keynes</b><br>Cambridge, 1930, on life in 2030</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">33 hours</p><p class="usm-body">average U.S. work week in 2025</p></div></div>
+    <div class="q"><blockquote>“Two years from now, spam will be solved.”</blockquote><p class="usm-body"><b>Bill Gates</b><br>World Economic Forum, 2004</p>
+      <div class="fragment out"><p class="usm-eyebrow">What happened</p><p class="big">45%</p><p class="usm-body">of the world’s email was spam in 2025</p></div></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Keynes, Economic Possibilities for our Grandchildren; Bureau of Labor Statistics via Clockify; InformationWeek; Kaspersky</p>
+  <aside class="notes">
+    <ul>
+      <li>Keynes was predicting life 100 years ahead, so he has about three years left.</li>
+      <li>“The problem” was what people would do with so much free time.</li>
+      <li>The average across OECD countries is also about 33 hours, once vacations are averaged in.</li>
+      <li>Productivity soared, but preferences (and inequality) kept us chained to desks.</li>
+      <li>Filters help with spam, but it’s far from solved.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="vrio" data-menu-title="The VRIO test">
+  <p class="usm-eyebrow">Sustainable competitive advantage</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">A lasting advantage has to pass four tests</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="vrio">
+    <div class=""><p class="let">V</p><p class="nm">Valuable</p><p class="ask">Do customers pay for it?</p><p class="usm-body">Nvidia’s data center sales doubled to $107.6 billion in one quarter</p></div>
+    <div class=""><p class="let">R</p><p class="nm">Rare</p><p class="ask">Do few rivals have it?</p><p class="usm-body">Its chips are about 65% of the AI computing power shipped in 2026</p></div>
+    <div class=""><p class="let">I</p><p class="nm">Hard to imitate</p><p class="ask">Is it costly to copy?</p><p class="usm-body">CUDA: 20 years of software and 11 million developers</p></div>
+    <div class=""><p class="let">O</p><p class="nm">Organized</p><p class="ask">Can the firm capture it?</p><p class="usm-body">A new chip platform about every two years; Vera Rubin is now shipping</p></div>
+  </div>
+  <p class="usm-lead" style="margin-top:64px;color:var(--navy)"><strong>Nvidia passes all four.</strong></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Nvidia, November 2026; Epoch AI estimate, first half of 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>VRIO: an advantage that is Valuable, Rare, hard to Imitate, in a firm that is Organized to capture the advantage.</li>
+      <li>Nvidia is our example.</li>
+      <li>CUDA is the software developers use to program Nvidia’s chips; cuDNN is its library for AI.</li>
+      <li>The proprietary toolchain, the libraries and 20 years of backward compatibility cause lock-in.</li>
+      <li>They have a priority relationship with TSMC, which makes their chips, and are now reported to be TSMC’s largest customer.</li>
+      <li>Very fast cadence for new product.</li>
+      <li>They definitely pass the VRIO test.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="nvidia-rivals" data-menu-title="Nvidia’s closest rival is a customer">
+  <p class="usm-eyebrow">Sustainable competitive advantage</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Nvidia’s closest rival is one of its customers</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <p class="usm-eyebrow">Share of AI computing power shipped, first half of 2026</p>
+  <div class="bars usm-body" style="margin-top:36px;max-width:none">
+    <b>Nvidia</b><div><i class="top" style="width:1105px"></i><b>65%</b></div>
+    <b>Google</b><div><i style="width:374px"></i><b>22%</b></div>
+    <b>Amazon</b><div><i style="width:85px"></i><b>5%</b></div>
+    <b>AMD</b><div><i style="width:68px"></i><b>4%</b></div>
+  </div>
+<ul class="usm-list usm-body" style="margin-top:64px;max-width:1500px"><li>Google and Amazon design their own chips and still buy from Nvidia</li><li>AMD sells to anyone, as Nvidia does, but it is far behind</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Epoch AI estimates, via New Market Pitch</p>
+  <aside class="notes">
+    <ul>
+      <li>Google calls its chips TPUs; Amazon’s are called Trainium.</li>
+      <li>Google’s share rose from 20% to 22%; it was the only one of these to gain.</li>
+      <li>Big customers have the strongest reason to imitate you, because they pay your prices.</li>
+      <li>AMD is the closest thing to a direct equivalent you can buy, and its share slipped.</li>
+      <li>Ask: which letter in VRIO does Google’s chip threaten?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="how-long" data-menu-title="How long is “sustainable”?">
+  <p class="usm-eyebrow">Sustainable competitive advantage</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">“Sustainable” depends on how fast the industry moves</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <p class="usm-eyebrow">Length of one industry cycle</p>
+  <div class="bars usm-body" style="margin-top:36px;max-width:none">
+    <b>Aircraft engines</b><div><i style="width:960px"></i><b>15 to 20 years</b></div>
+    <b>AI chips</b><div><i style="width:144px"></i><b>2 to 3 years</b></div>
+    <b>AI models</b><div><i style="width:52px"></i><b>About 1 year</b></div>
+    <b>Fast fashion</b><div><i class="top" style="width:8px"></i><b>About 3 weeks</b></div>
+  </div>
+<ul class="usm-list usm-body" style="margin-top:64px;max-width:1500px"><li>There is no agreed timeline; some say at least one full industry cycle</li><li>One cycle means something in engines and almost nothing in fast fashion</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Bars show the slow end of each range. AI models: GPT-5 (August 2025) to GPT-6 (September 2026)</p>
+  <aside class="notes">
+    <ul>
+      <li>It is clear that Nvidia has had a sustainable advantage in AI chips since at least 2019.</li>
+      <li>That lead lasted through its Blackwell chips and into Vera Rubin, which started shipping in 2026.</li>
+      <li>I don’t think anyone that understands the word sustainable would say that a single product life cycle in fast fashion is applicable.</li>
+      <li>You probably have to sustain the competitive advantage for dozens of cycles there.</li>
+      <li>The fast fashion figure is Zara’s; Shein can do it in under a week.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="openai" data-menu-title="OpenAI and fast followers">
+  <p class="usm-eyebrow">Generative AI</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">OpenAI was first, and rivals followed within months</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="tl" style="height:430px"><i class="rule" style="left:0;top:212px;width:1664px;height:6px"></i>
+    <i class="dot gold" style="left:-6px;top:201px"></i><i class="rule" style="left:7px;top:141px;width:2px;height:60px"></i><div style="left:4px;bottom:295px;width:210px"><p class="d">Nov 2022</p><b>ChatGPT</b></div>
+    <i class="dot" style="left:109px;top:201px"></i><i class="rule" style="left:122px;top:229px;width:2px;height:60px"></i><div style="left:119px;top:295px;width:200px"><p class="d">Mar 2023</p><b>GPT-4, first Claude</b></div>
+    <i class="dot" style="left:239px;top:201px"></i><i class="rule" style="left:252px;top:141px;width:2px;height:60px"></i><div style="left:249px;bottom:295px;width:200px"><p class="d">Jul 2023</p><b>Claude 2</b></div>
+    <i class="dot" style="left:361px;top:201px"></i><i class="rule" style="left:374px;top:229px;width:2px;height:60px"></i><div style="left:371px;top:295px;width:120px"><p class="d">Nov 2023</p><b>Grok</b></div>
+    <i class="dot" style="left:448px;top:201px"></i><i class="rule" style="left:461px;top:141px;width:2px;height:60px"></i><div style="left:458px;bottom:295px;width:220px"><p class="d">Dec 2023</p><b>Gemini 1.0</b></div>
+    <i class="dot gold" style="left:1057px;top:201px"></i><i class="rule" style="left:1070px;top:141px;width:2px;height:60px"></i><div style="left:1067px;bottom:295px;width:200px"><p class="d">Aug 2025</p><b>GPT-5</b></div>
+    <i class="dot gold" style="left:1480px;top:201px"></i><i class="rule" style="left:1493px;top:141px;width:2px;height:60px"></i><div style="left:1490px;bottom:295px;width:200px"><p class="d">Sep 2026</p><b>GPT-6</b></div>
+  </div><ul class="usm-list usm-body" style="margin-top:48px;max-width:1550px"><li>Claude 2 came out eight months after ChatGPT; Gemini took a year</li><li>OpenAI’s own cycle sped up: 29 months from GPT-4 to GPT-5, then 13 to GPT-6</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Release dates: AI Voice Pro and ScriptByAI timelines. Gold marks OpenAI’s major releases</p>
+  <aside class="notes">
+    <ul>
+      <li>ChatGPT launched on November 30, 2022, using a model called GPT-3.5.</li>
+      <li>GPT-4 and the first Claude came out on the same day, March 14, 2023.</li>
+      <li>So we have a product cycle of about a year in generative AI now, with smaller updates every few weeks.</li>
+      <li>OpenAI has already released GPT-6.1, 6.2 and 6.3 since September.</li>
+      <li>How fast they follow is also important.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="openai-vrio" data-menu-title="OpenAI’s VRIO test">
+  <p class="usm-eyebrow">Generative AI</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">OpenAI had a head start, not a lasting advantage</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="vrio">
+    <div class=""><p class="let">V</p><p class="nm">Valuable: yes</p><p class="ask">Do customers pay for it?</p><p class="usm-body">ChatGPT has about 1.2 billion weekly users</p></div>
+    <div class=""><p class="let">R</p><p class="nm">Rare: mostly</p><p class="ask">Do few rivals have it?</p><p class="usm-body">Few can afford it: GPT-5 cost an estimated $1.5 to $3 billion to develop</p></div>
+    <div class="no"><p class="let">I</p><p class="nm">Hard to imitate: no</p><p class="ask">Is it costly to copy?</p><p class="usm-body">Anthropic and Google now have models that score about the same</p></div>
+    <div class=""><p class="let">O</p><p class="nm">Organized: unclear</p><p class="ask">Can the firm capture it?</p><p class="usm-body">Popular with consumers, but second in business spending</p></div>
+  </div>
+  <p class="usm-body" style="margin-top:56px;max-width:1550px"><strong>Easy to swap:</strong> 47% of companies surveyed replaced the AI model inside a working product in the past year.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: OpenAI, September 2026; Capital &amp; Compute; Menlo Ventures, 2026; VentureBeat. Costs are outside estimates</p>
+  <aside class="notes">
+    <ul>
+      <li>The level of current investment is already proof that generative AI is valuable.</li>
+      <li>Estimates put next generation models at $5 to $10 billion per training run by 2027-2028, which inherently makes them rare.</li>
+      <li>OpenAI’s moat has been shrinking. The latest model amongst the big 3 to come out is usually comparable.</li>
+      <li>There is some platform lock-in, but it’s pretty easy to switch foundation models if you just use the chat.</li>
+      <li>It’s harder inside a company: most swaps took a few weeks or more of engineering work.</li>
+      <li>The open models, now mostly from Chinese AI companies, are worse but also way cheaper, so substitutability comes into play here.</li>
+      <li>Open models handle about 19% of business AI usage but get only 4% of the spending.</li>
+      <li>So OpenAI had a first-mover lead, but it doesn’t pass the full VRIO test.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="anthropic" data-menu-title="Anthropic now narrowly leads">
+  <p class="usm-eyebrow">Generative AI</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Anthropic was a fast follower and now narrowly leads</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols" style="grid-template-columns:960px 1fr">
+  <div>
+  <p class="usm-eyebrow">Overall AI model score, December 2026</p>
+  <div class="bars usm-body" style="margin-top:36px;grid-template-columns:260px 1fr">
+    <b>Anthropic</b><div><i class="top" style="width:544px"></i><b>64.8</b></div>
+    <b>OpenAI</b><div><i style="width:538px"></i><b>64.0</b></div>
+    <b>Google</b><div><i style="width:517px"></i><b>61.5</b></div>
+    <b>Meta</b><div><i style="width:370px"></i><b>44</b></div>
+    <b>Grok</b><div><i style="width:294px"></i><b>35</b></div>
+  </div>
+  </div>
+  <div class="usm-panel">
+    <p class="usm-eyebrow">It depends what you count</p>
+    <ul class="usm-list usm-body" style="margin-top:32px"><li><b class="k">Business spending:</b> Anthropic 55%, OpenAI 31%, Google 9%</li><li><b class="k">Some coding and agent tests:</b> OpenAI leads</li><li><b class="k">Human preference votes:</b> Google leads</li><li><b class="k">Chatbot web traffic:</b> ChatGPT 56%, Gemini 24%, Claude 13%</li></ul>
+  </div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Artificial Analysis index via New Market Pitch; Menlo Ventures (an Anthropic investor), 2026; 311 Institute; Similarweb, November 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Anthropic makes Claude. It was founded by people who left OpenAI.</li>
+      <li>The score combines many tests into one number, and the top three are close.</li>
+      <li>This ranking changes every few weeks, so check it again before you quote it.</li>
+      <li>Business spending means what U.S. companies pay to use the models in their own software.</li>
+      <li>That estimate comes from Menlo Ventures, which has invested in Anthropic, so be a little skeptical.</li>
+      <li>A follower can win one part of the market while the first mover keeps another.</li>
+      <li>Ask: is a lead of less than one point a competitive advantage?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="google-search" data-menu-title="Google wasn’t first in search">
+  <p class="usm-eyebrow">Fast followers</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Google wasn’t first in search either</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:48px">
+  <div class="tl" style="height:400px"><i class="rule" style="left:0;top:197px;width:1664px;height:6px"></i>
+    <i class="dot" style="left:-8px;top:186px"></i><i class="rule" style="left:5px;top:126px;width:2px;height:60px"></i><div style="left:2px;bottom:280px;width:160px"><p class="d">Feb 1994</p><b>Yahoo</b></div>
+    <i class="dot" style="left:96px;top:186px"></i><i class="rule" style="left:109px;top:214px;width:2px;height:60px"></i><div style="left:106px;top:280px;width:230px"><p class="d">Jun 1994</p><b>WebCrawler</b></div>
+    <i class="dot" style="left:237px;top:186px"></i><i class="rule" style="left:250px;top:126px;width:2px;height:60px"></i><div style="left:247px;bottom:280px;width:300px"><p class="d">Jul 1994</p><b>Lycos, Infoseek</b></div>
+    <i class="dot" style="left:488px;top:186px"></i><i class="rule" style="left:501px;top:214px;width:2px;height:60px"></i><div style="left:498px;top:280px;width:160px"><p class="d">Sep 1995</p><b>Excite</b></div>
+    <i class="dot" style="left:570px;top:186px"></i><i class="rule" style="left:583px;top:126px;width:2px;height:60px"></i><div style="left:580px;bottom:280px;width:220px"><p class="d">Dec 1995</p><b>AltaVista</b></div>
+    <i class="dot gold" style="left:1430px;top:186px"></i><i class="rule" style="left:1443px;top:126px;width:2px;height:60px"></i><div style="left:1440px;bottom:280px;width:220px"><p class="d">Sep 1998</p><b>Google</b></div>
+  </div>
+  <div class="usm-cols" style="margin-top:36px">
+    <div class="usm-panel" style="padding:36px 48px"><p class="usm-eyebrow">Google in search</p><p class="usm-body" style="margin-top:20px">Arrived four years late with better results. It still has about 90% of the world’s searches.</p></div>
+    <div class="usm-panel" style="padding:36px 48px"><p class="usm-eyebrow">Anthropic in AI</p><p class="usm-body" style="margin-top:20px">Arrived months late and now leads by less than a point. Nobody knows yet if it will last.</p></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Search Engine Watch; StatCounter, September 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Ask: has anyone here ever used AltaVista or Lycos?</li>
+      <li>Yahoo started as a directory that people edited by hand, not a true search engine.</li>
+      <li>Google ranked pages by how many other pages linked to them, which gave better results.</li>
+      <li>Then it paired search with advertising, which made it organized to capture the value.</li>
+      <li>Being first didn’t save any of the earlier companies.</li>
+      <li>The comparison only goes so far: Google built a huge lead and kept it for more than 20 years.</li>
+      <li>In AI, Google was the one that had to follow.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="followers" data-menu-title="Fast follower examples">
+  <p class="usm-eyebrow">Fast followers</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Fast followers often catch the first mover</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="rows r4">
+    <div><p class="usm-eyebrow">Market</p><p class="usm-eyebrow">First mover</p><p class="usm-eyebrow">Fast followers</p><p class="usm-eyebrow">Who leads now</p></div>
+    <div class="usm-body"><b>Generative AI</b><span>OpenAI</span><span>Anthropic, Google</span><span>Anthropic narrowly leads</span></div>
+    <div class="usm-body"><b>Fast fashion</b><span><span class="fragment">Zara</span></span><span>Shein, Fashion Nova</span><span>Shein leads in the U.S., 44% to 16%</span></div>
+    <div class="usm-body"><b>Electric cars</b><span><span class="fragment">Tesla</span></span><span>BYD, traditional automakers</span><span>BYD leads, 17% to 11%</span></div>
+    <div class="usm-body"><b>Smartphones</b><span><span class="fragment">Apple, or BlackBerry</span></span><span>Samsung, Google, other Android</span><span>Samsung 23%, Apple 22%</span></div>
+    <div class="usm-body"><b>Streaming video</b><span><span class="fragment">Netflix</span></span><span>Disney+, HBO Max</span><span>Netflix still leads with 325 million</span></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Consumer Edge, April 2025 (fashion); Counterpoint Research, third quarter of 2026 (fully electric cars, phones); TheWrap, November 2026 (subscribers)</p>
+  <aside class="notes">
+    <ul>
+      <li>We’ve already talked about how OpenAI is the first mover in generative AI.</li>
+      <li>Who are the first movers in these other four categories? Click to show each answer.</li>
+      <li>Fast Fashion: Zara</li>
+      <li>EVs: Tesla</li>
+      <li>Smart Phones: Apple, arguably Research in Motion’s BlackBerry.</li>
+      <li>Streaming: Netflix. Disney has about 220 million subscriptions across Disney+, Hulu and ESPN+.</li>
+      <li>HBO Max now belongs to Paramount, which plans to combine it with Paramount+.</li>
+      <li>Google makes phones too, but its bigger role is Android, which it supplies to the others.</li>
+      <li>How fast they follow is also important.</li>
+      <li>To be a fast follower, you also need to matter.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="grok" data-menu-title="Grok hasn’t caught up">
+  <p class="usm-eyebrow">Fast followers</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Not every follower catches up: Grok</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="mini">
+    <p class="usm-body"><b>35</b>overall model score, against about 65 for the leader</p>
+    <p class="usm-body"><b>1.8%</b>of chatbot web traffic, down from 3.2% a year earlier</p>
+    <p class="usm-body"><b>1.2 GW</b>the most powerful AI data center running today is Grok’s (estimate)</p>
+  </div>
+<ul class="usm-list usm-body" style="margin-top:72px;max-width:1550px"><li>Musk’s company has the money and the computers, and Grok still trails</li><li>It has 6.3 million paying subscribers, but about 4.4 million of them pay for X Premium</li><li>8.2% of businesses in one spending index pay for it, up from 6.3% a month earlier</li></ul>
+  <p class="usm-lead" style="margin-top:56px;color:var(--navy)"><strong>Spending a lot is not the same as having an advantage.</strong></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Artificial Analysis index; Similarweb, November 2026; Epoch AI; SpaceX prospectus, March 2026 figures; Ramp AI Index</p>
+  <aside class="notes">
+    <ul>
+      <li>Grok is made by xAI, which is now part of SpaceX.</li>
+      <li>I used to say Grok would probably catch up with the big 3. I don’t think it eventually will.</li>
+      <li>That is my prediction, and you just saw how good experts are at those.</li>
+      <li>The latest version, Grok 4.7, came out in September 2026.</li>
+      <li>Its data center, Colossus 2, uses about as much power as a large nuclear reactor makes.</li>
+      <li>The numbers are pretty opaque; most paying users get Grok bundled with X.</li>
+      <li>So to be a fast follower, you also need to matter, and currently Grok mostly doesn’t.</li>
+      <li>Ask: what would have to change for me to be wrong?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="moat-cracking" data-menu-title="Technology is easy to imitate">
+  <p class="usm-eyebrow">Moat-cracking</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Technology alone is often easy to imitate</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Casper · mattresses</p>
+      <ul class="usm-list usm-body" style="margin-top:32px"><li>Pioneered online mattress sales (DTC) in 2014</li><li>Anyone could copy a mattress in a box and a website</li><li>Went public at $13 a share in 2020; sold for $6.90 in under two years</li><li>Now owned by a foam manufacturer</li></ul>
+    </div>
+    <div class="usm-panel">
+      <p class="usm-eyebrow">Warby Parker · eyeglasses</p>
+      <ul class="usm-list usm-body" style="margin-top:32px"><li>Pioneered online eyeglass sales (DTC)</li><li>Online sales have been flat since 2020</li><li>Stores brought in 72% of revenue in 2025, up from 40% in 2020</li><li>Had its first profitable year in 2025; it now has 364 stores</li></ul>
+    </div>
+  </div>
+  <p class="usm-lead" style="margin-top:36px;color:var(--navy)"><strong>The website was the easy part to copy.</strong></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Business of Home; Wikipedia (Casper); Warby Parker annual report figures via Eightx; Retail Dive</p>
+  <aside class="notes">
+    <ul>
+      <li>DTC means direct to consumer: no store or distributor in the middle.</li>
+      <li>Both came out dominant online, and that online edge has faded significantly.</li>
+      <li>That is partially because they were over-reliant on using technology for sustainable competitive advantage.</li>
+      <li>Casper’s current owner is Carpenter, which bought it in 2024.</li>
+      <li>Warby Parker recovered by doing the opposite of its original idea and opening stores.</li>
+      <li>Ask: where have we already seen stores turn into an advantage? (Zara)</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="peloton" data-menu-title="Peloton lost to the gym">
+  <p class="usm-eyebrow">Moat-cracking · Peloton share price</p>
+  <h2 class="usm-h2" style="margin-top:20px">Peloton lost to the gym, not to a rival</h2>
+  <div class="sk-read"><b id="sk-price"></b><span class="usm-body" id="sk-info"></span></div>
+  <svg id="sk" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of the Peloton share price since 2019" data-prevent-swipe></svg>
+  <p class="usm-caption" id="sk-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>Peloton is a different story.</li>
+      <li>They were kings of the connected fitness industry.</li>
+      <li>Their market share has eroded a little bit.</li>
+      <li>But their units sold collapsed because people decided to go back to the gym.</li>
+      <li>They underestimated the substitution effect for non-connected fitness.</li>
+      <li>They had 2.48 million paid equipment subscriptions in September 2026, down 9% in a year.</li>
+      <li>The company is profitable again: $96 million in that quarter, mostly from subscriptions and lower costs.</li>
+      <li>So the business survived, but the growth story didn’t.</li>
+      <li>Move over the line to read any week.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="crack" data-menu-title="What could crack these moats?">
+  <p class="usm-eyebrow">Class task</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">What could cause these moats to crack?</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel" style="min-height:500px"><p class="big" style="margin:0">Uber</p>
+      <div class="fragment"><ul class="usm-list usm-body" style="margin-top:36px"><li>Robotaxis from Waymo, Tesla and others</li><li>Super aggregators such as Apple Maps and Google Maps</li><li>Regional competitors</li><li>A regulatory shock</li></ul></div></div>
+    <div class="usm-panel" style="min-height:500px"><p class="big" style="margin:0">Tesla</p>
+      <div class="fragment"><ul class="usm-list usm-body" style="margin-top:36px"><li>Its chargers now serve almost every other brand</li><li>BYD, if U.S. protection against it ever ends</li><li>A leap in battery technology</li><li>Failing to deliver on robotaxis</li><li>Elon opening his mouth</li></ul></div></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Yahoo Finance, December 2026 (Uber); Wikipedia, North American Charging Standard</p>
+  <aside class="notes">
+    <ul>
+      <li>Take a minute or two to think about this, then we’ll discuss.</li>
+      <li>Click to show ideas for each company.</li>
+      <li>Uber: investors are already worried. Wells Fargo downgraded the stock in December 2026 over Waymo and Tesla robotaxis.</li>
+      <li>Tesla’s current moat is its charging network and regulatory protection against BYD.</li>
+      <li>The Supercharger network is becoming commoditized since almost everyone is switching to its plug.</li>
+      <li>Ford, GM, Hyundai, Toyota, BMW and others can already use it.</li>
+      <li>BYD now sells more fully electric cars than Tesla worldwide.</li>
+      <li>Risk of being leapfrogged by battery technology.</li>
+      <li>Everything else is being commoditized.</li>
+      <li>They absolutely need to deliver on robotaxi.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="apple" data-menu-title="Apple’s value chain">
+  <p class="usm-eyebrow">Imitation-resistant value chain</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Apple is hard to copy because every link fits together</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <p class="usm-eyebrow">Apple’s primary activities</p>
+  <div class="chain">
+    <div><p class="ar">Inbound logistics</p><p class="usm-body">Books TSMC’s most advanced chip capacity before rivals can</p></div>
+    <div><p class="ar">Operations</p><p class="usm-body">Designs its own chips and software to work together</p></div>
+    <div><p class="ar">Outbound logistics</p><p class="usm-body">Sells direct, so it depends less on other companies’ forecasts</p></div>
+    <div><p class="ar">Marketing and sales</p><p class="usm-body">One product story, told in 500+ Apple Stores</p></div>
+    <div><p class="ar g">Service</p><p class="usm-body">AppleCare, plus iCloud, the App Store and Music</p></div>
+  </div>
+  <div class="mini" style="margin-top:44px">
+    <p class="usm-body"><b>50%+</b>of TSMC’s first 2-nanometer chip capacity (estimate)</p>
+    <p class="usm-body"><b>76%</b>gross margin on services</p>
+    <p class="usm-body"><b>$123 billion</b>in services revenue in fiscal 2026</p>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: SourceBySpec (TSMC estimate); Apple fiscal 2026 results via MacRumors and FourWeekMBA</p>
+  <aside class="notes">
+    <ul>
+      <li>These are the value chain primary components, and this is an example of what an imitation-resistant value chain looks like.</li>
+      <li>Your book talks about secondary components like HR, R&amp;D, infrastructure and procurement.</li>
+      <li>These tend to be a bit more subjective, but a company that has a tight value chain like Apple will likely also have some of that in the secondary components.</li>
+      <li>Foxconn, which they outsource assembly to, is deeply involved in the first 3 components.</li>
+      <li>A rival could copy one link, but it would have to copy all five to match Apple.</li>
+      <li>The first link is getting harder to hold: Nvidia is now reported to be a bigger TSMC customer than Apple.</li>
+      <li>Apple is also reported to have a preliminary deal for Intel to make some chips, but neither company has confirmed it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="switching" data-menu-title="Switching costs">
+  <p class="usm-eyebrow">Switching costs</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Leaving Apple costs more than a new phone</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <p class="usm-lead" style="max-width:1550px">You use a Mac <strong>and</strong> an iPhone <strong>and</strong> a Watch <strong>and</strong> an Apple TV. What does it cost you to move to Windows and Android?</p>
+  <div class="dates fragment" style="margin-top:88px">
+    <div><b>Money</b><p>New devices, and the Watch won’t work with Android</p></div>
+    <div><b>Purchases</b><p>Apps you have to buy again</p></div>
+    <div><b>Data</b><p>Moving photos, messages and passwords</p></div>
+    <div><b>Learning</b><p>New habits on every device</p></div>
+    <div class="last"><b>People</b><p>Family sharing, iMessage and FaceTime</p></div>
+  </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Let the class answer first, then click to show the list.</li>
+      <li>Each device you add raises the cost of leaving.</li>
+      <li>None of these costs is a technology advantage by itself.</li>
+      <li>Compare this with AI chatbots, where switching can be as simple as opening another tab.</li>
+      <li>Ask: which of these would actually stop you?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="network-effects" data-menu-title="Network effects">
+  <p class="usm-eyebrow">Network effects</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">People stay on Facebook because everyone else is there</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols" style="grid-template-columns:1000px 1fr">
+  <svg viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="2 people make 1 connection, 5 people make 10, and 12 people make 66" style="font-family:var(--font-sans)"><line x1="60" y1="170" x2="220" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><circle cx="60" cy="170" r="14" fill="var(--gold)"/><circle cx="220" cy="170" r="14" fill="var(--navy)"/><text x="140" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">2 people</text><text x="140" y="412" text-anchor="middle" font-size="28" fill="var(--ink)">1 connection</text><line x1="470" y1="45" x2="589" y2="131" stroke="var(--ink-muted)" stroke-width="2"/><line x1="470" y1="45" x2="543" y2="271" stroke="var(--ink-muted)" stroke-width="2"/><line x1="470" y1="45" x2="397" y2="271" stroke="var(--ink-muted)" stroke-width="2"/><line x1="470" y1="45" x2="351" y2="131" stroke="var(--ink-muted)" stroke-width="2"/><line x1="589" y1="131" x2="543" y2="271" stroke="var(--ink-muted)" stroke-width="2"/><line x1="589" y1="131" x2="397" y2="271" stroke="var(--ink-muted)" stroke-width="2"/><line x1="589" y1="131" x2="351" y2="131" stroke="var(--ink-muted)" stroke-width="2"/><line x1="543" y1="271" x2="397" y2="271" stroke="var(--ink-muted)" stroke-width="2"/><line x1="543" y1="271" x2="351" y2="131" stroke="var(--ink-muted)" stroke-width="2"/><line x1="397" y1="271" x2="351" y2="131" stroke="var(--ink-muted)" stroke-width="2"/><circle cx="470" cy="45" r="14" fill="var(--gold)"/><circle cx="589" cy="131" r="14" fill="var(--navy)"/><circle cx="543" cy="271" r="14" fill="var(--navy)"/><circle cx="397" cy="271" r="14" fill="var(--navy)"/><circle cx="351" cy="131" r="14" fill="var(--navy)"/><text x="470" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">5 people</text><text x="470" y="412" text-anchor="middle" font-size="28" fill="var(--ink)">10 connections</text><line x1="830" y1="20" x2="905" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="960" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="980" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="960" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="905" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="20" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="960" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="980" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="960" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="905" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="40" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="980" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="960" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="905" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="95" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="960" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="905" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="980" y1="170" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="905" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="960" y1="245" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="830" y2="320" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="905" y1="300" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="320" x2="755" y2="300" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="320" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="320" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="320" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="830" y1="320" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="755" y1="300" x2="700" y2="245" stroke="var(--ink-muted)" stroke-width="2"/><line x1="755" y1="300" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="755" y1="300" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="755" y1="300" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="700" y1="245" x2="680" y2="170" stroke="var(--ink-muted)" stroke-width="2"/><line x1="700" y1="245" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="700" y1="245" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="680" y1="170" x2="700" y2="95" stroke="var(--ink-muted)" stroke-width="2"/><line x1="680" y1="170" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><line x1="700" y1="95" x2="755" y2="40" stroke="var(--ink-muted)" stroke-width="2"/><circle cx="830" cy="20" r="14" fill="var(--gold)"/><circle cx="905" cy="40" r="14" fill="var(--navy)"/><circle cx="960" cy="95" r="14" fill="var(--navy)"/><circle cx="980" cy="170" r="14" fill="var(--navy)"/><circle cx="960" cy="245" r="14" fill="var(--navy)"/><circle cx="905" cy="300" r="14" fill="var(--navy)"/><circle cx="830" cy="320" r="14" fill="var(--navy)"/><circle cx="755" cy="300" r="14" fill="var(--navy)"/><circle cx="700" cy="245" r="14" fill="var(--navy)"/><circle cx="680" cy="170" r="14" fill="var(--navy)"/><circle cx="700" cy="95" r="14" fill="var(--navy)"/><circle cx="755" cy="40" r="14" fill="var(--navy)"/><text x="830" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="var(--navy)">12 people</text><text x="830" y="412" text-anchor="middle" font-size="28" fill="var(--ink)">66 connections</text></svg>
+  <div><ul class="usm-list usm-body" style=""><li>How many of you use Facebook at least once a month?</li><li>How many of you actually have an account?</li><li>If you don’t really use it, why haven’t you deleted it?</li></ul></div>
+  </div>
+  <p class="usm-body" style="margin-top:56px;max-width:1600px"><strong>Network effect:</strong> a product becomes more valuable as more people use it. 70% of U.S. adults use Facebook.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Pew Research Center, 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Ask for a show of hands on each question.</li>
+      <li>For those of you that don’t really use Facebook but have accounts, why don’t you delete them?</li>
+      <li>Facebook has more than 2 billion daily users worldwide, and about 3 billion a month.</li>
+      <li>Its share of U.S. adults has barely moved: 71% in 2025, 70% in 2026.</li>
+      <li>You join Facebook because everyone you know is there.</li>
+      <li>You don’t want to miss social conversations or the aspect of your life that Facebook touches, even if it isn’t used by your immediate friends.</li>
+      <li>That provides a massive competitive advantage that Facebook leverages for advertising.</li>
+      <li>In the diagram, each new person can connect to everyone already there, so connections grow much faster than people.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="barriers" data-menu-title="Barriers to entry">
+  <p class="usm-eyebrow">Barriers to entry</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">High barriers keep rivals out; low ones let everyone in</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="usm-cols">
+    <div class="usm-panel" style="border-top:8px solid var(--navy)"><p class="usm-eyebrow">Hard to enter</p>
+      <ul class="usm-list usm-body" style="margin-top:32px"><li>Frontier AI: GPT-5 cost an estimated $1.5 to $3 billion to develop</li><li>Visa and Mastercard</li><li>Boeing and Airbus</li><li>Every railroad in North America</li><li>ASML: its newest chipmaking machines cost about $400 million each</li></ul></div>
+    <div class="usm-panel" style="border-top:8px solid var(--gold)"><p class="usm-eyebrow">Easy to enter</p>
+      <ul class="usm-list usm-body" style="margin-top:32px"><li>Phone cases</li><li>Generic vitamin supplements</li><li>Non-premium Bluetooth earbuds</li><li>Graphic tees</li></ul></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Capital &amp; Compute (estimate includes research and failed runs); MIT Technology Review, June 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The companies and industries on the left have huge barriers to entry.</li>
+      <li>ASML is a Dutch company that makes the machines used to print the most advanced chips.</li>
+      <li>The 4 on the right are investment opportunities you should avoid when your cousin comes and asks you for money for their great idea.</li>
+      <li>Ask: what is the barrier in each case on the left? Money, network effects, regulation, land or know-how?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="five-forces" data-menu-title="Five Forces: generative AI">
+  <p class="usm-eyebrow">Porter’s Five Forces</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Generative AI is squeezed from every side</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+  <div class="tl" style="height:690px;zoom:.94"><svg width="1664" height="690" style="left:0;top:0"><defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="var(--ink-muted)"/></marker></defs><line x1="832" y1="168" x2="832" y2="232" stroke="var(--ink-muted)" stroke-width="8" marker-end="url(#ah)"/><line x1="832" y1="522" x2="832" y2="458" stroke="var(--ink-muted)" stroke-width="8" marker-end="url(#ah)"/><line x1="470" y1="345" x2="548" y2="345" stroke="var(--ink-muted)" stroke-width="8" marker-end="url(#ah)"/><line x1="1194" y1="345" x2="1116" y2="345" stroke="var(--ink-muted)" stroke-width="8" marker-end="url(#ah)"/></svg><div class="fbox " style="left:572px;top:0px;width:520px;height:160px"><b>Potential new entrants</b><p>Medium to high</p></div><div class="fbox " style="left:0px;top:265px;width:460px;height:160px"><b>Power of suppliers</b><p>Medium to high</p></div><div class="fbox hot" style="left:572px;top:250px;width:520px;height:190px"><b>Rivalry among existing competitors</b><p>Extremely high</p></div><div class="fbox " style="left:1204px;top:265px;width:460px;height:160px"><b>Power of buyers</b><p>Very high</p></div><div class="fbox " style="left:572px;top:530px;width:520px;height:160px"><b>Threat of substitutes</b><p>Medium</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Ratings are my judgment, December 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Potential new entrants, medium to high: with open-weight models you can now stand up an LLM stack for less than $5 million.</li>
+      <li>Rivalry among existing competitors, extremely high: labs keep poaching each other’s top talent.</li>
+      <li>In June 2026 Google lost one star researcher to OpenAI and a Nobel laureate to Anthropic.</li>
+      <li>Prices are dropping fast: what U.S. businesses pay per token fell about 41% between March and September 2026.</li>
+      <li>Threat of substitutes, medium: ChatGPT doesn’t have to write your paper, you can write it yourself. That is human labor.</li>
+      <li>Bargaining power of buyers, very high: there are free tiers, promotions and per-token options, and switching costs are low.</li>
+      <li>Larger companies have significant bargaining power over the model providers.</li>
+      <li>Bargaining power of suppliers, medium to high: cloud providers, datacenter operators and Nvidia.</li>
+      <li>Nvidia probably has the best pricing power. The other stuff is getting slightly commoditized, but it takes some time and investment to build a datacenter.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="power-shift" data-menu-title="Power is tilting toward chips and clouds">
+  <p class="usm-eyebrow">Porter’s Five Forces</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">In 2027, the power is tilting toward chips and clouds</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="stack">
+    <div><b>Apps and ecosystems</b><p>Customers stay when their work and data already live there</p><span>Microsoft, Apple</span></div>
+    <div><b>AI models</b><p>Hyper-competitive, with prices falling and cheap open models close behind</p><span>OpenAI, Anthropic, Google</span></div>
+    <div class="g"><b>Chips and clouds</b><p>The shovels and picks: every model maker has to buy them</p><span>Nvidia, Amazon, Microsoft, Google</span></div>
+  </div>
+  <p class="usm-body" style="margin-top:56px;max-width:1600px"><strong>In one quarter of 2026:</strong> Nvidia sold $107.6 billion to data centers. Anthropic took in about $17 billion.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Nvidia, November 2026; New Market Pitch, citing Anthropic’s third quarter of 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>The generative AI space is hyper-competitive.</li>
+      <li>It is rapidly commoditizing at the model layer.</li>
+      <li>Commoditizing means buyers see the products as interchangeable, so they shop on price.</li>
+      <li>And power is tilting towards the infrastructure layer (shovels and picks: chips and clouds).</li>
+      <li>In a gold rush, the people selling shovels and picks get paid whether or not you find gold.</li>
+      <li>One sign against this: companies still pay up for the best models, which took 63% of business AI spending in 2026, up from 35%.</li>
+      <li>Ask: which layer would you invest in?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="where-advantage" data-menu-title="Where an advantage could last">
+  <p class="usm-eyebrow">Porter’s Five Forces</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Five Forces points to four places an advantage could last</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:64px">
+  <div class="rows r3">
+    <div><p class="usm-eyebrow">Source</p><p class="usm-eyebrow">Why it could last</p><p class="usm-eyebrow">Who has it</p></div>
+    <div class="usm-body"><b>Ecosystem lock-in</b><span>Your files, email and devices are already there</span><span>Microsoft, Apple</span></div>
+    <div class="usm-body"><b>Vertical focus</b><span>AI built for one industry’s work</span><span>Bloomberg’s ASKB for finance</span></div>
+    <div class="usm-body"><b>Control of computing power</b><span>Locking up chips and electricity years ahead</span><span>OpenAI, Anthropic, xAI</span></div>
+    <div class="usm-body"><b>Unique data</b><span>Data nobody else can train on or sell</span><span>Bloomberg, Intuit, Thomson Reuters</span></div>
+  </div>
+  <p class="usm-body" style="margin-top:32px;max-width:1660px"><strong>The land grab:</strong> OpenAI plans 30 gigawatts by 2030; Anthropic has contracted for 14.8 or more.</p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: A-Team Insight (Bloomberg); AI Race Scoreboard, December 2026 (computing power)</p>
+  <aside class="notes">
+    <ul>
+      <li>Sustainable competitive advantage should come from things like ecosystem lock-in, which would favor companies like Microsoft and Apple.</li>
+      <li>Vertical focus: Bloomberg’s ASKB is an AI assistant inside its terminal for finance professionals.</li>
+      <li>Bloomberg built its own model in 2023, BloombergGPT, but says it was research and isn’t in any product.</li>
+      <li>ASKB runs on a mix of other companies’ models and small ones of its own, so the advantage is the data, not the model.</li>
+      <li>Compute control: a gigawatt is roughly what one large nuclear reactor makes.</li>
+      <li>Unique data loops: Bloomberg, Intuit and Thomson Reuters.</li>
+      <li>So Porter’s Five Forces would suggest these types of companies are positioned well.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide usm-slide--navy" id="closing" data-menu-title="Theory explains better than it predicts" style="justify-content:center">
+  <p class="usm-eyebrow">Remember the bad predictions</p>
+  <h2 class="usm-h1" style="margin-top:32px;font-size:96px;line-height:1.05;max-width:1500px">Theory is good at explaining the past and bad at predicting the future</h2>
+  <span class="usm-bar" style="margin-top:56px"></span>
+  <p class="usm-lead" style="margin-top:48px;max-width:1400px">If Bloomberg wins with AI, we’ll say it had unique data. What will we say if it loses?</p>
+  <aside class="notes">
+    <ul>
+      <li>However, remember what I said in the beginning of class. Management theory is bad at predicting the future, good at explaining the past.</li>
+      <li>For example, if Bloomberg is highly successful at profiting from AI we would say oh, they had a unique data loop.</li>
+      <li>If they failed to do so we would either say it wasn’t that unique or they did something else wrong.</li>
+      <li>The same goes for my own predictions about Anthropic and Grok.</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live Peloton share price. Yahoo Finance does not let web pages read it directly, so the request goes
+   through the free relay proxy.cors.dev. If that fails, the saved weekly prices below are shown. */
+(function () {
+  var URL_ = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/PTON?range=10y&interval=1wk';
+  var NS = 'http://www.w3.org/2000/svg', L = 90, R = 1640, T = 20, B = 550;
+  /* Weekly closing prices from Yahoo Finance, saved December 30, 2026 */
+  var SAVED = '25.2 23 22.4 23.5 22.4 25 23.5 27.2 29.4 35.2 32.6 31.5 30 27 30.6 28 31.7 30.5 32.4 27.9 27.7 25.5 26.7 25 19.7 23 26 28.8 28.5 33.5 31.7 32 43 48.4 45.8 42.2 45.9 47.1 50.9 58.4 59.2 68.5 58.5 61.8 68.2 68.3 64.3 69.3 76 80.6 84 89.7 97.7 108 123 131 123 110 125 101 111 109 114 117 140 163 152 159 158 160 146 148 155 140 120 105 112 108 106 112 119 116 101 98.3 83.8 96.6 101 110 103 113 109 121 122 118 111 122 118 113 111 108 104 98.6 114 103 92.6 86.7 86.1 85.1 93.8 91.4 55.6 49.2 47.1 46.4 43.5 38.5 42.5 38.6 35.8 35.6 31.3 27.1 25.6 24.6 34.7 29.6 28.2 23.5 21.1 26.6 28.4 26.3 23.6 23.9 20.4 17.6 15.7 15.9 14.5 14.5 12.5 10.5 9.74 11 9.13 10.2 8.48 9.77 9.49 11.8 13.5 11.7 10.6 9.44 10.3 9.74 8.51 6.93 8.69 7.24 7.34 8.01 9.39 10.3 10.3 10.1 13.3 11.5 10.7 8.89 7.94 8.92 11.6 11.1 12.6 16.3 13.8 13.6 12.7 13.9 11.8 10.1 9.53 11.3 11.4 9.58 9.48 8.88 7.81 6.94 7.17 6.89 8.37 8.31 8.64 7.31 7.69 8.07 8.69 9.12 8.71 8.67 7.56 7.01 5.83 6.55 5.45 5.04 4.46 5.05 5.11 4.85 4.84 4.3 5.21 4.53 5.52 5.27 6.22 5.96 6.15 5.98 6.09 6.72 5.83 5.57 5.8 4.24 4.55 4.54 4.35 4.6 4.68 4.32 4.2 4.28 3.62 3.55 3.03 3.16 3.42 4.21 3.92 3.15 3.64 3.66 3.81 3.61 3.38 3.46 3.63 3.59 3.6 3.2 2.99 3.21 4.84 4.66 4.53 4.73 4.9 4.81 4.7 4.91 5.84 6.28 7.25 8.9 7.75 9.54 10.3 10 9.58 9.38 9.39 9.07 8.86 8.27 8.4 7.75 8.37 9.77 8.56 7.53 6.21 7.05 6.96 6.3 5.03 5.58 5.39 6.29 6.82 6.16 6.34 7.57 7.1 7.3 6.96 6.18 6.8 6.64 6.38 6.29 6.56 6.6 7.84 8.52 7.91 7.6 8.02 7.58 8.27 8.56 8.58 6.96 7.5 7.82 7.26 7.66 7.48 6.45 6.79 6.42 6.54 6.2 6.06 6.12 6.84 6.33 5.8 5.59 4.62 4.25 4.41 4.02 3.83 3.71 3.84 4.43 4.58 4.62 5.1 5.18 5.36 5.69 5.29 5.71 6.4 5.77 5.55 5.77 5.72 5.75 5.86 6.12 6.08 6.39 5.68 5.63 5.41 5.45 5.4 4.95 4.97 4.92 4.92 5.12 5.22 5.37 5.12 5.61 5.7 4.98 5.61 5.93 5.47 5.81 5.75 5.68'.split(' ');
+  var data = SAVED.map(function (p, i) { return [1569211200e3 + i * 6048e5, +p]; });
+  data.push([1798578000e3, 5.68]);
+  var live = false, busy = false, last = 0, X, Y, hover;
+  var EV = [['2020-03-16', 'Gyms close'], ['2022-02-08', 'Replaces its CEO, cuts 2,800 jobs']];
+  var svg = document.getElementById('sk'), price = document.getElementById('sk-price'), info = document.getElementById('sk-info'), status = document.getElementById('sk-status');
+  function fmt(t, o) { return new Date(t).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+  function idle() {
+    var now = data[data.length - 1], pk = data.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    price.textContent = '$' + now[1].toFixed(2);
+    info.textContent = (live ? 'Latest price, ' : 'On ' + fmt(now[0]) + ', ') + Math.round((1 - now[1] / pk[1]) * 100) + '% below its peak in ' + fmt(pk[0], { month: 'long', year: 'numeric' });
+  }
+  function draw() {
+    var from = data[0][0], end = data[data.length - 1][0], max = 180;
+    X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+    svg.textContent = '';
+    for (var g = 0; g <= max; g += 60) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+    for (var y = new Date(from).getUTCFullYear() + 1; y <= new Date(end).getUTCFullYear(); y++) el('text', { x: X(Date.UTC(y, 0, 1)), y: 588, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, y);
+    el('path', { d: data.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    EV.forEach(function (e, i) {
+      var x = X(Date.parse(e[0])), y = i ? 200 : 330;
+      el('line', { x1: x, x2: x, y1: y + 12, y2: B, stroke: 'var(--ink-muted)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+      el('text', { x: i ? x + 14 : x - 30, y: y, 'text-anchor': i ? 'start' : 'end', 'font-size': 26, 'font-weight': 700, fill: 'var(--navy)' }, e[1]);
+      el('text', { x: i ? x + 14 : x - 30, y: y - 34, 'text-anchor': i ? 'start' : 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(Date.parse(e[0]) + 432e5, { month: 'long', year: 'numeric' }));
+    });
+    hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+    el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+    idle();
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var m = svg.getScreenCTM(); if (!m) return;
+    var x = (e.clientX - m.e) / m.a, best = data.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+    hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('cx', X(best[0])); hover.firstChild.setAttribute('cy', Y(best[1]));
+    price.textContent = '$' + best[1].toFixed(2); info.textContent = (live ? 'Week of ' : 'Closing price, week of ') + fmt(best[0]);
+  });
+  svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); idle(); });
+  function load() {
+    if (busy || Date.now() - last < 6e4) return; busy = true;
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+    fetch(URL_, { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+      if (r.meta.symbol !== 'PTON') throw 0;
+      r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+      if (d.length < 300) throw 0;
+      data = d; live = true; last = Date.now(); draw();
+      status.textContent = 'Live from Yahoo Finance, weekly prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    }).catch(function () { }).then(function () { clearTimeout(timer); busy = false; });
+  }
+  function active() { var s = Reveal.getCurrentSlide(); return s && s.id === 'peloton'; }
+  draw(); status.textContent = 'Saved copy through December 30, 2026, because the live feed did not load. Source: Yahoo Finance, weekly prices';
+  Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+  setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
