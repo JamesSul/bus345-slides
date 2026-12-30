@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+<title>Netflix and streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/revealjs/dist/reset.css">
+<link rel="stylesheet" href="design-system/revealjs/dist/reveal.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-menu/quarto-menu.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/reveal-chalkboard/style.css">
+<link rel="stylesheet" href="design-system/revealjs/plugin/quarto-support/footer.css">
+<link rel="stylesheet" href="design-system/usm-slides.css">
+<link rel="stylesheet" href="design-system/usm-reveal.css">
+<style>
+/* Layout for this deck only; every color is a design-system variable */
+.usm-slide a { color: inherit; }
+.usm-bar { flex: none; }
+.k { color: var(--navy); }
+.rows { border-top: 2px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 400px 1fr 400px; gap: 40px; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.rows .usm-body { max-width: none; font-size: 30px; line-height: 1.3; }
+.rows b { color: var(--navy); }
+.mini { display: flex; justify-content: space-between; }
+.mini p { width: 500px; }
+.mini b { display: block; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+/* Timelines */
+.tl { position: relative; flex: none; width: 1664px; }
+.tl > * { position: absolute; }
+.tl i { display: block; background: var(--navy); }
+.tl i.mid { background: var(--ink-muted); }
+.tl i.gold { background: var(--gold); }
+.tl i.rule { background: var(--line); }
+.tl b { display: block; font-size: 34px; line-height: 1.2; color: var(--navy); }
+.tl p { font-size: 28px; line-height: 1.3; }
+/* Horizontal bars */
+.bars { display: grid; grid-template-columns: 340px 1fr; gap: 28px 32px; align-items: center; }
+.bars > div { display: flex; align-items: center; gap: 24px; }
+.bars i { display: block; height: 52px; background: var(--ink-muted); flex: none; }
+.bars i.top { background: var(--gold); }
+.bars b { color: var(--navy); }
+.bars .usm-body { max-width: none; }
+/* Dated steps */
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.dates > div { border-top: 8px solid var(--navy); padding-top: 24px; }
+.dates .last { border-color: var(--gold); }
+.dates b { display: block; font-size: 36px; line-height: 1.2; color: var(--navy); }
+.dates p { font-size: 28px; line-height: 1.35; margin-top: 16px; }
+.video { flex: none; width: 1312px; height: 738px; margin-top: 32px; border: 0; background: var(--surface-subtle); }
+#sk { flex: none; margin-top: 16px; }
+#sk text { font-family: var(--font-sans); }
+.sk-read { display: flex; align-items: baseline; gap: 28px; margin-top: 20px; height: 72px; }
+.sk-read b { font-size: 60px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.sk-read .usm-body { max-width: 1350px; font-size: 28px; }
+
+/* This deck */
+.q { display: flex; flex-direction: column; }
+.q blockquote { font-size: 40px; line-height: 1.35; font-weight: 500; color: var(--navy); border-left: 8px solid var(--gold); padding-left: 36px; min-height: 216px; }
+.q > .usm-body { margin-top: 32px; padding-left: 44px; font-size: 28px; }
+.q > .usm-body b { color: var(--navy); }
+.out { background: var(--surface-subtle); padding: 28px 44px; margin-top: 32px; min-height: 236px; box-sizing: border-box; }
+.big { font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); margin: 16px 0 8px; }
+.vrio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.vrio > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px 32px 36px; }
+.vrio > .no { border-color: var(--gold); }
+.let { font-size: 112px; line-height: 1; font-weight: 800; color: var(--navy); }
+.nm { font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 16px; }
+.ask { font-size: 26px; line-height: 1.3; color: var(--ink-muted); margin-top: 8px; }
+.vrio .usm-body { font-size: 28px; line-height: 1.35; margin-top: 28px; }
+.tl .dot { width: 28px; height: 28px; border-radius: 50%; }
+.tl .d { font-size: 24px; color: var(--ink-muted); }
+.rows.r4 > div { grid-template-columns: 290px 340px 470px 1fr; gap: 32px; padding: 24px 0; }
+.rows.r3 > div { grid-template-columns: 440px 1fr 500px; padding: 22px 0; }
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+.ar { display: flex; align-items: center; height: 120px; box-sizing: border-box; padding: 0 44px 0 48px; background: var(--navy); color: var(--on-navy); font-size: 28px; line-height: 1.15; font-weight: 700; clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%); }
+.ar.g { background: var(--gold); color: var(--on-gold); }
+.chain .usm-body { font-size: 28px; line-height: 1.35; margin-top: 24px; padding: 0 20px 0 12px; }
+.fbox { box-sizing: border-box; background: var(--surface-subtle); border: 4px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
+.fbox p { font-size: 28px; margin-top: 8px; }
+.fbox.hot { background: var(--gold); border-color: var(--gold); }
+.fbox.hot p { color: var(--on-gold); }
+.stack { display: grid; gap: 16px; }
+.stack > div { display: grid; grid-template-columns: 400px 1fr 380px; gap: 40px; align-items: center; min-height: 140px; padding: 16px 40px; box-sizing: border-box; background: var(--surface-subtle); font-size: 30px; line-height: 1.3; }
+.stack b { font-size: 36px; color: var(--navy); }
+.stack span { color: var(--ink-muted); }
+.stack .g { background: var(--gold); color: var(--on-gold); }
+.stack .g span { color: var(--on-gold); }
+
+/* Netflix deck */
+.dense { display: grid; grid-template-columns: 560px 1fr; gap: 10px 28px; align-items: center; font-size: 26px; line-height: 1.2; }
+.dense > div { display: flex; align-items: center; gap: 18px; }
+.dense i { display: block; height: 30px; background: var(--ink-muted); flex: none; }
+.dense i.top { background: var(--gold); }
+.dense b { color: var(--navy); }
+.dense span { color: var(--ink-muted); }
+.grid { display: grid; grid-template-columns: 190px repeat(5, 200px) 1fr; gap: 12px; }
+.grid > * { height: 76px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative; font-size: 36px; background: var(--surface-subtle); color: var(--ink); }
+.grid > .h { background: none; font-size: 26px; font-weight: 700; color: var(--navy); text-align: center; height: 48px; }
+.grid > .n { background: none; justify-content: flex-start; font-weight: 700; color: var(--navy); font-size: 32px; }
+.grid > .s { background: none; justify-content: flex-start; padding-left: 20px; font-size: 28px; }
+.grid > .you { background: var(--navy); color: var(--on-navy); }
+.grid .pred { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--gold); color: var(--on-gold); font-weight: 800; }
+.chg { display: grid; grid-template-columns: 400px 190px 190px 1fr; align-items: center; font-size: 30px; line-height: 1.2; }
+.chg > * { height: 58px; box-sizing: border-box; display: flex; align-items: center; border-bottom: 2px solid var(--line); }
+.chg > .hd { height: 48px; align-items: flex-start; }
+.chg b { color: var(--navy); }
+.chg .bar { position: relative; }
+.chg .bar i { position: absolute; top: 12px; height: 32px; background: var(--ink-muted); }
+.chg .bar i.top { background: var(--navy); }
+.chg .bar i.bad { background: var(--gold); }
+.chg .bar b { position: absolute; top: 9px; }
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.cols4 > div { border-top: 8px solid var(--navy); background: var(--surface-subtle); padding: 32px; min-height: 440px; box-sizing: border-box; }
+.cols4 .big { font-size: 58px; white-space: nowrap; }
+.cols4 .usm-body { font-size: 28px; line-height: 1.35; margin-top: 20px; }
+.colch { display: flex; align-items: flex-end; gap: 36px; height: 400px; border-bottom: 2px solid var(--line); }
+.colch > div { width: 160px; text-align: center; }
+.colch b { font-size: 34px; color: var(--navy); }
+.colch i { display: block; margin-top: 10px; background: var(--ink-muted); }
+.colch i.top { background: var(--navy); }
+.colch i.gold { background: var(--gold); }
+.colx { display: flex; gap: 36px; margin-top: 12px; }
+.colx p { width: 160px; text-align: center; font-size: 24px; line-height: 1.25; color: var(--ink-muted); }
+.rows.w > div { grid-template-columns: 420px 470px 1fr; padding: 22px 0; }
+.rows.t > div { grid-template-columns: 560px 300px 300px 1fr; padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="usm-slide usm-slide--navy" id="title" data-menu-title="Netflix and streaming" style="justify-content:flex-end">
+  <img src="images/netflix_mailer.jpg" alt="A red Netflix DVD envelope coming through a brass mail slot" style="position:absolute;right:0;top:0;width:1160px;height:1080px;object-fit:cover;object-position:50% 50%">
+  <div class="usm-stack-4" style="width:600px">
+    <h1 class="usm-h1" style="font-size:100px">Netflix and streaming</h1>
+    <span class="usm-bar" style="margin-top:48px"></span>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Your book focuses on Netflix. I’m going to expand into the streaming market.</li>
+      <li>What is this an image of?</li>
+      <li>Does Netflix ship DVDs? Not anymore. The last ones went out on September 29, 2023.</li>
+      <li>Who was Netflix’s main competitor when they started shipping DVDs? Blockbuster.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide usm-slide--navy" id="blockbuster" data-menu-title="The last Blockbuster">
+  <img src="images/blockbuster_storefront.jpg" alt="The Blockbuster store in Bend, Oregon, lit up at night" style="position:absolute;left:0;top:0;width:1920px;height:800px;object-fit:cover;object-position:50% 40%">
+  <div style="margin-top:auto">
+    <p class="usm-eyebrow">Bend, Oregon</p>
+    <h2 class="usm-h1" style="margin-top:20px;font-size:64px">In 2004 there were 9,094 Blockbuster stores. This is the last one.</h2>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Did Netflix have an impact on Blockbuster?</li>
+      <li>In 2004, there were 9,094 Blockbuster stores.</li>
+      <li>This one in Bend, Oregon is the only one left.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="offer" data-menu-title="Blockbuster turned down Netflix">
+  <p class="usm-eyebrow">Blockbuster</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Blockbuster could have bought Netflix for $50 million</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:24px">
+<div class="tl" style="height:345px;"><i class="rule" style="left:0;top:169px;width:1664px;height:6px"></i>
+    <i class="dot" style="left:26px;top:158px"></i><i class="rule" style="left:39px;top:108px;width:2px;height:50px"></i><div style="left:36px;bottom:245px;width:300px"><p class="d">1998</p><b style="font-size:30px">Netflix mails its first DVDs</b></div>
+    <i class="dot gold" style="left:316px;top:158px"></i><i class="rule" style="left:329px;top:186px;width:2px;height:50px"></i><div style="left:326px;top:242px;width:330px"><p class="d">2000</p><b style="font-size:30px">Netflix offers itself for $50 million</b></div>
+    <i class="dot" style="left:786px;top:158px"></i><i class="rule" style="left:799px;top:108px;width:2px;height:50px"></i><div style="left:796px;bottom:245px;width:320px"><p class="d">August 2004</p><b style="font-size:30px">Blockbuster Online launches</b></div>
+    <i class="dot" style="left:1056px;top:158px"></i><i class="rule" style="left:1069px;top:186px;width:2px;height:50px"></i><div style="left:1066px;top:242px;width:300px"><p class="d">2007</p><b style="font-size:30px">Netflix starts streaming</b></div>
+    <i class="dot" style="left:1386px;top:158px"></i><i class="rule" style="left:1399px;top:108px;width:2px;height:50px"></i><div style="left:1396px;bottom:245px;width:264px"><p class="d">September 2010</p><b style="font-size:30px">Blockbuster goes bankrupt</b></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 620px;gap:64px;margin-top:20px;align-items:center"><ul class="usm-list usm-body" style="margin-top:0px;max-width:900px"><li>Blockbuster needed you to visit a store</li><li>About 16% of its revenue came from late fees</li><li>Its CEO, John Antioco, laughed at Reed Hastings’s offer</li><li>It took six years to answer Netflix’s DVDs by mail</li></ul><img src="images/blockbuster_interior.jpg" alt="Inside the last Blockbuster, set up as a 1990s living room" style="width:620px;height:270px;object-fit:cover"></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Wikipedia, Blockbuster; AOL</p>
+  <aside class="notes">
+    <ul>
+      <li>Does Netflix require store visits? No, they have no stores.</li>
+      <li>We’ve talked about how some fast fashion buyers want to visit stores to try on and touch clothing.</li>
+      <li>Most of that doesn’t apply to videos. Looking at a VHS box really adds no value.</li>
+      <li>Reed Hastings is the Netflix cofounder. He met with Antioco in 2000.</li>
+      <li>Hastings has Maine ties: he’s from Massachusetts and did his undergrad at Bowdoin.</li>
+      <li>In 2025 he gave Bowdoin $50 million to create the Hastings Initiative for AI and Humanity, their largest gift ever.</li>
+      <li>Same number as the offer: $50 million.</li>
+      <li>Reed was also on the boards of Microsoft and Meta, and joined Bloomberg’s and Anthropic’s.</li>
+      <li>He left Netflix’s own board in June 2026.</li>
+      <li>Streaming launched in 2007 and the rest is history.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="clerk" data-menu-title="Netflix replaced the clerk with data">
+  <p class="usm-eyebrow">Recommendations</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Netflix replaced the Blockbuster clerk with data</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="grid"><div class="h"></div><div class="h">The Matrix</div><div class="h">Inception</div><div class="h">Titanic</div><div class="h">The Notebook</div><div class="h">Interstellar</div><div class="h"></div>
+    <div class="n">You</div><div class=you>5</div><div class=you>5</div><div class=you>1</div><div class=you>2</div><div class=you>?<span class="pred fragment" data-fragment-index="2">4.5</span></div><div class="s"></div>
+    <div class="n">Ana</div><div>5</div><div>4</div><div>1</div><div>2</div><div>5</div><div class="s"><span class="fragment" data-fragment-index="1">Rates like you</span></div>
+    <div class="n">Ben</div><div>1</div><div>2</div><div>5</div><div>5</div><div>2</div><div class="s"><span class="fragment" data-fragment-index="1">Rates the opposite</span></div>
+    <div class="n">Cal</div><div>4</div><div>5</div><div>2</div><div>1</div><div>4</div><div class="s"><span class="fragment" data-fragment-index="1">Rates like you</span></div></div><ul class="usm-list usm-body" style="margin-top:44px;max-width:1550px"><li>Find the people who rate like you</li><li>Average their ratings of the film you haven’t seen: Ana’s 5 and Cal’s 4</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Made-up ratings from 1 to 5, to show how collaborative filtering works</p>
+  <aside class="notes">
+    <ul>
+      <li>There is potential value in that Blockbuster clerks tend to be movie dorks.</li>
+      <li>This allows them to make recommendations.</li>
+      <li>The better ones tend to be experienced at making recommendations for others, not just them.</li>
+      <li>Netflix recognized the value of recommendations, and their first implementation was the collaborative filtering model.</li>
+      <li>Click once to see who rates like you, and again for the prediction.</li>
+      <li>With lots of data, the recommendations will be better than even your best Blockbuster clerk.</li>
+      <li>Now their algorithm uses more AI and is far more complex.</li>
+      <li>Part of this is because most people don’t rate movies, so we have very sparse data and need to look at viewing patterns.</li>
+      <li>More users + more years doing this = more data, which creates a slight moat.</li>
+      <li>But that moat is solely on the recommendation engine, which a lot of people don’t use.</li>
+      <li>If you do use them, this is where making sure your family members switch to their profile is important.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="subscribers" data-menu-title="Subscribers by service">
+  <p class="usm-eyebrow">The streaming market</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Of those that report, Netflix has by far the most subscribers</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<p class="usm-eyebrow">Last reported subscribers, millions</p><div class="bars usm-body" style="max-width:none;margin-top:28px;row-gap:16px;grid-template-columns:400px 1fr">
+    <b>Netflix</b><div><i class=top style="width:1000px"></i><b>325+</b></div>
+    <b>Disney+</b><div><i style="width:405px"></i><b>131.6</b></div>
+    <b>HBO Max, Discovery+</b><div><i style="width:405px"></i><b>131.6</b></div>
+    <b>Paramount+</b><div><i style="width:253px"></i><b>82.2</b></div>
+    <b>Hulu</b><div><i style="width:197px"></i><b>64.1 (U.S.)</b></div>
+    <b>Peacock</b><div><i style="width:148px"></i><b>48 (U.S.)</b></div>
+    <b>ESPN+</b><div><i style="width:74px"></i><b>24.1 (U.S.)</b></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Company reports. As of: Netflix and HBO Max, December 2025; Disney+ and Hulu, September 2025; ESPN+, June 2025; Paramount+ and Peacock, September 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>Apple and Amazon Prime don’t actually report subscriber numbers.</li>
+      <li>The dates differ because companies are quitting: Netflix and Disney stopped regular reports, and Paramount+ is next.</li>
+      <li>Disney+, Hulu and ESPN are all owned by Disney.</li>
+      <li>We also aren’t including regional market providers like Canal+, Viaplay, etc.</li>
+      <li>Don’t add these up: bundles and households with several services get counted more than once.</li>
+      <li>Netflix tried to buy Warner Brothers’ studio and HBO Max for about $83 billion.</li>
+      <li>It walked away in February 2026 when Paramount bid more, and collected a $2.8 billion breakup fee.</li>
+      <li>Paramount closed the deal on October 6, 2026 and renamed the whole company Skydance.</li>
+      <li>So Skydance now has HBO, the DC universe, and also CNN and the cable channels like TNT, HGTV and TBS.</li>
+      <li>It plans to merge HBO Max and Paramount+ into one service. Together they claim over 200 million subscriptions.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="tv-time" data-menu-title="YouTube has twice Netflix’s TV time">
+  <p class="usm-eyebrow">The streaming market</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">YouTube gets twice as much TV time as Netflix</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<p class="usm-eyebrow">Share of all U.S. TV viewing, August 2026</p><div class="dense" style="margin-top:28px;font-size:30px;grid-template-columns:400px 1fr;row-gap:20px">
+    <b>YouTube</b><div><i style="width:1050px"></i><b>15.8%</b></div>
+    <b>Netflix</b><div><i class=top style="width:512px"></i><b>7.7%</b></div>
+    <b>Disney+, Hulu, ESPN+</b><div><i style="width:319px"></i><b>4.8%</b></div>
+    <b>Prime Video</b><div><i style="width:279px"></i><b>4.2%</b></div>
+    <b>Roku Channel</b><div><i style="width:193px"></i><b>2.9%</b></div>
+    <b>Paramount+, Pluto</b><div><i style="width:153px"></i><b>2.3%</b></div>
+    <b>Tubi</b><div><i style="width:126px"></i><b>1.9%</b></div>
+    <b>Peacock</b><div><i style="width:106px"></i><b>1.6%</b></div>
+    <b>HBO Max, Discovery+</b><div><i style="width:93px"></i><b>1.4%</b></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Nielsen, The Gauge, August 2026. Streaming in total was 49.6% of TV viewing</p>
+  <aside class="notes">
+    <ul>
+      <li>What streaming service do you notice missing here? Twitch.</li>
+      <li>For the Nielsen numbers it is less than 0.1%.</li>
+      <li>That’s because Nielsen only reports viewing on TV sets, not on phones or PCs.</li>
+      <li>Apple TV isn’t here because it is sub 1% viewership.</li>
+      <li>Apple reportedly loses about a billion a year on Apple TV because it is an ecosystem builder.</li>
+      <li>They cut back their programming to fewer, higher production value features like Slow Horses and Foundation.</li>
+      <li>Nielsen changed its method in September 2026, so later numbers can’t be compared with these.</li>
+      <li>On the new method, October was YouTube 13.5% and Netflix 6.4%. Still about two to one.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="evolves" data-menu-title="Everyone followed Netflix">
+  <p class="usm-eyebrow">The streaming market</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Everyone followed Netflix, and now they’re merging</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:24px">
+<div class="tl" style="height:420px;"><i class="rule" style="left:0;top:207px;width:1664px;height:6px"></i>
+    <i class="dot gold" style="left:26px;top:196px"></i><i class="rule" style="left:39px;top:146px;width:2px;height:50px"></i><div style="left:36px;bottom:282px;width:180px"><p class="d">2007</p><b style="font-size:30px">Netflix</b></div>
+    <i class="dot" style="left:116px;top:196px"></i><i class="rule" style="left:129px;top:224px;width:2px;height:50px"></i><div style="left:126px;top:280px;width:180px"><p class="d">2008</p><b style="font-size:30px">Hulu</b></div>
+    <i class="dot" style="left:366px;top:196px"></i><i class="rule" style="left:379px;top:146px;width:2px;height:50px"></i><div style="left:376px;bottom:282px;width:220px"><p class="d">2011</p><b style="font-size:30px">Prime Video</b></div>
+    <i class="dot" style="left:546px;top:196px"></i><i class="rule" style="left:559px;top:224px;width:2px;height:50px"></i><div style="left:556px;top:280px;width:300px"><p class="d">2013 to 2014</p><b style="font-size:30px">Redbox Instant, dead in 19 months</b></div>
+    <i class="dot" style="left:706px;top:196px"></i><i class="rule" style="left:719px;top:146px;width:2px;height:50px"></i><div style="left:716px;bottom:282px;width:200px"><p class="d">2015</p><b style="font-size:30px">HBO Now</b></div>
+    <i class="dot" style="left:1026px;top:196px"></i><i class="rule" style="left:1039px;top:146px;width:2px;height:50px"></i><div style="left:1036px;bottom:282px;width:210px"><p class="d">2019</p><b style="font-size:30px">Disney+ and Apple TV+</b></div>
+    <i class="dot" style="left:1116px;top:196px"></i><i class="rule" style="left:1129px;top:224px;width:2px;height:50px"></i><div style="left:1126px;top:280px;width:240px"><p class="d">2020</p><b style="font-size:30px">HBO Max and Peacock</b></div>
+    <i class="dot gold" style="left:1386px;top:196px"></i><i class="rule" style="left:1399px;top:146px;width:2px;height:50px"></i><div style="left:1396px;bottom:282px;width:264px"><p class="d">2026</p><b style="font-size:30px">HBO Max and Paramount+ get one owner; Fox buys Roku</b></div>
+  </div><ul class="usm-list usm-body" style="margin-top:20px;max-width:1550px"><li>In 2007 Netflix licensed everything it streamed from the studios</li><li>Those studios are now its competitors</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: company launch announcements; Broadband TV News, October 2026; Fox Business, November 2026</p>
+  <aside class="notes">
+    <ul>
+      <li>In 2007, Netflix relied entirely on licensed content from the major studios like Disney, Warner and Viacom.</li>
+      <li>It was a bit of a pain because the producers had the real pricing power and were constantly raising fees.</li>
+      <li>In 2011 Starz ended talks with Netflix and pulled its movies, including Disney’s and Sony’s, in early 2012.</li>
+      <li>HBO kept its shows exclusive to HBO customers, and Netflix figured HBO would eventually get into streaming with others.</li>
+      <li>HBO did launch HBO Go, which is not listed here because it was still tied to cable but extended to your home PC.</li>
+      <li>Fox closed its $22 billion purchase of Roku in November 2026.</li>
+      <li>So if you are completely reliant on other companies to produce content for you, what should you do?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="originals" data-menu-title="Netflix rebuilt its moat with originals">
+  <p class="usm-eyebrow">Netflix productions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Netflix rebuilt its moat by making its own shows</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="usm-cols" style="grid-template-columns:800px 1fr"><div><p class="usm-eyebrow">Originals as a share of the U.S. library</p><div class="colch" style="margin-top:20px"><div><b>40%</b><i style="height:212px"></i></div><div><b>50%</b><i style="height:265px"></i></div><div><b>55%</b><i style="height:292px"></i></div><div><b>62%</b><i class=gold style="height:329px"></i></div></div><div class="colx"><p>August 2021</p><p>August 2022</p><p>July 2023</p><p>End of 2025</p></div></div><div><ul class="usm-list usm-body" style="margin-top:56px;max-width:760px"><li><b class="k">2012:</b> Lilyhammer, the first show it commissioned</li><li><b class="k">2013:</b> House of Cards, the first true Netflix Original</li><li><b class="k">2013:</b> Orange Is the New Black follows</li></ul></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: What’s on Netflix</p>
+  <aside class="notes">
+    <ul>
+      <li>Netflix realized their moat was eroding, so they tried to reestablish it through original productions.</li>
+      <li>At the end of 2025 that was 4,868 originals out of 7,865 titles.</li>
+      <li>“Original” includes shows made by others that Netflix has exclusively.</li>
+      <li>Over the past ten years they have spent more than $135 billion on content, originals and licensed.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="movies" data-menu-title="Biggest movies">
+  <p class="usm-eyebrow">Netflix’s biggest successes</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Netflix’s biggest movie is an animated K-pop musical</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<p class="usm-eyebrow">Views in the first 91 days, millions</p><div class="bars usm-body" style="max-width:none;margin-top:36px;grid-template-columns:380px 1fr">
+    <b>KPop Demon Hunters</b><div><i class=top style="width:1000px"></i><b>325 (2025)</b></div>
+    <b>Red Notice</b><div><i style="width:710px"></i><b>231 (2021)</b></div>
+    <b>Carry-On</b><div><i style="width:529px"></i><b>172 (2024)</b></div>
+    <b>Don’t Look Up</b><div><i style="width:527px"></i><b>171 (2021)</b></div>
+    <b>The Adam Project</b><div><i style="width:485px"></i><b>158 (2022)</b></div>
+    <b>Bird Box</b><div><i style="width:484px"></i><b>157 (2018)</b></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Netflix figures via What’s on Netflix, September 2026. Views are hours watched divided by running time</p>
+  <aside class="notes">
+    <ul>
+      <li>You might say “I don’t remember most of these.”</li>
+      <li>Glass Onion and The Gray Man used to be on this list and have dropped off.</li>
+      <li>Netflix changed how it counts in 2023, from hours in 28 days to views in 91 days.</li>
+      <li>KPop Demon Hunters came out in June 2025 and was still the number four movie on Netflix in the first half of 2026.</li>
+      <li>What is far more popular than movies across pretty much all streaming platforms? TV.</li>
+      <li>On Netflix, 74 billion hours of TV against 23 billion hours of movies in the first half of 2026.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="series" data-menu-title="Biggest series">
+  <p class="usm-eyebrow">Netflix’s biggest successes</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Squid Game holds three of the top four spots for TV</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<p class="usm-eyebrow">Views in the first 91 days, millions</p><div class="bars usm-body" style="max-width:none;margin-top:28px;grid-template-columns:400px 1fr;row-gap:12px">
+    <b>Squid Game, season 1</b><div><i class=top style="width:1000px"></i><b>265 (2021)</b></div>
+    <b>Wednesday, season 1</b><div><i style="width:951px"></i><b>252 (2022)</b></div>
+    <b>Squid Game, season 2</b><div><i class=top style="width:726px"></i><b>193 (2024)</b></div>
+    <b>Squid Game, season 3</b><div><i class=top style="width:550px"></i><b>146 (2025)</b></div>
+    <b>Adolescence</b><div><i style="width:538px"></i><b>143 (2025)</b></div>
+    <b>Stranger Things 4</b><div><i style="width:531px"></i><b>141 (2022)</b></div>
+    <b>Stranger Things 5</b><div><i style="width:505px"></i><b>134 (2025)</b></div>
+    <b>I Will Find You</b><div><i style="width:456px"></i><b>121 (2026)</b></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Netflix Top 10; Wikipedia, most-watched Netflix originals</p>
+  <aside class="notes">
+    <ul>
+      <li>More recent series will tend to have larger numbers because of subscriber growth.</li>
+      <li>Given that, what jumps out at you here? Squid Game and Stranger Things 4.</li>
+      <li>By hours instead of views: Squid Game 1 had 2.2 billion and Stranger Things 4 had 1.8 billion.</li>
+      <li>Dahmer and Bridgerton season 3 were on the old list and are now just below these.</li>
+      <li>Only one show from 2026 makes the top eight.</li>
+      <li>They pre-released the Stranger Things 5 finale in theaters and brought in an additional $25 million.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="cost" data-menu-title="Squid Game cost a fraction">
+  <p class="usm-eyebrow">Squid Game</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Squid Game cost a fraction of Stranger Things and drew twice the views</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="usm-cols"><div class="usm-panel" style="min-height:430px;border-top:8px solid var(--gold)"><p class="usm-eyebrow">Squid Game, season 1</p><p class="big" style="font-size:80px">$2.4 million</p><p class="usm-body">per episode</p><p class="big" style="margin-top:36px">265 million</p><p class="usm-body">views in 91 days</p></div><div class="usm-panel" style="min-height:430px;border-top:8px solid var(--navy)"><p class="usm-eyebrow">Stranger Things 5</p><p class="big" style="font-size:80px">$50 to 60 million</p><p class="usm-body">per episode, as reported</p><p class="big" style="margin-top:36px">134 million</p><p class="usm-body">views in 91 days</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Wikipedia (Squid Game budget of $21.4 million for nine episodes; series costs); SlashFilm; Netflix Top 10</p>
+  <aside class="notes">
+    <ul>
+      <li>Stranger Things 5 cost per episode was reported at $50 to $60 million.</li>
+      <li>Squid Game 1 was more than an order of magnitude cheaper at $2.4M.</li>
+      <li>Netflix doesn’t publish budgets, so both are press reports.</li>
+      <li>How do you think this caused Netflix to alter its investment strategy?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="squid-game" data-menu-title="Squid Game and growth in Asia">
+  <p class="usm-eyebrow">Squid Game</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">A script nobody would fund helped Netflix grow in Asia</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:32px">
+<div class="tl" style="height:315px;"><i class="rule" style="left:0;top:147px;width:1664px;height:6px"></i>
+    <i class="dot" style="left:26px;top:136px"></i><i class="rule" style="left:39px;top:86px;width:2px;height:50px"></i><div style="left:36px;bottom:237px;width:400px"><p class="d">2009</p><b style="font-size:30px">Hwang Dong-hyuk writes the film script</b></div>
+    <i class="dot" style="left:486px;top:136px"></i><i class="rule" style="left:499px;top:164px;width:2px;height:50px"></i><div style="left:496px;top:220px;width:300px"><p class="d">2009 to 2019</p><b style="font-size:30px">No one funds it</b></div>
+    <i class="dot" style="left:836px;top:136px"></i><i class="rule" style="left:849px;top:86px;width:2px;height:50px"></i><div style="left:846px;bottom:237px;width:300px"><p class="d">2016</p><b style="font-size:30px">Netflix launches in South Korea</b></div>
+    <i class="dot gold" style="left:1136px;top:136px"></i><i class="rule" style="left:1149px;top:164px;width:2px;height:50px"></i><div style="left:1146px;top:220px;width:340px"><p class="d">2019</p><b style="font-size:30px">Netflix orders it as a nine-episode series</b></div>
+    <i class="dot" style="left:1406px;top:136px"></i><i class="rule" style="left:1419px;top:86px;width:2px;height:50px"></i><div style="left:1416px;bottom:237px;width:240px"><p class="d">2021</p><b style="font-size:30px">Squid Game premieres</b></div>
+  </div><p class="usm-eyebrow" style="margin-top:32px">Netflix subscribers, millions</p><div class="bars usm-body" style="max-width:none;margin-top:16px;row-gap:8px;grid-template-columns:400px 1fr"><b>Asia-Pacific, 2020</b><div><i style="width:255px;height:40px"></i><b>25.5</b></div><b>Asia-Pacific, 2024</b><div><i class="top" style="width:575px;height:40px"></i><b>57.5, up 126%</b></div><b>U.S. and Canada, 2020</b><div><i style="width:739px;height:40px"></i><b>73.9</b></div><b>U.S. and Canada, 2024</b><div><i style="width:896px;height:40px"></i><b>89.6, up 21%</b></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Wikipedia, Squid Game; Netflix results for the end of 2020 and 2024 via World Screen and TheWrap</p>
+  <aside class="notes">
+    <ul>
+      <li>Hwang wrote it as a feature film. Lack of funding shelved it for a decade.</li>
+      <li>Korean producers told him it was too grotesque and unrealistic.</li>
+      <li>Netflix launched in South Korea in 2016, opened a Seoul office in 2018 and was looking for original IP.</li>
+      <li>Combined with other K-dramas, it contributed to significant subscriber growth in Asia-Pacific.</li>
+      <li>K-dramas also became popular in EMEA and Latin America.</li>
+      <li>These are the last regional numbers we have. Netflix stopped reporting them after 2024.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="international" data-menu-title="Netflix now makes shows everywhere">
+  <p class="usm-eyebrow">International productions</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">After Squid Game, Netflix invested around the world</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="cols4" style="grid-template-columns:repeat(3,1fr)"><div style="min-height:330px"><p class="usm-eyebrow">2021</p><p class="nm" style="font-size:40px;margin-top:24px">Sweden, Italy, Turkey</p><p class="usm-body">New hubs in Stockholm, Rome and Istanbul</p></div><div style="min-height:330px"><p class="usm-eyebrow">2023</p><p class="nm" style="font-size:40px;margin-top:24px">Colombia, New Zealand, Poland</p><p class="usm-body">Plus South Africa, Nigeria and Kenya</p></div><div style="min-height:330px;border-color:var(--gold)"><p class="usm-eyebrow">2026</p><p class="nm" style="font-size:40px;margin-top:24px">More than 50 countries</p><p class="usm-body">have produced Netflix originals</p></div></div><p class="usm-lead" style="margin-top:56px;color:var(--navy);max-width:1600px">Shows and films not in English went from <strong>under a tenth</strong> of viewing to <strong>more than a third</strong> in ten years.</p><p class="usm-body" style="margin-top:28px"><a href="https://www.netflix.com/tudum/top10/" target="_blank" rel="noopener">See this week’s top 10 by country</a></p>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Netflix, May 2026, via Señal News (2026 figures)</p>
+  <aside class="notes">
+    <ul>
+      <li>Before South Korea, they had already been ramping up production in UK, Canada, Brazil, and Mexico.</li>
+      <li>When they ramped up investment in South Korea, they also threw seed money at Thailand and Vietnam.</li>
+      <li>Their first international original was Club de Cuervos, from Mexico, in 2015.</li>
+      <li>Click the link and pick a country to see how different the top 10 is.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="spending" data-menu-title="Rivals spend heavily per episode">
+  <p class="usm-eyebrow">No rest for the weary</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Rivals spend just as heavily on each episode</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:28px">
+<p class="usm-eyebrow" style="margin-bottom:20px">Reported cost per episode, millions</p><div class="dense" style="row-gap:11px">
+    <b>The Lord of the Rings: The Rings of Power</b><div><i style="width:800px"></i><b>$58</b><span>Amazon</span></div>
+    <b>Stranger Things 5</b><div><i class=top style="width:690px"></i><b>$50 to 60</b><span>Netflix</span></div>
+    <b>Citadel, season 1</b><div><i style="width:690px"></i><b>$50</b><span>Amazon</span></div>
+    <b>Secret Invasion</b><div><i style="width:487px"></i><b>$35.3</b><span>Disney+</span></div>
+    <b>Stranger Things 4</b><div><i class=top style="width:414px"></i><b>$30</b><span>Netflix</span></div>
+    <b>WandaVision, Falcon, Loki (S1)</b><div><i style="width:345px"></i><b>$25</b><span>Disney+</span></div>
+    <b>Moon Knight, Ms. Marvel</b><div><i style="width:338px"></i><b>$24 to 25</b><span>Disney+</span></div>
+    <b>Andor, season 2</b><div><i style="width:334px"></i><b>$24.2</b><span>Disney+</span></div>
+    <b>The Acolyte</b><div><i style="width:310px"></i><b>$22.5</b><span>Disney+</span></div>
+    <b>House of the Dragon</b><div><i style="width:276px"></i><b>$20</b><span>HBO</span></div>
+    <b>The Mandalorian</b><div><i style="width:207px"></i><b>$15</b><span>Disney+</span></div>
+    <b>The Morning Show</b><div><i style="width:207px"></i><b>$15</b><span>Apple</span></div>
+    <b>See, season 1</b><div><i style="width:207px"></i><b>$15</b><span>Apple</span></div>
+    <b>The Last of Us, season 1</b><div><i style="width:138px"></i><b>$10+</b><span>HBO</span></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Reported figures, not company data. Source: Wikipedia, most expensive television series</p>
+  <aside class="notes">
+    <ul>
+      <li>Netflix in gold. These are press reports; studios rarely publish budgets.</li>
+      <li>Amazon paid the most per episode, and most people can’t name a character from Citadel.</li>
+      <li>Disney+ has the most entries on this list.</li>
+      <li>Compare these with Squid Game at $2.4 million.</li>
+      <li>Does spending more buy a moat?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="apac" data-menu-title="Rivals were slow in Asia">
+  <p class="usm-eyebrow">Asia-Pacific</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Rivals were slow in Asia, but Disney is catching up</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<div class="rows t"><div><p class="usm-eyebrow">Series</p><p class="usm-eyebrow">Country</p><p class="usm-eyebrow">Platform</p><p class="usm-eyebrow">Year</p></div>
+    <div class="usm-body"><b>Moving</b><span>South Korea</span><span>Disney+</span><span>2023</span></div>
+    <div class="usm-body"><b>Snowdrop</b><span>South Korea</span><span>Disney+</span><span>2021</span></div>
+    <div class="usm-body"><b>Perfect Crown</b><span>South Korea</span><span>Disney+</span><span>2026</span></div>
+    <div class="usm-body"><b>Island</b><span>South Korea</span><span>Prime Video, TVING</span><span>2022</span></div>
+    <div class="usm-body"><b>Comedy Island Indonesia</b><span>Indonesia</span><span>Prime Video</span><span>2023</span></div>
+    <div class="usm-body"><b>The World Between Us, season 2</b><span>Taiwan</span><span>Prime Video</span><span>2025</span></div></div><ul class="usm-list usm-body" style="margin-top:36px;max-width:1550px"><li>Netflix launched in South Korea in 2016; Disney+ arrived in November 2021</li><li>Disney+ now has more than 155 Asia-Pacific originals</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Disney+; The Korea Herald, November 2025; The Hollywood Reporter, April 2026; Business Next, 2025</p>
+  <aside class="notes">
+    <ul>
+      <li>Other streamers have been a bit slow in responding to the APAC market.</li>
+      <li>Part of that is because Netflix ran unchecked in those markets for years.</li>
+      <li>They tied up the supply chain there. They have many of the local actors and producers under contract, along with the existing post-production talent.</li>
+      <li>Disney was extremely arrogant at first: those Korean kids can watch American shows.</li>
+      <li>The same was true for all the traditional US production houses.</li>
+      <li>Disney has changed its mind. Perfect Crown had its biggest K-drama debut ever in April 2026.</li>
+      <li>Remember, Amazon is selling Prime subscriptions, not Prime Video subscriptions.</li>
+      <li>Prime is only strong in India and Japan, and Amazon has invested in video production in both.</li>
+      <li>But they aren’t incentivized to invest in the rest of the Pacific rim unless Prime itself becomes big there.</li>
+      <li>Amazon gave up on its Chinese marketplace in 2019 after losing badly to Alibaba and others.</li>
+      <li>They also have Prime in Singapore and Australia, but it isn’t that popular.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="lost-time" data-menu-title="2026: Netflix lost TV time">
+  <p class="usm-eyebrow">2026: the fight for attention</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">In one year YouTube pulled away and Netflix lost ground</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:36px">
+<div class="chg"><p class="usm-eyebrow hd">Share of TV time</p><p class="usm-eyebrow hd">Aug 2025</p><p class="usm-eyebrow hd">Aug 2026</p><p class="usm-eyebrow hd" style="padding-left:40px">Change, in points</p>
+    <b>YouTube</b><span>13.1%</span><span>15.8%</span><div class="bar"><i class="top" style="left:300px;width:459px"></i><b style="left:775px">+2.7</b></div>
+    <b>Paramount+, Pluto</b><span>2.0%</span><span>2.3%</span><div class="bar"><i class="" style="left:300px;width:51px"></i><b style="left:367px">+0.3</b></div>
+    <b>Prime Video</b><span>3.9%</span><span>4.2%</span><div class="bar"><i class="" style="left:300px;width:51px"></i><b style="left:367px">+0.3</b></div>
+    <b>Disney+, Hulu, ESPN+</b><span>4.6%</span><span>4.8%</span><div class="bar"><i class="" style="left:300px;width:34px"></i><b style="left:350px">+0.2</b></div>
+    <b>Peacock</b><span>1.4%</span><span>1.6%</span><div class="bar"><i class="" style="left:300px;width:34px"></i><b style="left:350px">+0.2</b></div>
+    <b>Roku Channel</b><span>2.8%</span><span>2.9%</span><div class="bar"><i class="" style="left:300px;width:17px"></i><b style="left:333px">+0.1</b></div>
+    <b>HBO Max, Discovery+</b><span>1.4%</span><span>1.4%</span><div class="bar"><i class="" style="left:300px;width:4px"></i><b style="left:320px">0.0</b></div>
+    <b>Tubi</b><span>2.2%</span><span>1.9%</span><div class="bar"><i class="" style="left:249px;width:51px"></i><b style="left:165px;width:68px;text-align:right">−0.3</b></div>
+    <b>Netflix</b><span>8.7%</span><span>7.7%</span><div class="bar"><i class="bad" style="left:130px;width:170px"></i><b style="left:46px;width:68px;text-align:right">−1.0</b></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Nielsen, The Gauge, share of all U.S. TV viewing. Both are five-week periods, before Nielsen changed its method</p>
+  <aside class="notes">
+    <ul>
+      <li>This is the same month in both years, so it isn’t the season.</li>
+      <li>YouTube’s gain is bigger than all the other streamers’ gains put together.</li>
+      <li>Netflix lost a full point. That’s more than a tenth of its TV time.</li>
+      <li>A year ago YouTube had one and a half times Netflix’s share. Now it’s double.</li>
+      <li>Netflix had hit its own record, 9.0%, in December 2025, helped by Stranger Things and Christmas football.</li>
+      <li>Most of the traditional streamers gained a little too.</li>
+      <li>This is only TV sets. It misses phones, where TikTok lives.</li>
+      <li>Careful: this shows Netflix lost share while YouTube gained. It doesn’t prove people switched from one to the other.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="rivals-2026" data-menu-title="2026: where the competition came from">
+  <p class="usm-eyebrow">2026: the fight for attention</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">The new competition came from four places</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:44px">
+<div class="rows w"><div><p class="usm-eyebrow">Competing for</p><p class="usm-eyebrow">Who</p><p class="usm-eyebrow">What changed in 2026</p></div>
+    <div class="usm-body"><b>The living room</b><span>YouTube creators and podcasts</span><span>Podcast viewing on TVs hit 900 million hours in October, up from 700 million a year earlier</span></div>
+    <div class="usm-body fragment"><b>The phone</b><span>TikTok, Instagram and microdrama apps</span><span>Microdrama sales forecast to grow 27%; ReelShort gets 36 minutes a day per user, Netflix 25 on phones</span></div>
+    <div class="usm-body fragment"><b>The subscription</b><span>Skydance and Fox</span><span>HBO Max and Paramount+ got one owner in October; Fox bought Roku in November</span></div>
+    <div class="usm-body fragment"><b>Live events</b><span>Fox, Telemundo and Peacock</span><span>62.8 million Americans watched the World Cup final, a U.S. soccer record</span></div>
+  </div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: YouTube via Tubefilter; Omdia, U.S. mobile use in late 2025; Broadband TV News; Fox Business; Axios</p>
+  <aside class="notes">
+    <ul>
+      <li>Click for each one.</li>
+      <li>Netflix’s own list of competitors is everything you do with your leisure time, including social media, video games and concerts.</li>
+      <li>Living room: YouTube’s podcast hours on TV were 400 million a month in 2024, then 700 million, then 900 million.</li>
+      <li>People also watch over 2 billion hours of YouTube Shorts on TVs each month.</li>
+      <li>Phone: microdramas are soap operas in one or two minute vertical episodes. ReelShort is one of the biggest apps.</li>
+      <li>Worldwide microdrama sales were forecast at $14 billion for 2026, up from $11 billion. The minutes are for the U.S. in late 2025.</li>
+      <li>Subscription: Netflix wanted HBO for itself. Now it belongs to a bigger rival.</li>
+      <li>Live events: Netflix’s answer came in December 2026, when it bought U.S. rights to the 2030 and 2034 men’s World Cups for a reported $4 billion or so.</li>
+      <li>In January 2026 co-CEO Ted Sarandos said there has “never been more competition” for creators and consumer attention.</li>
+      <li>Ask: which of these four took the most time from you this week?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="why" data-menu-title="2026: why Netflix was vulnerable">
+  <p class="usm-eyebrow">2026: the fight for attention</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Netflix was vulnerable: fewer big hits, at a higher price</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="cols4"><div><p class="usm-eyebrow">Hits</p><p class="big">58%</p><p class="usm-body">of viewing of streaming originals is Netflix’s, down from more than two-thirds in 2024</p></div><div style="border-color:var(--gold)"><p class="usm-eyebrow">Habit</p><p class="big">49 hours</p><p class="usm-body">watched per member per month, down from 66 in 2023</p></div><div><p class="usm-eyebrow">Price</p><p class="big">$19.99</p><p class="usm-body">a month for the standard plan, up from $17.99 in March</p></div><div><p class="usm-eyebrow">Library</p><p class="big">$83 billion</p><p class="usm-body">bid for HBO Max and Warner’s studio, abandoned in February</p></div></div><ul class="usm-list usm-body" style="margin-top:48px;max-width:1550px"><li>Total viewing still grew, by 2%, because Netflix has more members</li></ul>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: Luminate via Señal News; Jefferies estimate for the first half of each year; CBS News; NBC News; Netflix</p>
+  <aside class="notes">
+    <ul>
+      <li>Hits: 13 Netflix originals had passed five billion minutes by the end of September, and viewing of its originals fell 3%.</li>
+      <li>Habit: be careful with this one. Some of the drop is the password crackdown, because fewer people now share each account.</li>
+      <li>Wells Fargo tried to adjust for that and still found a drop of about 8%.</li>
+      <li>Price: this was the second increase in two years. The plan with ads went from $7.99 to $8.99.</li>
+      <li>Library: Netflix also lost shows it licensed. Gilmore Girls started leaving in the summer.</li>
+      <li>People aren’t quitting, though. Only about 2% cancel each month, the lowest in streaming.</li>
+      <li>So the problem isn’t losing customers. It’s that customers are spending their time elsewhere.</li>
+      <li>Why does that matter if they still pay? Ads, and the next price increase.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="layoffs" data-menu-title="2026: the layoffs">
+  <p class="usm-eyebrow">2026: the fight for attention</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">In October, Netflix made the biggest layoffs in its history</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div style="display:grid;grid-template-columns:640px 1fr;gap:96px"><div><p class="usm-stat" style="font-size:180px">1,000</p><span class="usm-bar" style="margin-top:60px"></span><p class="usm-body" style="margin-top:32px">jobs cut, about 6% of the company, announced October 14, 2026</p></div><div><ul class="usm-list usm-body" style="margin-top:8px;max-width:860px"><li>Product, technology, legal and HR were hit hardest</li><li>Senior film and TV executives also left</li><li>The head of content, Bela Bajaria, was replaced by Peter Rice, who used to run TV at Disney</li><li>The last big round, in 2022, was about 450 jobs</li></ul></div></div><div class="usm-panel fragment" style="margin-top:40px;padding:28px 48px"><p class="usm-lead" style="color:var(--navy)">“Our business is strong and growing.”</p><p class="usm-body" style="margin-top:12px;max-width:none">Co-CEOs Ted Sarandos and Greg Peters, in the memo announcing the cuts</p></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Sources: NBC Los Angeles, citing Variety; Bloomberg; TheWrap; Forbes</p>
+  <aside class="notes">
+    <ul>
+      <li>Netflix had about 16,000 full-time employees at the end of 2025.</li>
+      <li>The memo said they need to be “disciplined about where we prioritize our people and resources.”</li>
+      <li>Netflix didn’t say competition was the reason. That link is ours to argue.</li>
+      <li>Two weeks earlier Sarandos had said “we’re not growing as fast as I want us to.”</li>
+      <li>The 2022 cuts came after Netflix lost subscribers for the first time in over a decade.</li>
+      <li>Several dozen people on the product team were also cut earlier in 2026.</li>
+      <li>Click for the quote, then ask: if business is strong and growing, why cut 1,000 people?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="money" data-menu-title="2026: profit up, growth down">
+  <p class="usm-eyebrow">2026: the fight for attention</p>
+  <h2 class="usm-h2" style="margin-top:32px;max-width:1600px">Netflix still makes more money, but its growth is slowing</h2>
+  <span class="usm-bar" style="margin-top:32px"></span>
+  <div style="margin-top:56px">
+<div class="usm-cols" style="grid-template-columns:780px 1fr;gap:96px"><div><p class="usm-eyebrow">Revenue growth over the year before, 2026</p><div class="colch" style="margin-top:20px;height:380px"><div><b>16.2%</b><i class=top style="height:308px"></i></div><div><b>13.4%</b><i class=top style="height:255px"></i></div><div><b>11.8%</b><i class=top style="height:224px"></i></div><div><b>11.5%</b><i class=gold style="height:218px"></i></div></div><div class="colx"><p>Q1</p><p>Q2</p><p>Q3</p><p>Q4 forecast</p></div></div><div><p class="usm-eyebrow">Third quarter of 2026</p><p class="big">$3.66 billion</p><p class="usm-body">net income, up from $2.55 billion a year earlier</p><p class="usm-eyebrow" style="margin-top:56px">Ad sales forecast for 2026</p><p class="big">$2.7 billion</p><p class="usm-body">cut from about $3 billion in October</p></div></div>
+  </div>
+  <p class="usm-caption" style="margin-top:auto">Source: Netflix results for the third quarter of 2026, via StockTitan</p>
+  <aside class="notes">
+    <ul>
+      <li>So has Netflix suffered financially? Not in sales or profit.</li>
+      <li>Revenue was $12.87 billion in the third quarter, up 11.8%.</li>
+      <li>Part of the jump in profit is because 2025 had a one-time $619 million tax charge in Brazil.</li>
+      <li>But growth has slowed every quarter this year.</li>
+      <li>Ads are where attention turns directly into money, and that’s the forecast they missed.</li>
+      <li>Even so, ad sales should still grow about 80% this year.</li>
+      <li>Investors pay for future growth. So what happens to the share price when growth slows?</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="usm-slide" id="stock" data-menu-title="Netflix share price, live">
+  <p class="usm-eyebrow">2026: the fight for attention · Netflix share price</p>
+  <h2 class="usm-h2" style="margin-top:20px;max-width:1660px">Investors took about a third off Netflix’s share price in 2026</h2>
+  <div class="sk-read"><b id="sk-price"></b><span class="usm-body" id="sk-info"></span></div>
+  <svg id="sk" viewBox="0 0 1664 600" width="1664" height="600" role="img" aria-label="Line chart of the Netflix share price since January 2025" data-prevent-swipe></svg>
+  <p class="usm-caption" id="sk-status" style="margin-top:auto"></p>
+  <aside class="notes">
+    <ul>
+      <li>This is where Netflix has suffered financially.</li>
+      <li>It started 2026 at about $94 and was under $63 on December 30. Its peak was about $134 in June 2025.</li>
+      <li>February: the stock jumped 14% in a day when Netflix walked away from the Warner deal. Investors liked that it didn’t overpay.</li>
+      <li>April: down 10% in a day on a weak forecast and the news that Reed Hastings was leaving the board.</li>
+      <li>July: down 7% after it said it would report viewing less often. Investors asked what it was hiding.</li>
+      <li>October: down 5% the day after it cut its ad forecast. The layoffs a week earlier barely moved the price.</li>
+      <li>In November it fell below $57, its lowest price of the year.</li>
+      <li>The company is more profitable than ever and worth much less. Why? The price is a bet on the future, and investors doubt it can hold people’s attention.</li>
+      <li>Prices are adjusted for the 10-for-1 stock split in November 2025.</li>
+      <li>Move over the line to read any day.</li>
+      <li>Ask: would you buy it at this price?</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="design-system/revealjs/dist/reveal.js"></script>
+<script src="design-system/revealjs/plugin/pdf-export/pdfexport.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+<script src="design-system/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+<script src="design-system/revealjs/plugin/quarto-support/support.js"></script>
+<script src="design-system/revealjs/plugin/notes/notes.js"></script>
+<script src="design-system/revealjs/plugin/search/search.js"></script>
+<script src="design-system/revealjs/plugin/zoom/zoom.js"></script>
+<script>
+/* Live Netflix share price. Yahoo Finance does not let web pages read it directly, so the request goes
+   through the free relay proxy.cors.dev. If that fails, the saved daily prices below are shown. */
+(function () {
+  var URL_ = 'https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/NFLX?period1=1735776000&period2=4102444800&interval=1d';
+  var NS = 'http://www.w3.org/2000/svg', L = 90, R = 1640, T = 20, B = 550;
+  /* Daily closing prices from Yahoo Finance, saved December 30, 2026: [day number since 1970, price] */
+  var data = [[20090,88.67],[20091,88.11],[20094,88.18],[20095,87.92],[20096,87.5],[20098,83.77],[20101,84.03],[20102,82.84],[20103,84.83],[20104,84.24],[20105,85.81],[20109,86.97],[20110,95.4],[20111,98.49],[20112,97.76],[20115,97.19],[20116,97.18],[20117,97.82],[20118,97.32],[20119,97.68],[20122,97.89],[20123,99.49],[20124,101.11],[20125,101.57],[20126,101.39],[20129,102.76],[20130,100.81],[20131,102.73],[20132,104.37],[20133,105.86],[20137,103.58],[20138,104.33],[20139,102.45],[20140,100.32],[20143,98.85],[20144,97.72],[20145,99.01],[20146,96.31],[20147,98.06],[20150,97.37],[20151,97.26],[20152,99.09],[20153,90.64],[20154,89.11],[20157,86.67],[20158,89.51],[20159,91.97],[20160,89.02],[20161,91.8],[20164,95.0],[20165,93.0],[20166,95.95],[20167,95.08],[20168,96.03],[20171,97.2],[20172,99.73],[20173,97.07],[20174,97.67],[20175,93.39],[20178,93.25],[20179,92.84],[20180,93.55],[20181,91.71],[20182,85.59],[20185,86.78],[20186,87.04],[20187,94.55],[20188,92.12],[20189,91.83],[20192,93.13],[20193,97.63],[20194,96.16],[20195,97.3],[20199,98.79],[20200,104.03],[20201,104.96],[20202,109.69],[20203,110.15],[20206,111.04],[20207,112.56],[20208,113.17],[20209,113.35],[20210,115.65],[20213,113.41],[20214,113.77],[20215,115.54],[20216,114.44],[20217,114.02],[20220,111.0],[20221,113.84],[20222,115.1],[20223,117.8],[20224,119.15],[20227,119.16],[20228,119.2],[20229,119.46],[20230,118.8],[20231,118.54],[20235,121.16],[20236,120.86],[20237,118.49],[20238,120.72],[20241,121.9],[20242,121.79],[20243,123.97],[20244,125.05],[20245,124.15],[20248,122.45],[20249,120.36],[20250,121.99],[20251,121.5],[20252,121.21],[20255,122.54],[20256,122.07],[20257,122.23],[20259,123.14],[20262,125.35],[20263,127.91],[20264,127.53],[20265,130.67],[20266,132.31],[20269,133.91],[20270,129.36],[20271,128.49],[20272,129.72],[20276,128.96],[20277,127.53],[20278,128.83],[20279,125.06],[20280,124.51],[20283,126.19],[20284,126.03],[20285,125.03],[20286,127.42],[20287,120.92],[20290,123.33],[20291,119.01],[20292,117.68],[20293,118.08],[20294,118.05],[20297,117.46],[20298,116.87],[20299,118.42],[20300,115.94],[20301,115.86],[20304,117.1],[20305,114.79],[20306,117.85],[20307,118.04],[20308,121.16],[20311,121.83],[20312,122.53],[20313,120.44],[20314,123.06],[20315,123.89],[20318,124.51],[20319,121.42],[20320,121.39],[20321,120.62],[20322,120.46],[20325,121.81],[20326,122.61],[20327,122.35],[20328,123.14],[20329,120.82],[20333,121.41],[20334,122.62],[20335,125.75],[20336,124.38],[20339,124.48],[20340,126.32],[20341,124.77],[20342,120.35],[20343,118.84],[20346,120.23],[20347,120.05],[20348,122.85],[20349,120.78],[20350,122.7],[20353,122.74],[20354,121.85],[20355,120.39],[20356,120.82],[20357,121.06],[20360,120.64],[20361,119.89],[20362,117.09],[20363,116.25],[20364,115.33],[20367,116.33],[20368,119.11],[20369,121.43],[20370,123.11],[20371,122.01],[20374,121.9],[20375,121.54],[20376,120.33],[20377,118.36],[20378,119.94],[20381,123.86],[20382,124.14],[20383,111.64],[20384,111.36],[20385,109.47],[20388,109.46],[20389,110.25],[20390,110.04],[20391,108.9],[20392,111.89],[20395,110.01],[20396,109.3],[20397,109.85],[20398,109.7],[20399,110.37],[20402,112.01],[20403,113.64],[20404,115.75],[20405,115.42],[20406,111.22],[20409,110.29],[20410,114.09],[20411,110.0],[20412,105.67],[20413,104.31],[20416,106.97],[20417,104.4],[20418,106.14],[20420,107.58],[20423,109.13],[20424,109.35],[20425,103.96],[20426,103.22],[20427,100.24],[20430,96.79],[20431,96.71],[20432,92.71],[20433,94.09],[20434,95.19],[20437,93.77],[20438,94.57],[20439,94.79],[20440,94.0],[20441,94.39],[20444,93.23],[20445,93.5],[20446,93.64],[20448,94.47],[20451,94.15],[20452,93.78],[20453,93.76],[20455,90.99],[20458,91.46],[20459,90.65],[20460,90.73],[20461,90.53],[20462,89.46],[20465,89.41],[20466,90.32],[20467,88.55],[20468,88.05],[20469,88.0],[20473,87.26],[20474,85.36],[20475,83.54],[20476,86.12],[20479,85.7],[20480,85.58],[20481,84.64],[20482,83.16],[20483,83.49],[20486,82.76],[20487,79.94],[20488,80.16],[20489,80.87],[20490,82.2],[20493,81.47],[20494,82.21],[20495,79.62],[20496,75.86],[20497,76.87],[20501,77.0],[20502,77.99],[20503,77.0],[20504,78.67],[20507,76.02],[20508,78.04],[20509,82.7],[20510,84.59],[20511,96.24],[20514,97.09],[20515,97.7],[20516,98.66],[20517,99.17],[20518,99.02],[20521,98.32],[20522,96.94],[20523,94.89],[20524,94.31],[20525,95.31],[20528,95.2],[20529,94.36],[20530,94.7],[20531,91.74],[20532,91.82],[20535,93.38],[20536,90.92],[20537,92.28],[20538,93.32],[20539,93.43],[20542,92.97],[20543,96.15],[20544,95.55],[20545,98.66],[20549,98.93],[20550,98.82],[20551,99.39],[20552,102.05],[20553,103.01],[20556,103.16],[20557,106.28],[20558,107.71],[20559,107.79],[20560,97.31],[20563,94.83],[20564,92.58],[20565,93.24],[20566,92.82],[20567,92.44],[20570,91.37],[20571,92.27],[20572,92.12],[20573,93.61],[20574,92.06],[20577,91.02],[20578,87.89],[20579,88.27],[20580,88.25],[20581,87.49],[20584,85.45],[20585,87.66],[20586,87.56],[20587,86.94],[20588,87.02],[20591,89.65],[20592,89.33],[20593,88.09],[20594,89.3],[20595,88.6],[20599,87.68],[20600,87.35],[20601,86.36],[20602,86.02],[20605,85.85],[20606,83.33],[20607,81.52],[20608,81.56],[20609,82.18],[20612,82.64],[20613,81.41],[20614,82.0],[20615,81.27],[20616,80.34],[20619,81.67],[20620,78.72],[20621,76.96],[20622,77.38],[20626,72.88],[20627,72.82],[20628,71.84],[20629,70.9],[20630,73.81],[20633,73.78],[20634,71.4],[20635,74.19],[20636,77.65],[20640,76.02],[20641,76.18],[20642,75.59],[20643,75.47],[20644,73.37],[20647,73.83],[20648,73.53],[20649,73.68],[20650,74.35],[20651,68.95],[20654,67.6],[20655,68.67],[20656,68.53],[20657,68.89],[20658,70.09],[20661,70.4],[20662,72.39],[20663,73.63],[20664,73.17],[20665,71.71],[20668,73.33],[20669,73.57],[20670,74.2],[20671,73.69],[20672,74.14],[20675,76.29],[20676,74.79],[20677,74.21],[20678,78.24],[20679,78.16],[20682,76.02],[20683,77.77],[20684,80.22],[20685,80.14],[20686,79.59],[20689,80.01],[20690,82.23],[20691,81.46],[20692,79.84],[20693,81.72],[20696,81.05],[20697,80.81],[20698,82.73],[20699,82.67],[20700,78.25],[20704,76.77],[20705,76.03],[20706,76.01],[20707,77.4],[20710,80.32],[20711,77.9],[20712,76.41],[20713,75.31],[20714,71.79],[20717,73.36],[20718,72.16],[20719,71.36],[20720,71.72],[20721,71.15],[20724,69.23],[20725,70.3],[20726,69.58],[20727,67.85],[20728,67.06],[20731,67.5],[20732,68.69],[20733,69.7],[20734,71.57],[20735,70.3],[20738,70.61],[20739,70.46],[20740,70.57],[20741,72.61],[20742,70.53],[20745,69.85],[20746,68.69],[20747,65.04],[20748,67.05],[20749,65.85],[20752,63.9],[20753,62.52],[20754,61.99],[20755,62.05],[20756,62.08],[20759,62.34],[20760,63.42],[20761,66.39],[20762,65.56],[20763,63.41],[20766,63.95],[20767,63.26],[20768,64.54],[20769,62.69],[20770,62.15],[20773,60.75],[20774,59.68],[20775,59.82],[20776,58.46],[20777,56.73],[20780,58.1],[20781,58.87],[20782,59.41],[20784,60.93],[20787,61.58],[20788,61.02],[20789,60.2],[20790,59.78],[20791,57.98],[20794,58.98],[20795,59.46],[20796,59.94],[20797,59.99],[20798,61.89],[20801,59.41],[20802,58.57],[20803,59.6],[20804,60.48],[20805,61.53],[20808,63.07],[20809,63.2],[20810,64.75],[20811,65.59],[20815,64.6],[20816,63.03],[20817,62.65]].map(function (d) { return [d[0] * 864e5 + 576e5, d[1]]; });
+  var live = false, busy = false, last = 0, X, Y, hover;
+  var EV = [['2026-02-27', 'Drops Warner bid, +14%', 80, -14], ['2026-04-17', 'Weak forecast, −10%', 135, 14], ['2026-07-17', 'Less viewing data, −7%', 450, -14], ['2026-10-14', '1,000 layoffs', 450, 14]];
+  var svg = document.getElementById('sk'), price = document.getElementById('sk-price'), info = document.getElementById('sk-info'), status = document.getElementById('sk-status');
+  function fmt(t, o) { return new Date(t).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function el(n, a, txt, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; (parent || svg).appendChild(e); return e; }
+  function idle() {
+    var now = data[data.length - 1], pk = data.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    price.textContent = '$' + now[1].toFixed(2);
+    info.textContent = (live ? 'Latest price, ' : 'On ' + fmt(now[0]) + ', ') + Math.round((1 - now[1] / pk[1]) * 100) + '% below its peak in ' + fmt(pk[0], { month: 'long', year: 'numeric' });
+  }
+  function draw() {
+    var from = data[0][0], end = data[data.length - 1][0], max = 150;
+    X = function (t) { return L + (t - from) / (end - from) * (R - L); }; Y = function (p) { return B - p / max * (B - T); };
+    svg.textContent = '';
+    for (var g = 0; g <= max; g += 50) { el('line', { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-width': 2 }); el('text', { x: L - 14, y: Y(g) + 8, 'text-anchor': 'end', 'font-size': 22, fill: 'var(--ink-muted)' }, '$' + g); }
+    var MO = ['Jan', 'Apr', 'Jul', 'Oct'], months = (end - from) / 2.63e9;
+    for (var q = Math.ceil((new Date(from).getUTCFullYear() - 1970) * 4 + new Date(from).getUTCMonth() / 3), k = Math.max(1, Math.ceil(months / 36)), t; (t = Date.UTC(1970 + Math.floor(q / 4), q % 4 * 3, 1)) < end; q += k) if (t >= from - 6e8) el('text', { x: Math.max(X(t), L + 30), y: 588, 'text-anchor': 'middle', 'font-size': 22, fill: 'var(--ink-muted)' }, MO[q % 4] + ' ' + (1970 + Math.floor(q / 4)));
+    el('path', { d: data.map(function (d, i) { return (i ? 'L' : 'M') + X(d[0]).toFixed(1) + ' ' + Y(d[1]).toFixed(1); }).join(''), fill: 'none', stroke: 'var(--navy)', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    EV.forEach(function (e) {
+      var t = Date.parse(e[0]) + 576e5; if (t < from || t > end) return;
+      var p = data.reduce(function (a, b) { return Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a; }), x = X(p[0]), left = e[3] < 0;
+      el('line', { x1: x, x2: x, y1: e[2] - (e[2] > Y(p[1]) ? 46 : 20), y2: Y(p[1]) + (e[2] > Y(p[1]) ? 12 : -12), stroke: 'var(--ink-muted)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
+      el('circle', { cx: x, cy: Y(p[1]), r: 9, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 3 });
+      el('text', { x: x + e[3], y: e[2], 'text-anchor': left ? 'end' : 'start', 'font-size': 26, 'font-weight': 700, fill: 'var(--navy)' }, e[1]);
+      el('text', { x: x + e[3], y: e[2] - 30, 'text-anchor': left ? 'end' : 'start', 'font-size': 22, fill: 'var(--ink-muted)' }, fmt(t, { month: 'long', day: 'numeric' }));
+    });
+    hover = el('g', { visibility: 'hidden', 'pointer-events': 'none' });
+    el('circle', { r: 10, fill: 'var(--gold)', stroke: 'var(--navy)', 'stroke-width': 4 }, null, hover);
+    idle();
+  }
+  svg.addEventListener('pointermove', function (e) {
+    var m = svg.getScreenCTM(); if (!m) return;
+    var x = (e.clientX - m.e) / m.a, best = data.reduce(function (a, b) { return Math.abs(X(b[0]) - x) < Math.abs(X(a[0]) - x) ? b : a; });
+    hover.setAttribute('visibility', 'visible'); hover.firstChild.setAttribute('cx', X(best[0])); hover.firstChild.setAttribute('cy', Y(best[1]));
+    price.textContent = '$' + best[1].toFixed(2); info.textContent = (live ? 'Closing price, ' : 'Closing price, ') + fmt(best[0]);
+  });
+  svg.addEventListener('pointerleave', function () { hover.setAttribute('visibility', 'hidden'); idle(); });
+  function load() {
+    if (busy || Date.now() - last < 6e4) return; busy = true;
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 12000);
+    fetch(URL_, { signal: c.signal, credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var r = j.chart.result[0], q = r.indicators.quote[0].close, d = [];
+      if (r.meta.symbol !== 'NFLX') throw 0;
+      r.timestamp.forEach(function (t, i) { if (isFinite(t) && typeof q[i] === 'number' && q[i] > 0) d.push([t * 1000, q[i]]); });
+      if (d.length < 300) throw 0;
+      data = d; live = true; last = Date.now(); draw();
+      status.textContent = 'Live from Yahoo Finance, daily prices. Last price ' + new Date(r.meta.regularMarketTime * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    }).catch(function () { }).then(function () { clearTimeout(timer); busy = false; });
+  }
+  function active() { var s = Reveal.getCurrentSlide(); return s && s.id === 'stock'; }
+  draw(); status.textContent = 'Saved copy through December 30, 2026, because the live feed did not load. Source: Yahoo Finance, daily prices';
+  Reveal.on('ready', function () { if (active()) load(); }); Reveal.on('slidechanged', function () { if (active()) load(); });
+  setInterval(function () { if (active() && !document.hidden) load(); }, 3e5);
+})();
+</script>
+<script src="design-system/usm-reveal.js"></script>
+</body>
+</html>
